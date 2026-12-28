@@ -43,12 +43,12 @@
 
 # C and the machine
 
-- [C in one long sitting]() <!-- c/c-basics.md -->
-- [Pointers, arrays and memory]() <!-- c/pointers.md -->
-- [The stack, the heap and allocators]() <!-- c/allocators.md -->
-- [Undefined behaviour and memory bugs]() <!-- c/undefined-behaviour.md -->
-- [Compiling, linking and loading]() <!-- c/linking.md -->
-- [Debugging and profiling]() <!-- c/debugging.md -->
+- [C in one long sitting](c/c-basics.md) <!-- c/c-basics.md -->
+- [Pointers, arrays and memory](c/pointers.md) <!-- c/pointers.md -->
+- [The stack, the heap and allocators](c/allocators.md) <!-- c/allocators.md -->
+- [Undefined behaviour and memory bugs](c/undefined-behaviour.md) <!-- c/undefined-behaviour.md -->
+- [Compiling, linking and loading](c/linking.md) <!-- c/linking.md -->
+- [Debugging and profiling](c/debugging.md) <!-- c/debugging.md -->
 
 # Operating systems
 
