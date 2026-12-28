@@ -156,6 +156,20 @@ One right step in 95% of cases, 20 steps: \\( 0.95^{20} = 36\\% \\). That's why 
 
 Measure the *result* (do the tests pass?), not the wording. For open texts: a second model as a judge with a clear criterion, checked against human judgements on a sample. And read transcripts.
 
+## Running it
+
+A feature with a language model is a service that depends on a slow, expensive, sometimes changing provider. So:
+
+- **Trace every call**: prompt version, model, tokens in and out, duration, cost, tool calls, result. Without this, no error can be explained afterwards. Personal data belong in it only masked.
+- **Prompts are code**: in Git, with a review, with a number. A changed prompt goes out like a release.
+- **Evals in CI**: 50–200 real cases with a check. Run them on every change of the prompt *and* of the model. Pin the model version, since "the same" model can otherwise change overnight.
+- **When the provider fails**: time limit, retry with growing pauses, a second model, and a version of the feature without AI. The second needs its own evals, as prompts don't transfer one to one.
+- **Budgets** per user and per task: tokens, steps, money. An agent in a loop is an endless loop with an invoice.
+- **Caching**: the constant part of the prompt at the front, so the provider can reuse it.
+- **Let people say** "that was wrong", with one click. These are your next test cases.
+
+**Several agents?** One agent leads and gives parts to others, each with its own fresh context. It helps if the parts are *independent and mostly reading*: searching ten sources, checking one result with fresh eyes. It hurts if they have to change the same thing together, because each makes decisions the others don't know about. It also costs several times as many tokens. Begin with *one* agent and good tools.
+
 ## Jargon you can now read
 
 | Term | Meaning |
@@ -171,6 +185,9 @@ Measure the *result* (do the tests pass?), not the wording. For open texts: a se
 | LLM-as-a-judge | A model judges |
 | Prompt injection | Foreign text as a command |
 | Guardrails | Checks before and after |
+| LLM observability | Recording prompt, cost and steps per call |
+| Gateway | In front of several providers: keys, limits, fallback |
+| Orchestrator, subagent | Distributes; works on one part |
 
 ## Exercises
 

@@ -110,6 +110,7 @@ The theory is in [automata](../theory/automata.md). For daily use, this is enoug
 | `^` `$` `\b` | beginning; end; edge of a word | |
 | `(…)` `(?:…)` `\1` | remember; only group; the same again | |
 | `(?=…)` `(?!…)` | followed by; not followed by | look, but don't consume (**lookahead**) |
+| `(?<=…)` `(?<!…)` | preceded by; not preceded by | the same backwards (**lookbehind**) |
 
 The most common mistake is greed: `<.*>` in `<b>hi</b>` catches everything from the first to the *last* bracket. Better than `<.*?>` is to say what you mean: `<[^>]*>`.
 

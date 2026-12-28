@@ -42,36 +42,9 @@ Fixed `code`s for programs, text for people, a trace ID for support. All errors 
 
 ## Idempotency
 
-The client sends an `Idempotency-Key` with each POST. The server remembers key and answer:
+The answer to a `POST` gets lost on the way. Did the payment happen or not? The client must be able to repeat it without paying twice. So it invents a random `Idempotency-Key` per *intention* and sends it along. The server stores key and answer in the *same transaction* as the payment, and upon a repeat gives the stored answer.
 
-```python
-import sqlite3
-db = sqlite3.connect(":memory:")
-db.execute("CREATE TABLE seen(key TEXT PRIMARY KEY, request TEXT, response TEXT)")
-db.execute("CREATE TABLE payments(id INTEGER PRIMARY KEY, amount INT)")
-
-def pay(key, amount):
-    with db:                                              # one transaction for everything
-        old = db.execute("SELECT request, response FROM seen WHERE key = ?", (key,)).fetchone()
-        if old:
-            return old[1] if old[0] == str(amount) else "422 key was used for another request"
-        id = db.execute("INSERT INTO payments(amount) VALUES (?)", (amount,)).lastrowid
-        answer = f"201 payment {id}"
-        db.execute("INSERT INTO seen VALUES (?,?,?)", (key, str(amount), answer))
-        return answer
-
-print(pay("k1", 50), "|", pay("k1", 50), "|", pay("k1", 99), "|", pay("k2", 50))
-print(db.execute("SELECT COUNT(*) FROM payments").fetchone()[0], "payments")
-```
-
-```output
-201 payment 1 | 201 payment 1 | 422 key was used for another request | 201 payment 2
-2 payments
-```
-
-Two at the same time? The primary key on `key` makes one of them fail, and that one tries again.
-
-More on this, including retries and what happens in a crash between two systems, in [idempotency](idempotency.md).
+What happens with two at the same time, with a key used for something else, or with a crash halfway: that has [a chapter of its own](idempotency.md), with a program.
 
 ## Uploading files
 

@@ -98,6 +98,30 @@ Careful with fallbacks that are rarely used: a second path that runs once a year
 
 Rather than one large system for all, ten complete small ones, each for a tenth of the customers. An error hits 10%. **Shuffle sharding**: each customer gets a random pair out of the machines. If one customer brings down their two, hardly anyone else has *exactly* the same two.
 
+## Several regions
+
+One region of a cloud provider has several data centres (**zones**). Spread across three zones, you survive a fire. Rarely, once every few years, an entire region fails. Is it worth being ready for that?
+
+| | How | Lost on failure (**RPO**) | Time until back (**RTO**) | Cost |
+|---|---|---|---|---|
+| **Backup elsewhere** | restore from a copy | hours | hours to a day | hardly any |
+| **Pilot light** | database is replicated, the rest is only described as code | seconds | tens of minutes | low |
+| **Warm standby** (active–passive) | small copy runs, is enlarged | seconds | minutes | 1.3–2× |
+| **Active–active** | all regions serve users | none to seconds | almost none | 2× and much complexity |
+
+Why is active–active so hard? Because of *writing*. Between Europe and America lie 80–100 ms. If you wait for the other side with each write, everything gets slow. If you don't wait, the two can contradict each other. The usual way out is a **home region**: each customer belongs to exactly one, where all of their writing happens. Reading is allowed everywhere, slightly behind. It's sharding by place, and at the same time fulfils **data residency** (European data stay in Europe).
+
+Getting users to the right place: DNS by location (slow to change, because of caches) or **anycast** (one address, many places).
+
+Where it fails in practice:
+
+- The switch has never been tried. A failover that isn't practised every few months won't work.
+- The remaining region is too small. With two active ones, each may only be half loaded, and in an emergency there are no free machines to rent, since everyone wants some.
+- Something is secretly still in the failed region: login, DNS administration, container images, the tool for switching.
+- Automatic switching because of a brief hiccup, then two leaders. Many therefore let a *person* decide.
+
+Honestly: for most products, three zones and a tested backup in another region are enough.
+
 ## Changes are the main cause
 
 Most outages come from changes. So:
@@ -132,6 +156,10 @@ Most outages come from changes. So:
 | Canary, blue-green | First a few; two complete environments |
 | Static stability | Goes on without having to change anything |
 | Correlated failure | Several fail for the same reason |
+| RPO, RTO | How much may be lost; how long may it take |
+| Active–passive, active–active | One works, one waits; all work |
+| Home region | The one place where a customer is written |
+| Data residency | Data must stay in one legal area |
 
 ## Exercises
 

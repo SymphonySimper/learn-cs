@@ -319,5 +319,6 @@
 
 - [Glossary](reference/glossary.md) <!-- reference/glossary.md -->
 - [How to read technical discussions](reference/reading-discussions.md) <!-- reference/reading-discussions.md -->
+- [Interviews](reference/interviews.md) <!-- reference/interviews.md -->
 - [Projects to build](reference/projects.md) <!-- reference/projects.md -->
 - [Reading list](reference/reading-list.md) <!-- reference/reading-list.md -->

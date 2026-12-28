@@ -103,6 +103,20 @@ Defences: few dependencies, lock files with checksums, updates with a few days' 
 - **Race conditions**: redeem a voucher twenty times in the same millisecond. Transactions and unique constraints in the database.
 - **Error messages**: details in the log, not on the page.
 
+## Bots and abuse
+
+Not every attack breaks something. Many use your site exactly as built, only a million times: trying stolen passwords (**credential stuffing**), false accounts, bought-up tickets, spam, copied content, tried-out card numbers.
+
+You can't keep bots out completely. You make it *more expensive* than it's worth:
+
+1. **Limits at several levels**: per address, account, device, card, and for the whole system. Only per IP is useless: attackers rent millions of home connections (**residential proxies**), while a whole university may sit behind one address.
+2. **Cost where the value is**: confirm the phone number not at registration but before the first payout.
+3. **Signals**: age of the account, speed of typing, impossible travel, a TLS fingerprint that doesn't match the claimed browser. One proves nothing, and together they give a score.
+4. **CAPTCHA**: programs and paid people solve them for a fraction of a cent, and people with disabilities fail. Use them only on suspicion, never for everybody.
+5. **React quietly**: slow down, hold for review. A clear "blocked" tells the attacker what to change.
+
+Good bots (search engines) identify themselves; verify by DNS rather than by name. `robots.txt` is a request, not a lock. And measure those wrongly blocked too: they're customers, and they usually don't complain, they leave.
+
 ## Headers for a start
 
 ```text
@@ -125,6 +139,9 @@ Referrer-Policy: strict-origin-when-cross-origin
 | OWASP Top 10 | List of the most important classes |
 | SBOM, SCA | List of components; checking them for known holes |
 | WAF | Filter in front of it, a second layer |
+| Credential stuffing | Trying stolen passwords elsewhere |
+| Residential proxy | Traffic through ordinary homes |
+| Scraping | Collecting content automatically |
 
 ## Exercises
 

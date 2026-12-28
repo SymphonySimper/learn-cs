@@ -41,6 +41,31 @@ Before measuring, estimate. From the machine part:
 perf record -g ./program && perf report
 ```
 
+## "The machine is slow": the first five minutes
+
+You're logged in to a server, and something is wrong. Look at each resource in turn, before you have a theory. For each: how *busy* is it, is anything *waiting*, are there *errors* (**USE**: utilisation, saturation, errors)?
+
+| Look at | With | Suspicious | Then |
+|---|---|---|---|
+| Overview | `uptime`, `top` | **load** far above the number of cores | which of the next rows? |
+| CPU | `top`, key `1` | `us` high: programs. `sy` high: kernel. `st`: the neighbour on the same host | profiler (above) |
+| Waiting for disk | `vmstat 1`, column `wa` and `b` | high, with the CPU idle | `iostat -x 1`: which disk? |
+| Memory | `free -h` | *available* small (not *free*!); `si`/`so` in `vmstat` not 0: it's swapping | [memory](../os/memory.md) |
+| Disk full | `df -h`, `df -i` | 100%, or **inodes** used up by millions of small files | `du -xh / \| sort -h \| tail` |
+| Network | `ss -s`, `ss -tnp` | thousands in `CLOSE-WAIT` (*your* program doesn't close) or `SYN-SENT` (the other side doesn't answer) | [TCP](../networks/tcp.md) |
+| Kernel | `dmesg -T \| tail` | "Out of memory: Killed process", disk errors | |
+| The service | `journalctl -u shop --since "10 min ago"` | first error, not the last | |
+| One process | `strace -f -p PID`, `lsof -p PID` | hangs in *one* call | |
+
+Things that confuse everyone the first time:
+
+- **Load** on Linux counts runnable processes *and* those waiting for the disk. A load of 40 with an idle CPU means: disk or network drive.
+- `df` says full, `du` finds nothing: a *deleted* file is still open in a program. `lsof +L1` finds it; restarting the program frees the space.
+- Little "free" memory is normal. Linux uses the rest as a file cache, and gives it back on demand.
+- Everything looks healthy, and it's still slow: the program is waiting for *another* service, or for a lock.
+
+And first of all: *what has changed?* Before you alter anything, write down what you saw.
+
 ## The order of the levers
 
 From large to small:
@@ -134,6 +159,9 @@ From the queueing chapter: at 50% utilisation, waiting time = working time. At 9
 | Regression | Has got slower |
 | Fast path, slow path | Short way for the usual case |
 | Microbenchmark | Measures one small thing |
+| USE method | Per resource: utilisation, saturation, errors |
+| Load average | Running and waiting processes |
+| I/O wait | CPU idle, since the disk is not ready |
 
 ## Exercises
 

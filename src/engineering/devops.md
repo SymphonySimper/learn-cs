@@ -141,7 +141,7 @@ Somebody is **on call**. The pager rings at 3 a.m.:
 5. **Status page**: honest, early, regular. "We're looking into it" is better than silence.
 6. Afterwards the **postmortem**, blameless: timeline, effects, causes (plural), what went *well*, measures with a name and date.
 
-**Five whys**: The site was down. Why? Disk full. Why? Logs weren't rotated. Why? New server without the standard setup. Why? Created by hand. → *There* is something to improve. Don't stop at "Tim made a mistake".
+**Five whys**: The site was down. Why? Disk full. Why? Logs weren't rotated. Why? New server without the standard setup. Why? Created by hand. → *There* is something to improve. Don't stop at "Tim made a mistake": human error is where the question begins. Why was that mistake so easy to make?
 
 A **runbook** per alarm: what does it mean, what do I look at, what do I do? If the steps are always the same, make a program out of it.
 

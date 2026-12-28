@@ -98,10 +98,7 @@ Wake somebody only if **users are suffering now** and **a human has to act**.
 
 ## When something burns
 
-1. **Mitigate first, understand later.** Roll back, switch off, redirect. What was changed last?
-2. One person **coordinates** (incident commander), others investigate. One writes along.
-3. **Tell** the users, early and honestly.
-4. Afterwards, a **blameless postmortem**: timeline, effects, contributing causes, measures with owners. "Human error" is not a cause but the beginning of the question: why was that mistake so easy to make?
+**Limit the damage first, understand later**: roll back, switch off, redirect. Afterwards write a blameless **postmortem**. The whole procedure, with roles and levels, is in [DevOps in practice](../engineering/devops.md).
 
 ## Debugging in production
 
