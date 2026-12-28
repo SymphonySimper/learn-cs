@@ -122,7 +122,7 @@ CSES (cses.fi/problemset, free) has the best-ordered collection. The names below
 | 1–2 | [Big O](big-o.md), [sequences](sequences.md) | *Weird Algorithm, Missing Number, Repetitions, Increasing Array* | loops and arrays no longer feel strange |
 | 3–4 | [sorting by hand](sorting-by-hand.md), [sorting](sorting.md), [hash tables](hash-tables.md) | *Distinct Numbers, Apartments, Ferris Wheel, Sum of Two Values* | you think "would sorting help?" by yourself |
 | 5–6 | patterns 2–7 above | *Maximum Subarray Sum, Playlist, Static Range Sum Queries, Nearest Smaller Values, Factory Machines* | you name the pattern before you write |
-| 7 | [recursion](recursion.md), [trees](trees.md) | *Creating Strings, Apple Division, Subordinates* | you trust the smaller call |
+| 7 | [recursion](recursion.md), [trees by hand](trees-by-hand.md), [trees](trees.md) | *Creating Strings, Apple Division, Subordinates* | you trust the smaller call |
 | 8–9 | [BFS and DFS by hand](search-by-hand.md), [graphs](graphs.md) | *Counting Rooms, Labyrinth, Building Roads, Message Route, Course Schedule* | you write both from memory in 10 minutes |
 | 10–12 | [DP by hand](dp-by-hand.md), [dynamic programming](dynamic-programming.md) | *Dice Combinations, Minimizing Coins, Grid Paths, Book Shop, Edit Distance* | you can say what `f` means in one sentence |
 | 13–14 | [heaps](heaps.md), [greedy](greedy.md), [grouping](grouping.md) | *Movie Festival, Shortest Routes I, Road Construction* | |

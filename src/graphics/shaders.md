@@ -1,5 +1,7 @@
 # Writing shaders
 
+If you have never written one, begin with [your first shader](shaders-by-hand.md).
+
 A **shader** is a small program that runs for each corner or each pixel. A 4K picture has 8 million pixels; at 60 frames that is half a billion calls per second. This only works because all of them run at the same time and none knows about the others.
 
 ## Thinking in pixels

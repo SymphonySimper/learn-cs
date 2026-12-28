@@ -1,5 +1,7 @@
 # Trees and balanced trees
 
+If trees are new to you, begin with [step by step](trees-by-hand.md).
+
 A hash table finds a key at once, but it knows nothing about order. When you ask for "all orders between March and May", or "the next free number", you need a structure that keeps things sorted *and* allows cheap changes. That is a search tree.
 
 ## Walking a tree

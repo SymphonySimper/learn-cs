@@ -1,5 +1,7 @@
 # SIMD, GPUs and accelerators
 
+If this is new to you, begin with [SIMD, GPUs and CUDA from the basics](gpu-by-hand.md).
+
 If you must do the same thing to a million numbers, fetching and decoding the same instruction a million times is a waste. Data parallelism is the cure, in two sizes: SIMD inside a CPU core, and the GPU.
 
 ## SIMD

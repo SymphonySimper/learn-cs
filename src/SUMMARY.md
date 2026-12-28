@@ -37,6 +37,7 @@
 - [The memory hierarchy and caches](machine/caches.md) <!-- machine/caches.md -->
 - [Virtual memory](machine/virtual-memory.md) <!-- machine/virtual-memory.md -->
 - [Many cores: coherence and memory ordering](machine/multicore.md) <!-- machine/multicore.md -->
+- [SIMD, GPUs and CUDA from the basics](machine/gpu-by-hand.md) <!-- machine/gpu-by-hand.md -->
 - [SIMD, GPUs and accelerators](machine/gpu.md) <!-- machine/gpu.md -->
 - [Storage devices](machine/storage.md) <!-- machine/storage.md -->
 - [Buses, interrupts and devices](machine/devices.md) <!-- machine/devices.md -->
@@ -73,6 +74,7 @@
 - [Sorting, step by step](algorithms/sorting-by-hand.md) <!-- algorithms/sorting-by-hand.md -->
 - [Sorting and searching](algorithms/sorting.md) <!-- algorithms/sorting.md -->
 - [Hash tables](algorithms/hash-tables.md) <!-- algorithms/hash-tables.md -->
+- [Trees and B-trees, step by step](algorithms/trees-by-hand.md) <!-- algorithms/trees-by-hand.md -->
 - [Trees and balanced trees](algorithms/trees.md) <!-- algorithms/trees.md -->
 - [Heaps and priority queues](algorithms/heaps.md) <!-- algorithms/heaps.md -->
 - [BFS and DFS, step by step](algorithms/search-by-hand.md) <!-- algorithms/search-by-hand.md -->
@@ -104,6 +106,7 @@
 - [Object orientation](languages/objects.md) <!-- languages/objects.md -->
 - [Functional programming](languages/functional.md) <!-- languages/functional.md -->
 - [Type systems](languages/types.md) <!-- languages/types.md -->
+- [How a language works, step by step](languages/by-hand.md) <!-- languages/by-hand.md -->
 - [Lexing and parsing](languages/parsing.md) <!-- languages/parsing.md -->
 - [Interpreters and virtual machines](languages/interpreters.md) <!-- languages/interpreters.md -->
 - [Garbage collection and memory management](languages/garbage-collection.md) <!-- languages/garbage-collection.md -->
@@ -219,6 +222,7 @@
 - [Transforms: matrices, cameras and quaternions](graphics/transforms.md) <!-- graphics/transforms.md -->
 - [Build a software rasteriser](graphics/rasteriser.md) <!-- graphics/rasteriser.md -->
 - [The GPU pipeline](graphics/gpu-pipeline.md) <!-- graphics/gpu-pipeline.md -->
+- [Your first shader, step by step](graphics/shaders-by-hand.md) <!-- graphics/shaders-by-hand.md -->
 - [Writing shaders](graphics/shaders.md) <!-- graphics/shaders.md -->
 - [Light and materials](graphics/lighting.md) <!-- graphics/lighting.md -->
 - [Shadows and real-time tricks](graphics/realtime.md) <!-- graphics/realtime.md -->

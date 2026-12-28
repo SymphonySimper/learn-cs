@@ -1,5 +1,7 @@
 # Lexing and parsing
 
+If words like token and AST are new to you, begin with [how a language works](by-hand.md).
+
 In the next chapters we build a small programming language, in C. It has numbers, variables, `if`, `while` and functions. This chapter turns text into structure.
 
 ```text
