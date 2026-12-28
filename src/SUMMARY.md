@@ -129,14 +129,14 @@
 
 # Security and cryptography
 
-- [Thinking about security]() <!-- security/thinking.md -->
-- [Symmetric cryptography and hashing]() <!-- security/symmetric.md -->
-- [Public-key cryptography]() <!-- security/public-key.md -->
-- [Authentication and authorisation]() <!-- security/auth.md -->
-- [Memory safety exploits and defences]() <!-- security/memory-exploits.md -->
-- [Web security]() <!-- security/web.md -->
-- [Systems, supply chain and operations security]() <!-- security/systems.md -->
-- [Advanced cryptography]() <!-- security/advanced-crypto.md -->
+- [Thinking about security](security/thinking.md) <!-- security/thinking.md -->
+- [Symmetric cryptography and hashing](security/symmetric.md) <!-- security/symmetric.md -->
+- [Public-key cryptography](security/public-key.md) <!-- security/public-key.md -->
+- [Authentication and authorisation](security/auth.md) <!-- security/auth.md -->
+- [Memory safety exploits and defences](security/memory-exploits.md) <!-- security/memory-exploits.md -->
+- [Web security](security/web.md) <!-- security/web.md -->
+- [Systems, supply chain and operations security](security/systems.md) <!-- security/systems.md -->
+- [Advanced cryptography](security/advanced-crypto.md) <!-- security/advanced-crypto.md -->
 
 # Databases
 
