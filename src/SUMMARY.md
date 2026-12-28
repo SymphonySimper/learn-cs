@@ -253,14 +253,14 @@
 
 # Large language models
 
-- [Tokens and language modelling]() <!-- llm/tokens.md -->
-- [Attention and the transformer]() <!-- llm/transformer.md -->
-- [Write a tiny GPT]() <!-- llm/build.md -->
-- [Pre-training and scaling]() <!-- llm/pretraining.md -->
-- [Fine-tuning and alignment]() <!-- llm/alignment.md -->
-- [Inference and serving]() <!-- llm/inference.md -->
-- [Prompting, retrieval and agents]() <!-- llm/agents.md -->
-- [Evaluation, safety and limits]() <!-- llm/limits.md -->
+- [Tokens and language modelling](llm/tokens.md) <!-- llm/tokens.md -->
+- [Attention and the transformer](llm/transformer.md) <!-- llm/transformer.md -->
+- [Write a tiny GPT](llm/build.md) <!-- llm/build.md -->
+- [Pre-training and scaling](llm/pretraining.md) <!-- llm/pretraining.md -->
+- [Fine-tuning and alignment](llm/alignment.md) <!-- llm/alignment.md -->
+- [Inference and serving](llm/inference.md) <!-- llm/inference.md -->
+- [Prompting, retrieval and agents](llm/agents.md) <!-- llm/agents.md -->
+- [Evaluation, safety and limits](llm/limits.md) <!-- llm/limits.md -->
 
 # Classical AI and robotics
 
