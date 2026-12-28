@@ -106,11 +106,11 @@
 
 # Rust
 
-- [Rust for people who know C]() <!-- rust/basics.md -->
-- [Ownership, borrowing and lifetimes]() <!-- rust/ownership.md -->
-- [Traits, generics and errors]() <!-- rust/traits.md -->
-- [Concurrency and async Rust]() <!-- rust/async.md -->
-- [Unsafe Rust and FFI]() <!-- rust/unsafe.md -->
+- [Rust for people who know C](rust/basics.md) <!-- rust/basics.md -->
+- [Ownership, borrowing and lifetimes](rust/ownership.md) <!-- rust/ownership.md -->
+- [Traits, generics and errors](rust/traits.md) <!-- rust/traits.md -->
+- [Concurrency and async Rust](rust/async.md) <!-- rust/async.md -->
+- [Unsafe Rust and FFI](rust/unsafe.md) <!-- rust/unsafe.md -->
 
 # Networks
 
