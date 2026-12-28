@@ -42,6 +42,7 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **Abstraction**: A simpler description that hides how something works ([The map of computer science](../map.md))
 - **Abstraction, leaky**: Leaving out details; details get through after all ([Software design](../engineering/design.md))
 - **AC, WA, TLE, MLE**: Accepted; wrong; too slow; too much memory ([Problem patterns and a practice path](../algorithms/practice.md))
+- **Accepting state**: Ends here = yes ([State machines and automata, step by step](../theory/by-hand.md))
 - **Access pattern**: The questions that must be fast ([NoSQL and when to use it](../databases/nosql.md))
 - **Access / refresh token**: Short, for requests; long, for renewing ([Tokens in practice: JWT, refresh and API keys](../security/tokens.md))
 - **Accidentally quadratic**: A hidden loop inside a loop ([Measuring algorithms: Big O](../algorithms/big-o.md))
@@ -51,6 +52,7 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **Ack, visibility timeout**: Confirmation; how long a message is hidden from others ([Messaging, logs and stream processing](../distributed/streams.md))
 - **ACME, HTTP-01, DNS-01**: Automatic issuing; its two usual proofs ([Certificates by hand](../networks/certificates.md))
 - **Acquire / release**: One-way barriers for publishing data ([Many cores: coherence and memory ordering](../machine/multicore.md))
+- **action**: see *Guard*
 - **action**: see *Store*
 - **action**: see *Transformation*
 - **Activation, ReLU, GELU, tanh**: The bend ([Neural networks and backpropagation](../ml/neural-networks.md))
@@ -186,6 +188,7 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **Auto-vectorisation**: The compiler turns a loop into SIMD ([SIMD, GPUs and CUDA from the basics](../machine/gpu-by-hand.md))
 - **Autodiff**: Computing exact derivatives by following the program ([Calculus: derivatives](../maths/derivatives.md))
 - **Autograd**: Automatic differentiation ([Neural networks and backpropagation](../ml/neural-networks.md))
+- **Automaton, automata**: The same in theory; plural ([State machines and automata, step by step](../theory/by-hand.md))
 - **AutoML**: Automatic search for model and settings ([ML in production](../ml/systems.md))
 - **Autoregressive**: Based on its own previous outputs ([Sequences: from n-grams to attention](../ml/sequences.md))
 - **Autoscaling, scale to zero**: Quantity follows load; down to nothing ([Cloud and infrastructure as code](../engineering/cloud.md))
@@ -762,6 +765,7 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **DDD, bounded context, aggregate**: Modelling by domain; area with one language; unit of consistency ([Monoliths, services and boundaries](../backend/architecture.md))
 - **DDL, DML**: Statements for structure; for data ([SQL from the basics to window functions](../databases/sql.md))
 - **Dead letter queue**: For the hopeless ones ([Background work and event-driven systems](../backend/queues.md))
+- **Dead / sink state**: You never get out again ([State machines and automata, step by step](../theory/by-hand.md))
 - **Dead zone**: Ignored centre of the stick ([The game loop and input](../games/loop.md))
 - **Deadline propagation**: Passing on the remaining time ([Real-time protocols and RPC](../networks/realtime.md))
 - **Deadlock, livelock**: Waiting for each other for ever; busy without progress ([Deadlock, lock-free code and concurrency models](../os/concurrency.md))
@@ -832,6 +836,7 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **Device shadow, digital twin**: State in the cloud; model of the real thing ([Edge computing and the internet of things](../engineering/edge.md))
 - **DevOps, SRE, platform engineering**: Together; with software methods; building the common road ([DevOps in practice](../engineering/devops.md))
 - **DFA, NFA**: Deterministic, nondeterministic finite automaton ([Automata and regular languages](../theory/automata.md))
+- **DFA, NFA**: Exactly one arrow per letter; several allowed ([State machines and automata, step by step](../theory/by-hand.md))
 - **DFIR**: Digital forensics and incident response ([Reverse engineering and forensics](../security/reversing.md))
 - **DFS**: see *BFS*
 - **DH, ECDH**: Agree on a shared secret in public ([Public-key cryptography](../security/public-key.md))
@@ -1030,6 +1035,7 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **Eulerian / Lagrangian**: Fixed grid / moving along ([Soft bodies, cloth and fluids](../physics/fluids.md))
 - **EV**: see *DV*
 - **Eval**: Test set for model behaviour ([RAG, tools and agents](../llm/agents.md))
+- **Event, input, symbol**: What happens; the letter that's read ([State machines and automata, step by step](../theory/by-hand.md))
 - **Event-driven architecture**: Parts react to events ([Background work and event-driven systems](../backend/queues.md))
 - **Event loop**: Takes one task after the other ([Async and the event loop](../web/event-loop.md))
 - **Event loop, reactor**: Wait for events, run handlers, repeat ([Blocking, polling and asynchronous I/O](../os/io.md))
@@ -1207,6 +1213,7 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **Frustum**: Visible truncated pyramid ([Transforms: matrices, cameras and quaternions](../graphics/transforms.md))
 - **fsck**: Checks and repairs a file system ([File systems](../os/file-systems.md))
 - **FSM**: Finite state machine ([Circuits that compute and remember](../machine/circuits.md))
+- **FSM**: Finite state machine ([State machines and automata, step by step](../theory/by-hand.md))
 - **FSM, BT, GOAP, utility AI**: Four kinds of decision-making ([Game AI and pathfinding](../games/ai.md))
 - **fsync**: "Do not return until it is safe" ([Storage devices](../machine/storage.md))
 - **fsync, flush**: Force it onto the disk ([Recovery and logging](../databases/recovery.md))
@@ -1309,6 +1316,7 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **Ground truth**: What is really right ([What learning means](../ml/foundations.md))
 - **Grounding**: Supporting by sources ([RAG, tools and agents](../llm/agents.md))
 - **GRPO**: see *RLHF*
+- **Guard, action**: Condition for a transition; what's done at it ([State machines and automata, step by step](../theory/by-hand.md))
 - **Guard page**: An unmapped page that catches overflows ([The stack, the heap and allocators](../c/allocators.md))
 - **Guardrail metric**: Must not get worse ([Evaluating honestly](../ml/evaluation.md))
 - **guardrail metric**: see *A/B test*
@@ -1511,6 +1519,7 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **Inlining**: Replacing a call by the body of the function ([Compiling, linking and loading](../c/linking.md))
 - **Inode**: The record of a file, without its name ([File systems](../os/file-systems.md))
 - **INP**: see *LCP*
+- **input**: see *Event*
 - **Input buffering, coyote time**: Remembering presses; edge tolerance ([The game loop and input](../games/loop.md))
 - **Input lag**: From the press to the picture ([The game loop and input](../games/loop.md))
 - **insertion**: see *Selection*
@@ -2961,12 +2970,14 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **State**: What `f` depends on ([Dynamic programming, step by step](../algorithms/dp-by-hand.md))
 - **State**: What a system remembers, and so what can change ([The map of computer science](../map.md))
 - **State**: What describes a subproblem ([Dynamic programming](../algorithms/dynamic-programming.md))
+- **State**: What you need to know about the past, always exactly one ([State machines and automata, step by step](../theory/by-hand.md))
 - **state**: see *Drift*
 - **state**: see *Props*
 - **State-based / op-based**: Send states / single operations ([CRDTs and local-first software](../distributed/crdts.md))
 - **state hoisting**: see *Recomposition*
 - **State machine**: An automaton in practice ([Automata and regular languages](../theory/automata.md))
 - **State space, branching factor**: All states; choices per step ([Search and constraint solving](../ai/search.md))
+- **Statechart**: State machine with states inside states ([State machines and automata, step by step](../theory/by-hand.md))
 - **Stateless**: Each request can be understood on its own ([HTTP](../networks/http.md))
 - **Stateless**: Nothing in the process that would be missed ([What a back end does](../backend/overview.md))
 - **Static / dynamic analysis**: Without / with running it ([Reverse engineering and forensics](../security/reversing.md))
@@ -3041,6 +3052,7 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **Swizzle**: Rearranging components ([Writing shaders](../graphics/shaders.md))
 - **Symbol**: A name for a function or a variable ([Compiling, linking and loading](../c/linking.md))
 - **symbol**: see *Alphabet*
+- **symbol**: see *Event*
 - **Symbolic execution**: Calculate with unknowns rather than values ([Formal verification](../frontiers/verification.md))
 - **Symbolication, dSYM, R8**: Addresses → names; the file for it; shortens on Android ([Building mobile apps](../engineering/mobile.md))
 - **symlink**: see *Hard link*
@@ -3191,6 +3203,7 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **Transcoding, ABR ladder**: Converting; list of qualities ([System design: case studies](../backend/case-studies.md))
 - **Transformation, action**: Only plans; sets it off ([Hadoop, Spark and what a job really does](../distributed/spark.md))
 - **transit**: see *AS*
+- **Transition**: Arrow: from here, with this, to there ([State machines and automata, step by step](../theory/by-hand.md))
 - **Transition, recurrence**: How a state follows from smaller ones ([Dynamic programming, step by step](../algorithms/dp-by-hand.md))
 - **transition**: see *Recurrence*
 - **Transitive dependency**: Dependency of a dependency ([Builds, packages and CI](../engineering/builds.md))

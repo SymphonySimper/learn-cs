@@ -95,6 +95,7 @@
 
 # Theory of computation
 
+- [State machines and automata, step by step](theory/by-hand.md) <!-- theory/by-hand.md -->
 - [Automata and regular languages](theory/automata.md) <!-- theory/automata.md -->
 - [Grammars and context-free languages](theory/grammars.md) <!-- theory/grammars.md -->
 - [Turing machines and computability](theory/computability.md) <!-- theory/computability.md -->

@@ -1,5 +1,7 @@
 # Automata and regular languages
 
+If you never quite understood what a state machine is, begin with [step by step](by-hand.md).
+
 What can a computer do *in principle*? To answer this, theory studies machines so simple that you can prove things about them. We begin with the weakest: machines with no memory except the state they are in. They turn out to be very useful.
 
 ## Languages

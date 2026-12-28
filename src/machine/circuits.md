@@ -107,7 +107,7 @@ A **decoder** turns an n-bit address into one active line out of \\( 2^n \\), wh
 
 ## State machines
 
-Combine registers (the current **state**) with logic (what comes next), and you have a **finite state machine**:
+Combine registers (the current **state**) with logic (what comes next), and you have a **finite state machine** ([explained slowly later](../theory/by-hand.md)):
 
 ```text
                 +-------- coin -------+
