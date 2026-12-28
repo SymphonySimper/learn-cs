@@ -155,17 +155,17 @@
 
 # Distributed systems
 
-- [Why distributed systems are hard]() <!-- distributed/why.md -->
-- [Time, clocks and ordering]() <!-- distributed/time.md -->
-- [Replication]() <!-- distributed/replication.md -->
-- [Consistency models and CAP]() <!-- distributed/consistency.md -->
-- [Consensus: Paxos and Raft]() <!-- distributed/consensus.md -->
-- [Partitioning and sharding]() <!-- distributed/partitioning.md -->
-- [Distributed transactions]() <!-- distributed/transactions.md -->
-- [Messaging, logs and stream processing]() <!-- distributed/streams.md -->
-- [CRDTs and local-first software]() <!-- distributed/crdts.md -->
-- [Batch processing and big data]() <!-- distributed/batch.md -->
-- [Failure, resilience and testing]() <!-- distributed/resilience.md -->
+- [Why distributed systems are hard](distributed/why.md) <!-- distributed/why.md -->
+- [Time, clocks and ordering](distributed/time.md) <!-- distributed/time.md -->
+- [Replication](distributed/replication.md) <!-- distributed/replication.md -->
+- [Consistency models and CAP](distributed/consistency.md) <!-- distributed/consistency.md -->
+- [Consensus: Paxos and Raft](distributed/consensus.md) <!-- distributed/consensus.md -->
+- [Partitioning and sharding](distributed/partitioning.md) <!-- distributed/partitioning.md -->
+- [Distributed transactions](distributed/transactions.md) <!-- distributed/transactions.md -->
+- [Messaging, logs and stream processing](distributed/streams.md) <!-- distributed/streams.md -->
+- [CRDTs and local-first software](distributed/crdts.md) <!-- distributed/crdts.md -->
+- [Batch processing and big data](distributed/batch.md) <!-- distributed/batch.md -->
+- [Failure, resilience and testing](distributed/resilience.md) <!-- distributed/resilience.md -->
 
 # System design and back end
 
