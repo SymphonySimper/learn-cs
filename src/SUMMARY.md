@@ -52,17 +52,17 @@
 
 # Operating systems
 
-- [What an operating system does]() <!-- os/overview.md -->
-- [Processes and system calls]() <!-- os/processes.md -->
-- [Scheduling]() <!-- os/scheduling.md -->
-- [Threads and synchronisation]() <!-- os/synchronisation.md -->
-- [Deadlock, lock-free code and concurrency models]() <!-- os/concurrency.md -->
-- [Memory management in the kernel]() <!-- os/memory.md -->
-- [File systems]() <!-- os/file-systems.md -->
-- [Blocking, polling and asynchronous I/O]() <!-- os/io.md -->
-- [Shells, terminals and signals]() <!-- os/shells.md -->
-- [Containers and virtual machines]() <!-- os/containers.md -->
-- [Kernel design]() <!-- os/kernels.md -->
+- [What an operating system does](os/overview.md) <!-- os/overview.md -->
+- [Processes and system calls](os/processes.md) <!-- os/processes.md -->
+- [Scheduling](os/scheduling.md) <!-- os/scheduling.md -->
+- [Threads and synchronisation](os/synchronisation.md) <!-- os/synchronisation.md -->
+- [Deadlock, lock-free code and concurrency models](os/concurrency.md) <!-- os/concurrency.md -->
+- [Memory management in the kernel](os/memory.md) <!-- os/memory.md -->
+- [File systems](os/file-systems.md) <!-- os/file-systems.md -->
+- [Blocking, polling and asynchronous I/O](os/io.md) <!-- os/io.md -->
+- [Shells, terminals and signals](os/shells.md) <!-- os/shells.md -->
+- [Containers and virtual machines](os/containers.md) <!-- os/containers.md -->
+- [Kernel design](os/kernels.md) <!-- os/kernels.md -->
 
 # Data structures and algorithms
 
