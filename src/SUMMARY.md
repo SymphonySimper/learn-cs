@@ -220,21 +220,21 @@
 
 # Game programming
 
-- [The game loop]() <!-- games/loop.md -->
-- [Game engine architecture]() <!-- games/architecture.md -->
-- [Game mathematics]() <!-- games/maths.md -->
-- [Game AI]() <!-- games/ai.md -->
-- [Procedural generation]() <!-- games/procedural.md -->
-- [Multiplayer networking]() <!-- games/netcode.md -->
-- [Performance and memory in games]() <!-- games/performance.md -->
-- [Design, feel and production]() <!-- games/design.md -->
+- [The game loop](games/loop.md) <!-- games/loop.md -->
+- [Game engine architecture](games/architecture.md) <!-- games/architecture.md -->
+- [Game mathematics](games/maths.md) <!-- games/maths.md -->
+- [Game AI](games/ai.md) <!-- games/ai.md -->
+- [Procedural generation](games/procedural.md) <!-- games/procedural.md -->
+- [Multiplayer networking](games/netcode.md) <!-- games/netcode.md -->
+- [Performance and memory in games](games/performance.md) <!-- games/performance.md -->
+- [Design, feel and production](games/design.md) <!-- games/design.md -->
 
 # Signals, audio and media
 
-- [Signals, sampling and Fourier]() <!-- media/signals.md -->
-- [Digital audio and synthesis]() <!-- media/audio.md -->
-- [Compression]() <!-- media/compression.md -->
-- [Image and video codecs]() <!-- media/video.md -->
+- [Signals, sampling and Fourier](media/signals.md) <!-- media/signals.md -->
+- [Digital audio and synthesis](media/audio.md) <!-- media/audio.md -->
+- [Compression](media/compression.md) <!-- media/compression.md -->
+- [Image and video codecs](media/video.md) <!-- media/video.md -->
 
 # Machine learning
 
