@@ -30,7 +30,7 @@ impl Topic {
 
 fn main() {
     let mut t = Topic::new(2);
-    for (k, v) in [("ann", "created"), ("bob", "created"), ("ann", "paid"), ("ann", "shipped")] {
+    for (k, v) in [("ann", "created"), ("bea", "created"), ("ann", "paid"), ("ann", "shipped")] {
         t.publish(k, v);
     }
     for p in 0..2 { println!("partition {p}: {:?}", t.partitions[p]); }
@@ -42,11 +42,11 @@ fn main() {
 ```
 
 ```output
-partition 0: []
-partition 1: [("ann", "created"), ("bob", "created"), ("ann", "paid"), ("ann", "shipped")]
-mail reads  ["created", "created", "paid", "shipped"]
-mail resumes ["paid", "shipped"]
-stats, a new group, sees all 4
+partition 0: [("bea", "created")]
+partition 1: [("ann", "created"), ("ann", "paid"), ("ann", "shipped")]
+mail reads  ["created", "paid", "shipped"]
+mail resumes ["shipped"]
+stats, a new group, sees all 3
 ```
 
 **Order** exists only *within a partition*. So take as key what must stay in order: the order number, the customer. Within a **consumer group**, each partition belongs to exactly one member. With 12 partitions, at most 12 members work in parallel.
