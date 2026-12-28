@@ -140,18 +140,18 @@
 
 # Databases
 
-- [The relational model and SQL]() <!-- databases/relational.md -->
-- [SQL in depth]() <!-- databases/sql.md -->
-- [Schema design and normalisation]() <!-- databases/design.md -->
-- [Storage engines: B-trees and LSM trees]() <!-- databases/storage-engines.md -->
-- [Indexes]() <!-- databases/indexes.md -->
-- [Query planning and execution]() <!-- databases/queries.md -->
-- [Transactions and isolation]() <!-- databases/transactions.md -->
-- [Logging and recovery]() <!-- databases/recovery.md -->
-- [Beyond relational: NoSQL and friends]() <!-- databases/nosql.md -->
-- [Analytics: columns, warehouses and lakes]() <!-- databases/analytics.md -->
-- [Search engines and vector search]() <!-- databases/search.md -->
-- [Write your own database]() <!-- databases/build.md -->
+- [The relational model and SQL](databases/relational.md) <!-- databases/relational.md -->
+- [SQL in depth](databases/sql.md) <!-- databases/sql.md -->
+- [Schema design and normalisation](databases/design.md) <!-- databases/design.md -->
+- [Storage engines: B-trees and LSM trees](databases/storage-engines.md) <!-- databases/storage-engines.md -->
+- [Indexes](databases/indexes.md) <!-- databases/indexes.md -->
+- [Query planning and execution](databases/queries.md) <!-- databases/queries.md -->
+- [Transactions and isolation](databases/transactions.md) <!-- databases/transactions.md -->
+- [Logging and recovery](databases/recovery.md) <!-- databases/recovery.md -->
+- [Beyond relational: NoSQL and friends](databases/nosql.md) <!-- databases/nosql.md -->
+- [Analytics: columns, warehouses and lakes](databases/analytics.md) <!-- databases/analytics.md -->
+- [Search engines and vector search](databases/search.md) <!-- databases/search.md -->
+- [Write your own database](databases/build.md) <!-- databases/build.md -->
 
 # Distributed systems
 
