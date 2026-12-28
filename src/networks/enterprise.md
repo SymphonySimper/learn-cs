@@ -67,7 +67,7 @@ The problem: you want to use 50 services without giving any of them your passwor
 The wiki never talks to the KDC, and never sees your password. The cinema ticket principle: whoever checks it need not know the box office's customers.
 
 - Everything depends on **clocks** (5 minutes tolerance) and on **DNS names**. These two cause most errors.
-- **Pass the ticket, golden ticket**: whoever steals the KDC's own key can write tickets for anybody.
+- **Pass the ticket**: use a genuine ticket stolen from memory. **Golden ticket**: whoever steals the KDC's own key can write tickets for anybody.
 
 ## Working from outside: VPN
 

@@ -33,7 +33,7 @@ S: 250 queued
 There are two senders, as with a paper letter: one on the *envelope* and one on the *letterhead*. Neither was ever checked. So forging email was trivial, and three additions repair it, all through DNS:
 
 - **SPF**: "mail from my domain comes only from these IP addresses." Checks the envelope. Breaks when mail is forwarded.
-- **DKIM**: the sending server *signs* the mail, and the public key is in DNS. Survives forwarding.
+- **DKIM**: the sending server *signs* the mail, and the public key is in DNS. Survives forwarding, as long as nobody changes the mail.
 - **DMARC**: the name on the *letterhead* must match what SPF or DKIM has proven, and says what happens otherwise: `none`, `quarantine`, `reject`. And send me reports.
 
 ```python
@@ -54,17 +54,19 @@ def receive(ip, envelope, letterhead, signed_by=None, key=None):
 print("real mail:       ", receive("192.0.2.10", "news@bank.example", "news@bank.example", "bank.example", "bank-key"))
 print("crude forgery:   ", receive("203.0.113.9", "x@bank.example", "service@bank.example"))
 print("clever forgery:  ", receive("203.0.113.9", "x@spam.example", "service@bank.example", "spam.example", "spam-key"))
-print("forwarded by list:", receive("198.51.100.7", "news@bank.example", "news@bank.example", "bank.example", "bank-key"))
+print("forwarded as is:  ", receive("198.51.100.7", "news@bank.example", "news@bank.example", "bank.example", "bank-key"))
 ```
 
 ```output
 real mail:        SPF pass, DKIM pass -> deliver
 crude forgery:    SPF fail, DKIM none -> reject
 clever forgery:   SPF pass, DKIM pass -> reject
-forwarded by list: SPF fail, DKIM pass -> deliver
+forwarded as is:   SPF fail, DKIM pass -> deliver
 ```
 
 The third line is the reason for DMARC: SPF and DKIM both *pass*, for the wrong domain. Nobody but the machine notices.
+
+The last line is only this friendly because the mail was forwarded *unchanged*. **Mailing lists** usually add a footer or `[list]` to the subject. That breaks the DKIM signature, and with a strict DMARC rule the mail is refused. This is why many lists now write their own address into the sender line.
 
 **If your application sends mail**: use a service, unless mail is your business. The reputation of an IP address takes months to build up. Set SPF, DKIM and DMARC. Treat bounces: whoever keeps writing to dead addresses is regarded as a spammer. Separate the domain for password resets from the one for advertising.
 
@@ -83,7 +85,7 @@ ssh-keygen -t ed25519
 ssh-copy-id user@server
 ```
 
-The private key never leaves your machine: the server sends a challenge, and you sign it.
+The private key never leaves your machine: your computer signs data that contain the number of this very session. So the signature proves that you have the key, and is worthless in any other connection.
 
 What few people use, although it's the best part:
 

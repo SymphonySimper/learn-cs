@@ -80,7 +80,7 @@ The technical part, which is yours:
 - One address per content. If there are several: `<link rel="canonical">`.
 - `<title>` and description for each page. One `h1`. Sensible addresses.
 - Right status codes: 404 for missing (not 200 with "not found"), **301** when moving. A relaunch without redirects is the classic way of losing half one's visitors.
-- `sitemap.xml`; `robots.txt` controls *crawling*, not indexing (use `noindex` for that), and is no protection for secrets.
+- `sitemap.xml`; `robots.txt` controls *crawling*, not indexing (use `noindex` for that), and is no protection for secrets. Don't combine the two: if a page is blocked in `robots.txt`, the crawler never sees its `noindex`.
 - **Structured data** (JSON-LD, schema.org) for prices, ratings, events.
 - Speed: **Core Web Vitals** ([performance](performance.md)).
 - `hreflang` for languages; **Open Graph** tags for previews.

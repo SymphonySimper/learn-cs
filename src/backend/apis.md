@@ -58,6 +58,8 @@ The simple way: a form with `multipart/form-data`, through your server. For prof
 5. worker            check, scan, convert; then set status to "ready"
 ```
 
+(With S3 and its relatives, each part needs its own presigned URL, plus one call to begin and one to complete.)
+
 A **presigned URL** contains a signature by your server. The storage checks it without asking you. Downloads work the same way.
 
 What's forgotten: size limit *in the signature*. Don't believe the file name or stated type, look at the first bytes. A checksum. Serve foreign files from another domain, so that an uploaded HTML page can't act in your name. And uploads that nobody finishes: a rule that deletes them after a day.

@@ -39,6 +39,8 @@ The size of the input betrays what's expected (about 10⁸ simple steps per seco
 
 Stuck? Say it aloud, with what you've tried. The other person mostly wants to help, and what's being tested is how it is to work with you.
 
+The patterns with code, and a practice path from the very beginning, are in [their own chapter](../algorithms/practice.md).
+
 Practising: 60–100 problems by *pattern*, not 500 at random. 30 minutes each, then read the solution, and do it again a week later without help. A few times with a real person.
 
 ## The other rounds

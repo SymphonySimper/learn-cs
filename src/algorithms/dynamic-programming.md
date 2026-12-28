@@ -1,5 +1,7 @@
 # Dynamic programming
 
+If this is new to you, begin with [step by step](dp-by-hand.md).
+
 **Dynamic programming** (DP) means: solve each subproblem once, and store the answer. The name was chosen in the 1950s to sound impressive and says nothing about the method. It turns many exponential problems into polynomial ones. People find it hard because they try to guess the table. There is a procedure instead.
 
 ## The procedure

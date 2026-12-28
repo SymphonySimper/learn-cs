@@ -104,7 +104,7 @@ Without a licence, others may *not* use your code, even if it's public on GitHub
 
 **Copyleft** is the idea of using copyright to keep things free. In a company: a tool in CI that checks the licences of all dependencies. **Dual licence**: free under AGPL, or pay. **CLA**: contributors grant rights, so that the company can change the licence later, which some have done.
 
-**Patents** protect ideas, **copyright** the text, **trademarks** the name.
+**Patents** protect concrete inventions (not mere ideas), **copyright** the text, **trademarks** the name.
 
 ## Jargon you can now read
 

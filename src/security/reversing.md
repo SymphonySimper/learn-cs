@@ -101,7 +101,7 @@ The first rule: **don't destroy evidence.** Not even by looking at it.
 
 What people overlook:
 
-- **Deleted isn't gone.** Only the entry disappears, and the blocks remain until they're overwritten. **Carving** searches the raw disk for magic bytes. (SSDs with TRIM really do delete.)
+- **Deleted isn't gone.** Only the entry disappears, and the blocks remain until they're overwritten. **Carving** searches the raw disk for magic bytes. (With SSDs it's different: after TRIM, deleted blocks can usually no longer be read, and the controller erases them at some later time. Usually lost, but not a guarantee.)
 - Traces: browser history, `~/.bash_history`, Windows Prefetch and registry, thumbnails of deleted pictures, logs on *other* machines.
 - **Metadata**: photos contain place and camera, and documents their authors.
 - **Memory images** (Volatility): processes, keys, commands that never touched the disk.

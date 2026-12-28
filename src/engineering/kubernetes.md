@@ -26,7 +26,7 @@ What happens at `kubectl apply` for a deployment with 3 replicas?
 5. **Kubelet** there sees a pod for itself → fetches the image, starts it, reports "running".
 6. **Endpoint controller** sees ready pods → enters their addresses for the service.
 
-Six loops which know nothing of one another. If one fails, it goes on where it was after a restart, because the state lies in etcd.
+Steps 2 to 6 are five loops which know nothing of one another. If one fails, it goes on where it was after a restart, because the state lies in etcd.
 
 ```python
 import itertools

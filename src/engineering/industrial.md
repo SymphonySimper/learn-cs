@@ -139,6 +139,6 @@ What you can take with you to the web: define the safe state. Stop buttons that 
 ## Going deeper
 
 - *Engineering a Safer World*, Nancy Leveson. Free online.
-- "A Comprehensive Study of the Ariane 5 failure": the official report, 15 pages.
+- "Ariane 5 Flight 501 Failure: Report by the Inquiry Board", 1996. Short and very readable.
 - *Better Embedded System Software*, Philip Koopman, and his lectures on safety.
 - "Remote Exploitation of an Unaltered Passenger Vehicle", Miller and Valasek.

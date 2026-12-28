@@ -12,7 +12,7 @@ Four reasons for it: **latency**, **bandwidth** (100 cameras can't all send to t
 
 ## Functions at the CDN
 
-Cloudflare Workers, Lambda@Edge, Deno Deploy. Your code runs in 300 cities. For this, containers would be too heavy; they use **V8 isolates** or Wasm, which start in under a few milliseconds.
+Cloudflare Workers, Deno Deploy, Fastly Compute. Your code runs in dozens to hundreds of cities. For this, containers would be too heavy; they use **V8 isolates** or Wasm, which start within a few milliseconds. (Amazon's Lambda@Edge is the exception: ordinary Lambda functions in fewer, regional places.)
 
 Good for: redirects, A/B division, checking tokens, resizing pictures, assembling a page from cached parts.
 

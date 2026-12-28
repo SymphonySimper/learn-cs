@@ -124,23 +124,24 @@ A **webhook** is a reversed API: *they* call *you* when something happens. ("Pay
 5. Regularly ask for missed ones, since webhooks get lost.
 
 ```python
-import hmac, hashlib
+import hmac, hashlib, json
 
 SECRET, seen = b"shared once by hand", set()
 def signature(t, raw): return hmac.new(SECRET, f"{t}.".encode() + raw, hashlib.sha256).hexdigest()
-def receive(raw, t, sig, event, now):
+def receive(raw, t, sig, now):
     if not hmac.compare_digest(sig, signature(t, raw)): return 400, "forged"
     if abs(now - t) > 300: return 400, "too old"
+    event = json.loads(raw)["id"]                       # only now, and only from what was signed
     if event in seen: return 200, "already known"
     seen.add(event)
     return 200, "stored, will be processed"
 
-raw = b'{"type": "payment.succeeded", "amount": 1000}'
+raw = b'{"id": "evt_1", "type": "payment.succeeded", "amount": 1000}'
 sig = signature(1000, raw)
-print(receive(raw, 1000, sig, "evt_1", now=1002))
-print(receive(raw, 1000, sig, "evt_1", now=1060))
-print(receive(raw.replace(b"1000", b"9000"), 1000, sig, "evt_2", now=1002))
-print(receive(raw, 1000, sig, "evt_1", now=9000))
+print(receive(raw, 1000, sig, now=1002))
+print(receive(raw, 1000, sig, now=1060))
+print(receive(raw.replace(b"1000", b"9000"), 1000, sig, now=1002))
+print(receive(raw, 1000, sig, now=9000))
 ```
 
 ```output
@@ -149,6 +150,8 @@ print(receive(raw, 1000, sig, "evt_1", now=9000))
 (400, 'forged')
 (400, 'too old')
 ```
+
+The event number must lie *inside* the signed part. If it came separately, a recorded message could be sent again under a new number, and it would count as new.
 
 **Sending:** sign, retry over hours with growing gaps, one queue per customer (a dead one mustn't hold up the others), a list of past deliveries with a "send again" button. And never call internal addresses that a customer has entered (**SSRF**).
 
@@ -184,5 +187,5 @@ print(receive(raw, 1000, sig, "evt_1", now=9000))
 
 - "Designing robust and predictable APIs with idempotency", Brandur Leach (Stripe).
 - "Implementing Stripe-like Idempotency Keys in Postgres", Brandur Leach.
-- "Exactly-once delivery: You Cannot Have It", Tyler Treat.
+- "You Cannot Have Exactly-Once Delivery", Tyler Treat.
 - "Making retries safe with idempotent APIs" (Amazon Builders' Library).

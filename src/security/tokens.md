@@ -173,7 +173,7 @@ Withdraw *first*, then clean up. Deleting it from the Git history is no solution
 
 ## Exercises
 
-1. Decode a token of your own with `cut -d. -f2 | base64 -d`. Which claims do you find? Which could be left out?
+1. Decode a token of your own with `cut -d. -f2 | tr '_-' '/+' | base64 -d` (JWTs use the URL variant of Base64 without the `=` at the end, so a complaint about the end of the input is harmless). Which claims do you find? Which could be left out?
 2. A service checks signature and `exp`, and nothing else. Describe an attack.
 3. The signing key has been stolen. What do you do, in which order?
 4. Why does a refresh token never go to the ordinary API?

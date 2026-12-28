@@ -82,7 +82,7 @@ def yaml11(s):
         try: return t(s)
         except ValueError: pass
     return s
-for key, value in {"country": "NO", "version": "3.10", "ports": "22:22", "mode": "0644", "commit": "12e4", "name": "web"}.items():
+for key, value in {"country": "NO", "version": "3.10", "ports": "22:22", "mode": "0644", "time": "1:30:00", "name": "web"}.items():
     print(f"{key}: {value:<6} -> {yaml11(value)!r}")
 ```
 
@@ -91,11 +91,11 @@ country: NO     -> False
 version: 3.10   -> 3.1
 ports: 22:22  -> 1342
 mode: 0644   -> 420
-commit: 12e4   -> 120000.0
+time: 1:30:00 -> 5400
 name: web    -> 'web'
 ```
 
-Norway is false, version 3.10 becomes 3.1, and a port mapping becomes 1342. So: **put quotation marks around strings**. Version 1.2 repaired much of it, but not all tools follow. Added to that are indentations that change the meaning, and loaders that can create arbitrary objects (always `safe_load`).
+Norway is false, version 3.10 becomes 3.1, and a port mapping becomes 1342, because `a:b` was read as a number in base 60. In version 1.2 there's a new one: a commit hash such as `12e4` is the number 120000. So: **put quotation marks around strings**. Version 1.2 repaired much of it, but not all tools follow. Added to that are indentations that change the meaning, and loaders that can create arbitrary objects (always `safe_load`).
 
 Why does everyone use it anyway? Comments, little noise, multi-line texts. **TOML** is the stricter alternative for flat configuration. If the configuration gets loops and conditions, you've invented a bad programming language. Then use a real one (CUE, Dhall, Pkl, or simply Python that prints JSON).
 

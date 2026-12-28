@@ -22,7 +22,7 @@ Three sorts of state therefore have three lifetimes:
 | Half-typed text, scroll position | rotating the screen *and* being killed | saved state (`rememberSaveable`, `@SceneStorage`) |
 | Orders, messages | everything | database on the device |
 
-**Process death** is the most-overlooked error on Android: the app was killed in the background, and the user comes back to the *third* screen, with all variables empty. In development you never see it. Test it on purpose: the developer option "Don't keep activities", or `adb shell am kill <package>`.
+**Process death** is the most-overlooked error on Android: the app was killed in the background, and the user comes back to the *third* screen, with all variables empty. In development you never see it. Test it on purpose: put the app in the background, run `adb shell am kill <package>`, and open it again from the list of recent apps. (The developer option "Don't keep activities" tests something weaker: only the screen is rebuilt, while the process and its variables live on.)
 
 On Android, an **Activity** (a screen with a life of its own) is also destroyed and rebuilt when the phone is rotated. A **ViewModel** outlives the rotation, but not the killing. On iOS, a **view controller** or a SwiftUI scene has the corresponding moments.
 

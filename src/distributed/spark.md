@@ -4,7 +4,7 @@
 
 ## The family
 
-Hadoop (2006) was three things in one, and each was later replaced separately:
+Hadoop (2006) began as two things, storage and computing. The sharing out of machines (YARN) became a third with version 2. Each was later replaced separately:
 
 | Task | Hadoop | Today |
 |---|---|---|
@@ -109,7 +109,7 @@ Look in the **Spark UI** in this order:
 | Python steps slow | rows travel between JVM and Python | built-in functions; vectorised UDFs |
 | *Executor lost, OOM* | too much in one partition, or `collect()` | never fetch everything to the driver |
 
-**The small-files problem** deserves its own sentence: a stream that writes one file per minute and partition gives 100,000 files after a year, and *listing* them takes longer than reading.
+**The small-files problem** deserves its own sentence: a stream that writes one file per minute and partition gives over 500,000 files per partition after a year, and *listing* them takes longer than reading.
 
 ## Other tools of the same kind
 

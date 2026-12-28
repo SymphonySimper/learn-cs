@@ -1,5 +1,7 @@
 # Graph algorithms
 
+If BFS and DFS are new to you, begin with [step by step](search-by-hand.md).
+
 You know from the maths part what graphs are. Now we compute with them. Learn two searches well and most of the rest is a variation.
 
 ## One search, different to-do lists
@@ -142,7 +144,7 @@ Real route planners precompute shortcuts (**contraction hierarchies**) and answe
 
 Connect everything with the least total cable. Both algorithms are greedy:
 
-- **Kruskal**: sort the edges, and take each one unless it closes a cycle. A **union–find** structure (three chapters on) checks that almost for free.
+- **Kruskal**: sort the edges, and take each one unless it closes a cycle. A **union–find** structure ([a later chapter](advanced-structures.md)) checks that almost for free.
 - **Prim**: grow a tree, always adding the cheapest edge that leads out.
 
 If you leave out the most expensive edges, you get clusters.
@@ -183,7 +185,7 @@ The real skill is to *see* the graph. States of a puzzle are nodes, and moves ar
 1. You have jugs of 3 and 5 litres and need exactly 4. Model it as a graph. Which search do you use?
 2. Why does DFS not find shortest paths?
 3. A build has 500 targets. How do you find how fast it could be with unlimited cores?
-4. Rewrite the Dijkstra example with the heap of the last chapter.
+4. Rewrite the Dijkstra example with the heap from [the heaps chapter](heaps.md).
 
 <details><summary>Answers</summary>
 

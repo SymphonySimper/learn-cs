@@ -1,5 +1,7 @@
 # Sorting and searching
 
+If sorting is new to you, begin with [sorting, step by step](sorting-by-hand.md).
+
 You will hardly ever write a sort for production, since libraries have excellent ones. We study it because it is the ideal laboratory: one simple problem, and nearly every idea of algorithm design.
 
 ## Insertion sort: O(n²), and still useful
@@ -113,7 +115,7 @@ The bound applies only to sorting by comparisons. If keys are small integers, yo
 
 To find the median, you need not sort. **Quickselect**: partition as in quicksort, then continue only in the side that contains position k. n + n/2 + n/4 + … = O(n) on average. `nth_element` in C++ and `select_nth_unstable` in Rust do this.
 
-For the **top k** out of a stream too large to keep, use a heap of size k (two chapters on).
+For the **top k** out of a stream too large to keep, use a heap of size k ([heaps](heaps.md)).
 
 ## Sort first, think later
 

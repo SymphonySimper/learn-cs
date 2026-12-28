@@ -16,7 +16,8 @@ A certificate is a small signed form. These are its fields:
 | Validity | Not before, not after |
 | **Subject alternative name** (SAN) | The host names it is valid for. Browsers look *only* here, no longer at the subject |
 | Basic constraints | Is this a CA, i.e. may its key sign others? |
-| Key usage | What for: server, client, code |
+| Key usage | What the key may do: sign, exchange keys, sign certificates |
+| Extended key usage | For what purpose: server, client, signing code |
 | Signature | The issuer's signature over everything above |
 
 The *private* key is not in it. A certificate is public: every visitor gets a copy.

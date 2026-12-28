@@ -39,6 +39,7 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **ABR ladder**: see *Transcoding*
 - **Abstraction**: A simpler description that hides how something works ([The map of computer science](../map.md))
 - **Abstraction, leaky**: Leaving out details; details get through after all ([Software design](../engineering/design.md))
+- **AC, WA, TLE, MLE**: Accepted; wrong; too slow; too much memory ([Problem patterns and a practice path](../algorithms/practice.md))
 - **Access pattern**: The questions that must be fast ([NoSQL and when to use it](../databases/nosql.md))
 - **Access / refresh token**: Short, for requests; long, for renewing ([Tokens in practice: JWT, refresh and API keys](../security/tokens.md))
 - **Accidentally quadratic**: A hidden loop inside a loop ([Measuring algorithms: Big O](../algorithms/big-o.md))
@@ -61,6 +62,7 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **Adam**: see *SGD*
 - **adapter**: see *LoRA*
 - **ADC, DAC**: Converter in, out ([Signals, sampling and the Fourier transform](../media/signals.md))
+- **Adjacency list**: For each node, its neighbours ([BFS and DFS, step by step](../algorithms/search-by-hand.md))
 - **admissible**: see *Heuristic*
 - **Admissible heuristic**: An estimate that never overestimates ([Graph algorithms](../algorithms/graphs.md))
 - **Admissible heuristic**: Never overestimates ([Search and constraint solving](../ai/search.md))
@@ -225,6 +227,7 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **Bare metal**: Without an operating system ([Embedded systems](../engineering/embedded.md))
 - **Barks**: Short exclamations by figures ([Game AI and pathfinding](../games/ai.md))
 - **Barycentric**: Weights of the three corners ([Build a software rasteriser](../graphics/rasteriser.md))
+- **Base case**: Known without calculating ([Dynamic programming, step by step](../algorithms/dp-by-hand.md))
 - **Base case**: Where the recursion stops ([Recursion and divide and conquer](../algorithms/recursion.md))
 - **Base model**: Result of it, not an assistant yet ([Pretraining and scaling](../llm/pretraining.md))
 - **Base pair, codon**: One letter with its partner; group of three ([Computational biology](../frontiers/biology.md))
@@ -249,6 +252,7 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **BFC**: Block formatting context: its own area for margins and floats ([CSS: cascade, layout and responsive design](../web/css.md))
 - **BFF**: Backend for frontend: one server per kind of client ([What a back end does](../backend/overview.md))
 - **BFF**: Backend for frontend: server that keeps the tokens ([Tokens in practice: JWT, refresh and API keys](../security/tokens.md))
+- **BFS, DFS**: In rings, with a queue; into the depth, with a stack ([BFS and DFS, step by step](../algorithms/search-by-hand.md))
 - **BFT**: Byzantine fault tolerance ([Consensus: Paxos and Raft](../distributed/consensus.md))
 - **BGP, AS path**: Routing between operators ([IP, addressing and routing](../networks/ip.md))
 - **BGTaskScheduler**: see *WorkManager*
@@ -258,6 +262,7 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **Bikeshedding**: Long arguments over trifles ([Software design](../engineering/design.md))
 - **billion laughs**: see *XXE*
 - **bin**: see *Spectrum*
+- **Binary search**: Halving a sorted range again and again ([Sorting, step by step](../algorithms/sorting-by-hand.md))
 - **Bind, flatMap, `>>=`**: Names for the chaining ([Category theory for programmers](../theory/categories.md))
 - **Bind pose, T-pose**: Rest position ([Animation](../graphics/animation.md))
 - **bindings**: see *FFI*
@@ -273,6 +278,7 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **bit depth**: see *Sample rate*
 - **Bit-exact, deterministic**: The same bits on every run or machine ([Floating point](../machine/floating-point.md))
 - **Bit rate, CRF**: Bits per second; quality target ([Video and streaming](../media/video.md))
+- **Bitmask**: Number whose bits are a set ([Problem patterns and a practice path](../algorithms/practice.md))
 - **Blackboard**: Shared notes of the agents ([Game AI and pathfinding](../games/ai.md))
 - **Blanket implementation**: `impl<T: Display> ToString for T`: for all at once ([Traits, generics and errors](../rust/traits.md))
 - **Blast radius**: How many are affected ([Designing for failure](../distributed/resilience.md))
@@ -301,6 +307,7 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **Borrow**: Using without owning ([Ownership, borrowing and lifetimes](../rust/ownership.md))
 - **Borrow checker**: The part of the compiler that checks the rules ([Ownership, borrowing and lifetimes](../rust/ownership.md))
 - **Bottleneck**: What limits the whole ([Scaling and load balancing](../backend/scaling.md))
+- **bottom-up**: see *Tabulation*
 - **Bounce**: One reflection ([Ray tracing and path tracing](../graphics/ray-tracing.md))
 - **Bounce, deliverability**: Returned mail; whether you land in the inbox ([Email, SSH, file transfer and other everyday protocols](../networks/protocols.md))
 - **bounded context**: see *DDD*
@@ -342,6 +349,7 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **BT**: see *FSM*
 - **Bubble, stall**: Idle; waiting ([The GPU pipeline](../graphics/gpu-pipeline.md))
 - **bubble**: see *Pipeline stall*
+- **bubble sort**: see *Selection*
 - **Bubbling, capture**: Going up, going down ([The DOM and browser APIs](../web/dom.md))
 - **Bucket, slot**: A place in the table ([Hash tables](../algorithms/hash-tables.md))
 - **Buddy allocator**: Splits and merges blocks of powers of two ([Memory management in the kernel](../os/memory.md))
@@ -421,6 +429,7 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **CDC**: Reading changes from the log ([Data pipelines, lakehouses and governance](../distributed/pipelines.md))
 - **ceiling**: see *Floor*
 - **Cell, handover, core**: Area of a mast; passing on; administration behind it ([Signals, Ethernet and Wi-Fi](../networks/link.md))
+- **Centroid**: Centre of a group: the average ([Grouping similar things](../algorithms/grouping.md))
 - **centroid**: see *Cluster*
 - **Certificate, witness**: A short proof of "yes" ([Complexity: P, NP and beyond](../theory/complexity.md))
 - **CFD**: Computational fluid dynamics ([Soft bodies, cloth and fluids](../physics/fluids.md))
@@ -463,6 +472,7 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **CJS**: see *ESM*
 - **Claim**: One statement in a token ([Tokens in practice: JWT, refresh and API keys](../security/tokens.md))
 - **Claim, scope**: Statement in a token; range of rights ([Authentication and authorisation](../security/auth.md))
+- **Classification**: Giving a label from known examples ([Grouping similar things](../algorithms/grouping.md))
 - **CLDR**: see *ICU*
 - **clean**: see *Hexagonal*
 - **Client credentials, device code**: Flows for machines; for devices without a keyboard ([Tokens in practice: JWT, refresh and API keys](../security/tokens.md))
@@ -484,6 +494,7 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **CLS**: see *LCP*
 - **Cluster, centroid**: Group; its centre ([Unsupervised learning](../ml/unsupervised.md))
 - **cluster**: see *Node*
+- **Clustering**: Finding groups without labels ([Grouping similar things](../algorithms/grouping.md))
 - **CMOS**: Pairs of opposite transistors, the standard technology ([From transistors to logic gates](../machine/gates.md))
 - **CMS**: see *ERP*
 - **CNI**: see *Kubelet*
@@ -551,6 +562,7 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **Confused deputy**: A powerful program tricked into misusing its power ([Kernel design](../os/kernels.md))
 - **Confusion matrix**: The table of the four cases ([Evaluating honestly](../ml/evaluation.md))
 - **Congruent**: Same remainder ([Number theory and modular arithmetic](../maths/number-theory.md))
+- **Connected component**: A group that hangs together ([BFS and DFS, step by step](../algorithms/search-by-hand.md))
 - **Connected component**: An island of nodes that reach each other ([Graphs and trees as mathematics](../maths/graphs.md))
 - **Consensus**: Agreement in spite of failures ([Consensus: Paxos and Raft](../distributed/consensus.md))
 - **consistency**: see *Stability*
@@ -630,6 +642,7 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **Covering**: Contains all that is needed ([Indexes](../databases/indexes.md))
 - **COW**: Copy-on-write ([Virtual memory](../machine/virtual-memory.md))
 - **coyote time**: see *Input buffering*
+- **CP**: Competitive programming ([Problem patterns and a practice path](../algorithms/practice.md))
 - **CP / AP**: Rather refuse / rather answer ([Consistency models and CAP](../distributed/consistency.md))
 - **CPU affinity, pinning**: Keeping threads on certain cores ([Scheduling](../os/scheduling.md))
 - **CPU-bound, I/O-bound**: Limited by computing, or by waiting ([Scheduling](../os/scheduling.md))
@@ -720,6 +733,7 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **DAU, MAU**: Active daily, monthly ([Looking at data](../maths/data-analysis.md))
 - **DAW, VST**: Recording studio as a program; plugins for it ([Audio programming](../media/audio.md))
 - **dBFS, LUFS**: Relative to the maximum; perceived ([Audio programming](../media/audio.md))
+- **DBSCAN**: Grouping by density, with noise ([Grouping similar things](../algorithms/grouping.md))
 - **DCE**: see *LICM*
 - **DCT, quantisation**: Into frequencies; coarser rounding ([Compression](../media/compression.md))
 - **DDD, bounded context, aggregate**: Modelling by domain; area with one language; unit of consistency ([Monoliths, services and boundaries](../backend/architecture.md))
@@ -791,6 +805,7 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **DevOps, SRE, platform engineering**: Together; with software methods; building the common road ([DevOps in practice](../engineering/devops.md))
 - **DFA, NFA**: Deterministic, nondeterministic finite automaton ([Automata and regular languages](../theory/automata.md))
 - **DFIR**: Digital forensics and incident response ([Reverse engineering and forensics](../security/reversing.md))
+- **DFS**: see *BFS*
 - **DH, ECDH**: Agree on a shared secret in public ([Public-key cryptography](../security/public-key.md))
 - **DHCP lease**: A borrowed address ([IP, addressing and routing](../networks/ip.md))
 - **DI, IoC**: Dependency injection, inversion of control ([Object orientation](../languages/objects.md))
@@ -849,6 +864,7 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **DORA metrics**: The four numbers ([DevOps in practice](../engineering/devops.md))
 - **dotfiles**: Configuration files whose names start with a dot ([Shells, terminals and signals](../os/shells.md))
 - **Downsampling**: Making old data coarser ([NoSQL and when to use it](../databases/nosql.md))
+- **DP**: Dynamic programming ([Dynamic programming, step by step](../algorithms/dp-by-hand.md))
 - **DPA**: see *GDPR*
 - **DPO**: see *RLHF*
 - **DPoP, sender-constrained**: Token that works only together with a key ([Tokens in practice: JWT, refresh and API keys](../security/tokens.md))
@@ -863,9 +879,12 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **Driver, executor**: Plans; works ([Hadoop, Spark and what a job really does](../distributed/spark.md))
 - **Drop**: Cleaning up at the end of the scope ([Ownership, borrowing and lifetimes](../rust/ownership.md))
 - **Dropout**: Randomly switching off ([Training deep networks](../ml/training.md))
+- **dry run**: see *Trace*
 - **Dry / wet**: Without / with effect ([Audio programming](../media/audio.md))
+- **DSA**: Data structures and algorithms ([Problem patterns and a practice path](../algorithms/practice.md))
 - **DSL**: Domain-specific language, such as SQL ([Paradigms: ways to think in code](../languages/paradigms.md))
 - **DST**: see *tz database*
+- **DSU**: see *Union–find*
 - **DSU, union–find**: Disjoint set union ([Range queries, tries and disjoint sets](../algorithms/advanced-structures.md))
 - **dSYM**: see *Symbolication*
 - **DTO**: Object only for transfer ([What a back end does](../backend/overview.md))
@@ -902,9 +921,11 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **EDA**: Exploratory data analysis: looking first ([Looking at data](../maths/data-analysis.md))
 - **Edge**: Near the user ([Rendering strategies: SSR, SPA and the rest](../web/rendering.md))
 - **Edge, fog, PoP**: Near the user; something in between; location of a CDN ([Edge computing and the internet of things](../engineering/edge.md))
+- **edge**: see *Node (vertex)*
 - **edge**: see *Node/vertex*
 - **Edge / level triggered**: Report changes / report as long as it holds ([Socket programming and servers](../networks/sockets.md))
 - **Edge / level triggered**: Told once about a change / as long as it holds ([Blocking, polling and asynchronous I/O](../os/io.md))
+- **Editorial**: The official explanation ([Problem patterns and a practice path](../algorithms/practice.md))
 - **EDR**: see *MDM*
 - **EDR, SIEM, SOC**: Watching end devices; collecting events; the people who watch ([System security and malware](../security/systems.md))
 - **effect**: see *Precondition*
@@ -916,6 +937,7 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **Eigenvector, eigenvalue**: A direction that is only stretched, and by how much ([Linear algebra in depth](../maths/linear-algebra-2.md))
 - **Elasticity**: Adapting automatically ([Scaling and load balancing](../backend/scaling.md))
 - **Elbow, silhouette**: Ways to choose k ([Unsupervised learning](../ml/unsupervised.md))
+- **Elbow method**: Choosing k where improvement levels off ([Grouping similar things](../algorithms/grouping.md))
 - **element**: see *Node*
 - **ELF, Mach-O, PE**: Program file formats ([Compiling, linking and loading](../c/linking.md))
 - **ELT**: see *ETL*
@@ -1096,6 +1118,7 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **FLIP**: see *SPH*
 - **Flip-flop, latch**: One-bit memories, with / without a clock edge ([Circuits that compute and remember](../machine/circuits.md))
 - **Floating origin**: Origin moves along ([Game maths](../games/maths.md))
+- **Flood fill**: Reaching everything connected from one point ([BFS and DFS, step by step](../algorithms/search-by-hand.md))
 - **Floor, ceiling**: Round down, round up ([Numbers, algebra and notation](../maths/algebra.md))
 - **FLOP, FLOP/s**: One calculation; calculations per second ([Pretraining and scaling](../llm/pretraining.md))
 - **FLOPS**: see *TOPS*
@@ -1441,6 +1464,7 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **INP**: see *LCP*
 - **Input buffering, coyote time**: Remembering presses; edge tolerance ([The game loop and input](../games/loop.md))
 - **Input lag**: From the press to the picture ([The game loop and input](../games/loop.md))
+- **insertion**: see *Selection*
 - **Inside-out tracking**: Cameras in the headset itself ([Virtual and augmented reality](../graphics/xr.md))
 - **Instancing, indirect**: Many copies; GPU fills in the parameters ([The GPU pipeline](../graphics/gpu-pipeline.md))
 - **instruction pointer**: see *PC*
@@ -1470,6 +1494,7 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **Introspection**: Asking the issuer whether a token is valid ([Tokens in practice: JWT, refresh and API keys](../security/tokens.md))
 - **Intrusive list**: A list whose links are inside the items themselves ([Pointers, arrays and memory](../c/pointers.md))
 - **Invalidation, purge**: Making invalid ([Caching](../backend/caching.md))
+- **Invariant**: A sentence that's true after every round ([Sorting, step by step](../algorithms/sorting-by-hand.md))
 - **Invariant**: Holds in each reachable state ([Formal verification](../frontiers/verification.md))
 - **Invariant**: Is always true ([Software design](../engineering/design.md))
 - **Invariant**: Something that stays true throughout ([Logic and proof](../maths/logic.md))
@@ -1544,8 +1569,10 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 ## K
 
 - **k-d tree**: see *BVH*
+- **k-means, k-NN**: k groups; k neighbours vote ([Grouping similar things](../algorithms/grouping.md))
 - **k-mer, contig**: Piece of length k; section put together ([Computational biology](../frontiers/biology.md))
 - **k-NN**: The k nearest neighbours ([Geometry and spatial indexes](../algorithms/geometry.md))
+- **k-NN**: see *k-means*
 - **K&R**: The authors of the classic book, Kernighan and Ritchie, and their style ([C in one long sitting](../c/c-basics.md))
 - **k-way merge**: Merging many sorted sequences ([Heaps and priority queues](../algorithms/heaps.md))
 - **Kalman**: see *Bayes filter*
@@ -1644,6 +1671,7 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **Lemma, theorem, corollary**: A helper result, a main result, an easy consequence ([Logic and proof](../maths/logic.md))
 - **lemma**: see *Stemming*
 - **Lerp, slerp, remap**: Mixing; on the sphere; range to range ([Game maths](../games/maths.md))
+- **Level**: All nodes at the same distance ([BFS and DFS, step by step](../algorithms/search-by-hand.md))
 - **Levelling**: Which grade you're hired at ([Interviews](../reference/interviews.md))
 - **Levenshtein distance**: Edit distance ([Dynamic programming](../algorithms/dynamic-programming.md))
 - **Lexer, tokenizer**: Characters to tokens ([Lexing and parsing](../languages/parsing.md))
@@ -1773,12 +1801,14 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **megamorphic**: see *Monomorphic*
 - **Melt, pivot**: Wide → long; back ([Looking at data](../maths/data-analysis.md))
 - **Memoisation**: Storing results of calls (no "r": from "memo") ([Recursion and divide and conquer](../algorithms/recursion.md))
+- **Memoisation, top-down**: Recursion with a notebook ([Dynamic programming, step by step](../algorithms/dp-by-hand.md))
 - **Memoisation / tabulation**: Store on demand, top-down / fill a table, bottom-up ([Dynamic programming](../algorithms/dynamic-programming.md))
 - **Memory barrier, fence**: An instruction that forbids reordering across it ([Many cores: coherence and memory ordering](../machine/multicore.md))
 - **Memory-bound, compute-bound**: Limited by moving data, or by arithmetic ([SIMD, GPUs and accelerators](../machine/gpu.md))
 - **Memory model**: What orders of memory accesses may be seen ([Many cores: coherence and memory ordering](../machine/multicore.md))
 - **Mempool**: Waiting transactions ([Blockchains](../frontiers/blockchains.md))
 - **Memtable, SSTable**: Sorted in memory; sorted file, unchangeable ([Storage engines: pages, B-trees and LSM-trees](../databases/storage-engines.md))
+- **Merge**: Joining two sorted lists by comparing their fronts ([Sorting, step by step](../algorithms/sorting-by-hand.md))
 - **Mergeable**: Summaries of parts give a summary of the whole ([Probabilistic data structures](../algorithms/probabilistic.md))
 - **MES, ERP**: Controlling production; the whole firm ([Industry, cars and aircraft](../engineering/industrial.md))
 - **Mesh, topology**: Net of faces; how it is connected ([Geometry, curves and computational geometry](../graphics/geometry.md))
@@ -1818,6 +1848,7 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **MITM**: Man in the middle ([TLS and certificates](../networks/tls.md))
 - **Mixin, trait**: A piece of behaviour that can be added ([Object orientation](../languages/objects.md))
 - **MLE**: Maximum likelihood estimate ([Statistics](../maths/statistics.md))
+- **MLE**: see *AC*
 - **MLOps**: Operating models ([ML in production](../ml/systems.md))
 - **MLP, FFN**: The part for each token on its own ([The transformer in detail](../llm/transformer.md))
 - **MLP, fully connected, dense**: Network in which everything is connected with everything ([Neural networks and backpropagation](../ml/neural-networks.md))
@@ -1852,6 +1883,7 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **Monorepo**: Everything in one repository ([Git from the inside](../engineering/git.md))
 - **Monotonic**: Only ever goes one way (never decreases, or never increases) ([Functions, exponents and logarithms](../maths/functions.md))
 - **Monotonic clock**: Only forward, for durations ([Time and ordering](../distributed/time.md))
+- **Monotonic stack**: Stack that stays sorted ([Problem patterns and a practice path](../algorithms/practice.md))
 - **Monte Carlo**: Estimating something by random sampling ([Calculus: integrals, series and differential equations](../maths/integrals.md))
 - **Moore's law, Dennard scaling**: More transistors; at the same power (ended around 2005) ([A short history of ideas](../frontiers/history.md))
 - **morphism**: see *Category*
@@ -1949,6 +1981,7 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **Node, element**: Anything in the tree; a tag ([The DOM and browser APIs](../web/dom.md))
 - **Node, rank**: Computer; numbered process ([High-performance computing](../frontiers/hpc.md))
 - **node**: see *Pod*
+- **Node (vertex), edge**: Thing; connection ([BFS and DFS, step by step](../algorithms/search-by-hand.md))
 - **Node/vertex, edge**: A thing, a connection ([Graphs and trees as mathematics](../maths/graphs.md))
 - **noindex**: see *Crawl budget*
 - **Noisy neighbour**: Another tenant who takes your share ([Containers and virtual machines](../os/containers.md))
@@ -2072,6 +2105,7 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **Overdraw, fill rate**: Painting several times; pixels per second ([The GPU pipeline](../graphics/gpu-pipeline.md))
 - **Overhead**: Cost that is not part of the useful work ([The map of computer science](../map.md))
 - **Overlapping subproblems**: The same ones needed again and again ([Dynamic programming](../algorithms/dynamic-programming.md))
+- **Overlapping subproblems**: The same question comes up repeatedly ([Dynamic programming, step by step](../algorithms/dp-by-hand.md))
 - **overlay network**: see *Tunnel*
 - **Overlay / underlay**: The virtual / the physical network ([Data centre networks and SDN](../networks/datacentre.md))
 - **overshoot**: see *Setpoint*
@@ -2177,6 +2211,7 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **Pipeline stall, bubble**: A stage with nothing to do ([Pipelines, prediction and out-of-order execution](../machine/pipelines.md))
 - **pitch**: see *Stride*
 - **PITR**: Recovery to a point in time ([Recovery and logging](../databases/recovery.md))
+- **Pivot**: The item by which quicksort divides ([Sorting, step by step](../algorithms/sorting-by-hand.md))
 - **Pivot, partition**: The dividing value; splitting by it ([Sorting and searching](../algorithms/sorting.md))
 - **pivot**: see *Melt*
 - **PKCE**: Protects the code in OAuth ([Authentication and authorisation](../security/auth.md))
@@ -2243,6 +2278,7 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **Prefetching**: Loading ahead of time ([The memory hierarchy and caches](../machine/caches.md))
 - **Prefill, decode**: Reading; writing ([Inference: fast and affordable](../llm/inference.md))
 - **Prefix, suffix**: Beginning, end ([Strings and text search](../algorithms/strings.md))
+- **Prefix sum**: Running total ([Problem patterns and a practice path](../algorithms/practice.md))
 - **Prefix sum, scan**: Running totals ([Arrays, lists, stacks and queues](../algorithms/sequences.md))
 - **preflight**: see *SOP*
 - **Premultiplied alpha**: Colour already multiplied by alpha ([Pixels, colour and images](../graphics/pixels.md))
@@ -2346,6 +2382,7 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **ranking**: see *Retrieval*
 - **Rasterisation**: Shape → pixels ([Drawing lines, circles and curves](../graphics/raster-2d.md))
 - **Rate–distortion**: Size against error ([Compression](../media/compression.md))
+- **Rating**: Points for playing strength, as in chess ([Problem patterns and a practice path](../algorithms/practice.md))
 - **rational**: see *Integer*
 - **raw mode**: see *Cooked*
 - **Raw pointer**: A pointer without guarantees ([Unsafe Rust and FFI](../rust/unsafe.md))
@@ -2385,6 +2422,7 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **reconciliation**: see *Ledger*
 - **reconciliation**: see *Virtual DOM*
 - **Recurrence, transition**: How a state depends on others ([Dynamic programming](../algorithms/dynamic-programming.md))
+- **recurrence**: see *Transition*
 - **Recursive descent**: A parser with a function per rule ([Grammars and context-free languages](../theory/grammars.md))
 - **Recursive descent**: One function per rule ([Lexing and parsing](../languages/parsing.md))
 - **Recycling, virtual list**: Reusing rows; only the visible ones exist ([Building mobile apps](../engineering/mobile.md))
@@ -2437,6 +2475,7 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **Replicated state machine**: Same commands, same state ([Consensus: Paxos and Raft](../distributed/consensus.md))
 - **Replication lag**: How far behind ([Replication](../distributed/replication.md))
 - **`repr(C)`**: Lay out fields as C does ([Unsafe Rust and FFI](../rust/unsafe.md))
+- **Representative**: The "boss" who stands for the group ([Grouping similar things](../algorithms/grouping.md))
 - **reproducible**: see *Hermetic*
 - **Reprojection, timewarp**: Shifting the finished picture at the last moment ([Virtual and augmented reality](../graphics/xr.md))
 - **request coalescing**: see *Single flight*
@@ -2611,9 +2650,11 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **seed phrase**: see *Wallet*
 - **Seeder, swarm**: Who has everything; all who take part ([Email, SSH, file transfer and other everyday protocols](../networks/protocols.md))
 - **Seek**: Moving the disk head. Loosely: any random access ([Storage devices](../machine/storage.md))
+- **seen**: see *Visited*
 - **Segfault, SIGSEGV**: An invalid access ([Virtual memory](../machine/virtual-memory.md))
 - **Segment, dimension, measure**: Subgroup; what one cuts by; what one adds up ([Looking at data](../maths/data-analysis.md))
 - **segment**: see *Packet*
+- **Selection, insertion, bubble sort**: Three simple ones, O(n²) ([Sorting, step by step](../algorithms/sorting-by-hand.md))
 - **Selectivity, cardinality**: Fraction of hits; number of distinct values ([Indexes](../databases/indexes.md))
 - **selector**: see *Label*
 - **selector**: see *Store*
@@ -2711,6 +2752,7 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **Slice**: A view of part of a sequence ([Rust for people who know C](../rust/basics.md))
 - **slice**: see *Fat pointer*
 - **Sliding window**: A run of neighbours that moves along ([Arrays, lists, stacks and queues](../algorithms/sequences.md))
+- **Sliding window**: Moving contiguous piece ([Problem patterns and a practice path](../algorithms/practice.md))
 - **sliding window**: see *Token / leaky bucket*
 - **SLO**: see *SLI*
 - **slop**: see *Baumgarte*
@@ -2817,6 +2859,7 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **star schema**: see *Fact*
 - **STARK**: see *SNARK*
 - **Starvation**: Never getting a turn ([Scheduling](../os/scheduling.md))
+- **State**: What `f` depends on ([Dynamic programming, step by step](../algorithms/dp-by-hand.md))
 - **State**: What a system remembers, and so what can change ([The map of computer science](../map.md))
 - **State**: What describes a subproblem ([Dynamic programming](../algorithms/dynamic-programming.md))
 - **state**: see *Drift*
@@ -2916,6 +2959,7 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **Table format**: Iceberg, Delta: which files form the table ([Data pipelines, lakehouses and governance](../distributed/pipelines.md))
 - **tablet**: see *Shard*
 - **Tabular data**: Rows and columns ([Trees, neighbours, SVMs and Bayes](../ml/classical.md))
+- **Tabulation, bottom-up**: Table, filled from the smallest ([Dynamic programming, step by step](../algorithms/dp-by-hand.md))
 - **tag**: see *MAC*
 - **Tagged union**: A union plus a field that says which variant it holds ([C in one long sitting](../c/c-basics.md))
 - **Tail call**: A call as the last action, which can become a jump ([Recursion and divide and conquer](../algorithms/recursion.md))
@@ -2992,6 +3036,7 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **TinyML, NPU**: ML on the smallest devices; arithmetic unit for it ([Edge computing and the internet of things](../engineering/edge.md))
 - **TL;DR**: Summary ([How to read technical discussions](../reference/reading-discussions.md))
 - **TLB**: The cache for translations ([Virtual memory](../machine/virtual-memory.md))
+- **TLE**: see *AC*
 - **TLV**: Type, length, value: the usual binary pattern ([Data formats: JSON, YAML, Protobuf and the rest](../backend/formats.md))
 - **TMR, dissimilar redundancy**: Two out of three; built differently ([Industry, cars and aircraft](../engineering/industrial.md))
 - **TOCTOU**: A race between checking and using ([Threads and synchronisation](../os/synchronisation.md))
@@ -3011,6 +3056,7 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **Tone mapping**: From large brightness range to the screen ([Pixels, colour and images](../graphics/pixels.md))
 - **Tool use, function calling**: Model asks for a call ([RAG, tools and agents](../llm/agents.md))
 - **Top / bottom type**: Contains everything (`unknown`); contains nothing (`never`, `!`) ([Type systems](../languages/types.md))
+- **top-down**: see *Memoisation*
 - **Top half / bottom half**: The urgent part / the deferred part ([Buses, interrupts and devices](../machine/devices.md))
 - **Top-k**: The k best items ([Heaps and priority queues](../algorithms/heaps.md))
 - **top-k**: see *Temperature*
@@ -3029,6 +3075,7 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **Total order**: Every pair can ([Sets, relations and functions](../maths/sets.md))
 - **TPM**: see *HSM*
 - **TPOT**: see *TTFT*
+- **Trace, dry run**: Playing the program through on paper ([Sorting, step by step](../algorithms/sorting-by-hand.md))
 - **trace**: see *Span*
 - **Tractable**: Solvable in reasonable (polynomial) time ([Measuring algorithms: Big O](../algorithms/big-o.md))
 - **Trade-off**: One against the other ([System design: a method](../backend/method.md))
@@ -3041,6 +3088,7 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **Transcoding, ABR ladder**: Converting; list of qualities ([System design: case studies](../backend/case-studies.md))
 - **Transformation, action**: Only plans; sets it off ([Hadoop, Spark and what a job really does](../distributed/spark.md))
 - **transit**: see *AS*
+- **Transition, recurrence**: How a state follows from smaller ones ([Dynamic programming, step by step](../algorithms/dp-by-hand.md))
 - **transition**: see *Recurrence*
 - **Transitive dependency**: Dependency of a dependency ([Builds, packages and CI](../engineering/builds.md))
 - **Translation unit**: One .c file with everything it includes ([C in one long sitting](../c/c-basics.md))
@@ -3109,11 +3157,13 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **Unification**: Making two terms equal by choosing variables ([Logic, dataflow and other paradigms](../languages/other-paradigms.md))
 - **Unification**: Solving equations between types ([Type systems](../languages/types.md))
 - **Uniform, storage buffer, push constant**: Small equal data; large; tiny ([The GPU pipeline](../graphics/gpu-pipeline.md))
+- **Union–find, DSU**: Joining groups and asking for them ([Grouping similar things](../algorithms/grouping.md))
 - **union–find**: see *DSU*
 - **unit**: see *Neuron*
 - **universal link**: see *Deep link*
 - **Upscaling, frame generation**: Enlarging; inventing ([Shadows and real-time tricks](../graphics/realtime.md))
 - **Upsert**: Insert, or change if it exists ([SQL from the basics to window functions](../databases/sql.md))
+- **Upsolving**: Solving after the contest what you didn't manage in it ([Problem patterns and a practice path](../algorithms/practice.md))
 - **Upstream, origin**: The branch being followed; usual name of the server ([Git from the inside](../engineering/git.md))
 - **upstream**: see *Fork*
 - **USE method**: Per resource: utilisation, saturation, errors ([Performance engineering](../engineering/performance.md))
@@ -3166,6 +3216,7 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **Viscosity**: Internal friction: honey ([Soft bodies, cloth and fluids](../physics/fluids.md))
 - **visibility timeout**: see *Ack*
 - **visibility timeout**: see *Lease*
+- **Visited, seen**: The marks against walking in circles ([BFS and DFS, step by step](../algorithms/search-by-hand.md))
 - **Visual regression**: Comparing screenshots ([Testing and debugging](../engineering/testing.md))
 - **Viterbi**: see *HMM*
 - **VLAN**: Several logical networks on one physical one ([Signals, Ethernet and Wi-Fi](../networks/link.md))
@@ -3185,6 +3236,7 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 
 ## W
 
+- **WA**: see *AC*
 - **WAF**: Filter in front of it, a second layer ([Web security](../security/web.md))
 - **wait-free**: see *Lock-free*
 - **Waker**: "Ask this task again" ([Concurrency and async Rust](../rust/async.md))

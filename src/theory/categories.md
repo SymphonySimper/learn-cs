@@ -31,7 +31,7 @@ A **monoid** is a type with an operation that's associative, and a neutral eleme
 | bool | and | true |
 | functions A → A | one after the other | identity |
 
-This is truly useful: **associative means parallelisable.** `(a·b)·(c·d)`: divide, calculate, join. That's why `reduce` works in MapReduce, why Spark can add up locally first, and why segment trees do any query. And if several values each form a monoid, so does the tuple. The *average* isn't one, but (sum, count) is.
+This is truly useful: **associative means parallelisable.** `(a·b)·(c·d)`: divide, calculate, join. That's why `reduce` works in MapReduce, why Spark can add up locally first, and why segment trees do any query. (The parts must be joined in their original *order*. If they arrive in any order, as in Spark's `reduce`, the operation must also be **commutative**: a·b = b·a.) And if several values each form a monoid, so does the tuple. The *average* isn't one, but (sum, count) is.
 
 ```python
 from functools import reduce
