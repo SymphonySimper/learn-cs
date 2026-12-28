@@ -4,7 +4,7 @@ Not everything is a neural network. For **tables**, i.e. for most data in compan
 
 ## Nearest neighbours (kNN)
 
-Look for the \\( k \\) most similar examples and take the majority. No training at all. Weaknesses: slow when asking (→ k-d tree, HNSW), everything depends on the distance measure (scale the features!), and in many dimensions everything is about equally far from everything (**curse of dimensionality**).
+Look for the \\( k \\) most similar examples and take the majority. There is no training at all. Weaknesses: slow when asking (→ k-d tree, HNSW), everything depends on the distance measure (scale the features!), and in many dimensions everything is about equally far from everything (**curse of dimensionality**).
 
 ## Naive Bayes
 
@@ -18,7 +18,7 @@ A single deep tree learns everything by heart. The solution is the most successf
 
 ## Random forest
 
-Train 500 trees, each on a random selection of rows and, for each question, of columns. Then vote. Each makes different mistakes, and these average out. Hardly any settings, hardly any overfitting.
+Train 500 trees, each on a random selection of rows and, for each question, of columns. Then they vote. Each makes different mistakes, and these average out. There are hardly any settings to choose, and there is hardly any overfitting.
 
 ## Gradient boosting
 
@@ -84,7 +84,7 @@ boosting       training 0.20   new data 0.56
 
 Among all the lines that separate two groups, choose the one with the **widest margin**. Only the points at the edge count, the *support vectors*.
 
-The **kernel trick**: if no straight line separates them, map the data into a higher dimension, where one does. And you never need to calculate this mapping, only the dot products there, for which there is a short formula. For the RBF kernel, the space even has infinitely many dimensions. Before deep learning, this was the best there was. Today of interest with little data.
+The **kernel trick**: if no straight line separates them, map the data into a higher dimension, where one does. And you never need to calculate this mapping, only the dot products there, for which there is a short formula. For the RBF kernel, the space even has infinitely many dimensions. Before deep learning, this was the best there was. Today it is of interest when there is little data.
 
 ## Which when?
 
@@ -98,7 +98,7 @@ The **kernel trick**: if no straight line separates them, map the data into a hi
 
 ## Why did it decide that?
 
-- **Feature importance**: shuffle one column. How much worse does it get? (**Permutation importance**)
+- **Feature importance**: shuffle one column, and see how much worse the model gets. (This is called **permutation importance**.)
 - **SHAP**: distributes a prediction fairly over the features (Shapley values, from game theory).
 
 But: importance is *not cause*. Umbrellas predict rain, and do not make it.

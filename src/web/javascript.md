@@ -22,7 +22,7 @@ object false [object Object] 1,23
 false
 ```
 
-Rules with which you avoid nearly all of it: always `===`. `const`, otherwise `let`, never `var`. `??` rather than `||` for default values. Large IDs from the server as strings. A compare function for `sort`.
+You avoid nearly all of it with a few rules. Always use `===`. Use `const`, or `let` if the value must change, and never `var`. Use `??` rather than `||` for default values. Send large IDs from the server as strings. Give `sort` a compare function.
 
 False are: `false, 0, 0n, "", null, undefined, NaN`. Everything else is true, including `[]` and `"0"`.
 
@@ -112,9 +112,9 @@ ada { sum: 50 } 60 50 undefined
 2 1
 ```
 
-`{...x}` copies only the top level. For a deep copy: `structuredClone(x)`.
+`{...x}` copies only the top level. For a deep copy, use `structuredClone(x)`.
 
-Changing or copying? `push, sort, splice, reverse` change the array. `map, filter, slice, toSorted, with` give a new one.
+Does a method change the array or make a copy? `push, sort, splice, reverse` change the array. `map, filter, slice, toSorted, with` give a new one.
 
 ## Errors
 
@@ -146,7 +146,7 @@ The older form is CommonJS: `require`, `module.exports`. The mixture of both exp
 
 ## Where it runs
 
-**Browser**: with DOM, `fetch`. **Node.js, Deno, Bun**: with files, network, processes. The language is the same, and the surroundings are not.
+The **browser** offers the DOM and `fetch`. **Node.js, Deno and Bun** offer files, network and processes. The language is the same, and the surroundings are not.
 
 ## Jargon you can now read
 

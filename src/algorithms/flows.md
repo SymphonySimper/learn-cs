@@ -64,7 +64,7 @@ This is an example of **duality**: a maximisation and a minimisation problem tha
 
 ## Problems in disguise
 
-**Matching.** Applicants and jobs, with edges where someone is qualified. Assign as many as possible, one job each. Add a source to all applicants and a sink from all jobs, with all capacities 1. The maximum flow is the largest **bipartite matching**.
+**Matching.** Applicants and jobs, with edges where someone is qualified. You want to fill as many jobs as possible, with one job per person. Add a source to all applicants and a sink from all jobs, with all capacities 1. The maximum flow is the largest **bipartite matching**.
 
 **Assignment with costs.** Each pair has a cost: drivers and passengers. The **Hungarian algorithm** finds the cheapest complete assignment in O(n³). Min-cost flow is the general case.
 
@@ -80,7 +80,7 @@ Students and hospitals rank each other. A matching is **stable** if no student a
 
 ## Linear programming again
 
-Maximum flow is a **linear program**: maximise a linear function under linear constraints. So are shortest paths. LP is the general theory above them, with duality for everything. Practical advice:
+Maximum flow is a **linear program**: maximise a linear function under linear constraints. So are shortest paths. LP is the general theory above them, with duality for everything. Some practical advice:
 
 1. Can you write your problem as linear constraints on numbers? Use a solver (HiGHS, Gurobi, OR-Tools). It will beat what you write yourself.
 2. Do variables have to be whole numbers? Then it is integer programming: harder, but solvers are astonishingly good.

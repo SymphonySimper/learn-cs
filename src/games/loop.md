@@ -9,7 +9,7 @@ loop:
     draw (as often as possible)
 ```
 
-At 60 pictures per second, you have 16.7 ms for everything. At 120, 8.3 ms. If you are late *once*, players see it.
+At 60 pictures per second, you have 16.7 ms for everything. At 120 pictures per second, you have 8.3 ms. If you are late *once*, players see it.
 
 ## A complete game
 
@@ -109,7 +109,7 @@ length 4, game over
 
 Three questions you can ask a key:
 
-- **held**: running.
+- **held**: the button is down now. Use it for running.
 - **just pressed**: jumping.
 - **just released**: letting go of the bow.
 
@@ -117,14 +117,14 @@ For this you need the state of the previous frame. Collect events and process th
 
 **Actions rather than keys**: the code asks for `Jump` and not for `Space`. A table maps between them. Then controllers and own key assignments work by themselves, and accessibility improves.
 
-**Dead zone**: sticks are never exactly at 0. Ignore the inner 15%, and stretch the rest.
+**Dead zone**: sticks are never exactly at 0. So ignore the inner 15%, and stretch the rest to the full range.
 
 ## Feel
 
 What separates "works" from "feels good" is often a matter of a few milliseconds of generosity:
 
 - **Coyote time**: jumping is still allowed 100 ms after leaving the edge.
-- **Jump buffer**: pressed 100 ms *before* landing? Jump on landing.
+- **Jump buffer**: the player pressed jump 100 ms *before* landing. Remember it, and jump on landing.
 - **Variable height**: let go early, jump lower.
 - **Response at once**: animation, sound, even if the effect comes later.
 
@@ -132,13 +132,13 @@ The player never notices these aids. They only say: "the controls are good".
 
 ## Latency
 
-From the press of a button to light on the screen: controller (4 ms) + waiting for the next frame (0–16) + simulation + drawing (16) + GPU queue (16) + screen (5–20). Quickly 60–100 ms. Below about 50 ms it feels direct. It gets better with: higher frame rate, reading input as late as possible, a short queue.
+From the press of a button to light on the screen: controller (4 ms) + waiting for the next frame (0–16) + simulation + drawing (16) + GPU queue (16) + screen (5–20). This quickly adds up to 60–100 ms. Below about 50 ms it feels direct. It gets better with: higher frame rate, reading input as late as possible, a short queue.
 
 ## Time
 
 - **Fixed** steps for the simulation (from the physics part), with interpolation when drawing.
 - **Game time ≠ real time**: slow motion is `dt * 0.3`, pause is 0. The menu goes on running in real time.
-- **Hit stop**: freeze for 50 ms at a hit. It gives blows weight.
+- **Hit stop**: freeze the picture for 50 ms when a hit lands. It gives blows weight.
 
 ## Jargon you can now read
 

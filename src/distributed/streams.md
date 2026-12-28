@@ -6,7 +6,7 @@ Services that call each other directly depend on each other: if B is down, A can
 
 **Queue** (RabbitMQ, SQS). Each message goes to *one* of several workers. Once confirmed, it is deleted. For *tasks*: "convert this video".
 
-**Log** (Kafka, Redpanda, Pulsar). An append-only file. Messages *stay* (days, or for ever), and each reader remembers how far it has got (**offset**). Many independent readers. For *events*: "order 17 was paid".
+**Log** (Kafka, Redpanda, Pulsar). This is an append-only file. Messages *stay* (for days, or for ever), and each reader remembers how far it has got (**offset**). So many independent readers are possible. Use it for *events*: "order 17 was paid".
 
 ```rust
 use std::collections::HashMap;
@@ -53,7 +53,7 @@ stats, a new group, sees all 3
 
 ## Things that go wrong
 
-- **Commit before or after?** Offset confirmed *before* processing: at most once. *After*: at least once. Take the second, and process idempotently.
+- **Commit before or after?** If you confirm the offset *before* processing, each message is processed at most once. If you confirm it *after*, it is processed at least once. Take the second, and process idempotently.
 - **Poison message**: one message always crashes the worker, and everything behind it waits. After n attempts, put it into a **dead letter queue**, and set off an alarm.
 - **Lag**: consumers are too slow, and the backlog grows. This is *the* number to watch.
 - **A queue does not solve overload.** It only moves it. If more comes in than goes out on average, it grows without limit. It helps against *peaks*.
@@ -67,7 +67,7 @@ Simple steps (`filter`, `map`) are easy. With memory it gets interesting: sums o
 
 **Event time and processing time.** A phone was in a tunnel, and sends events from 14:03 at 14:20. They belong in the window of 14:00–14:05, which was finished long ago. When may you close a window?
 
-A **watermark** says: "I believe that nothing older than T will come now". Too early: late events get lost. Too late: results take long. A usual compromise: output early, then correct.
+A **watermark** says: "I believe that nothing older than T will come now". If it comes too early, late events get lost. If it comes too late, results take long. A usual compromise is to output early, and correct later.
 
 ```python
 from collections import defaultdict

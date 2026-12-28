@@ -89,7 +89,7 @@ There are intermediate forms, and they hurt: a node that runs at a hundredth of 
 
 ## The unreliable failure detector
 
-"Is node X dead?" You can only wait, and then *guess*. A short timeout: false alarms, and a living node gets replaced. Then there are two that both believe they are in charge (**split brain**). A long timeout: long outage.
+"Is node X dead?" You can only wait, and then *guess*. With a short timeout, you get false alarms, and a living node gets replaced. Then there are two that both believe they are in charge (**split brain**). With a long timeout, the outage is long.
 
 What if the "dead" one was only paused, for a garbage collection of 40 seconds, and then goes on as if nothing had happened? It must be *impossible* for it to do damage. The method: each leadership gets a rising number, a **fencing token**, and the storage refuses anything with an older number.
 

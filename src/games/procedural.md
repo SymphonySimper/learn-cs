@@ -15,7 +15,7 @@ Instead of building a world by hand, write a program that builds worlds. *Rogue*
 
 ## Caves: cellular automata
 
-Fill 45% with rock at random. Then several times: a cell becomes rock if at least 5 of the 9 cells around it (including itself) are rock.
+Start by filling 45% of the cells with rock at random. Then several times: a cell becomes rock if at least 5 of the 9 cells around it (including itself) are rock.
 
 ```rust
 use std::collections::{HashSet, VecDeque};
@@ -82,7 +82,7 @@ Four rounds of a rule of one line, and it looks like a cave.
 - **BSP**: divide the rectangle again and again, put a room into each part, connect siblings. Tidy.
 - **Rooms and corridors**: throw rooms down at random, refuse those that overlap; Delaunay + minimum spanning tree for the corridors, and then a few additional edges so that there are circles.
 - **Random walk**: a drunken miner digs.
-- **Handmade pieces**, put together by chance (*Spelunky*): often the best. Design in the small, surprise in the large.
+- **Handmade pieces**, put together by chance (*Spelunky*): often the best. People design the small pieces, and chance makes the whole surprising.
 
 **Locks and keys**: generate first a graph of the *course* (the key must lie before the door), then the space for it.
 

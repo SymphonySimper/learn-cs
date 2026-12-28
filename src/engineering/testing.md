@@ -6,7 +6,7 @@
 
 Not to prove that it's right. But:
 
-1. **Changing without fear.** The main benefit.
+1. **Changing without fear.** This is the main benefit.
 2. Thinking about edge cases.
 3. Showing how it's meant to be used.
 4. As a hint: what's hard to test is usually badly divided.
@@ -14,7 +14,7 @@ Not to prove that it's right. But:
 ## Kinds
 
 - **Unit**: one function or module, in milliseconds.
-- **Integration**: several together, with a real database.
+- **Integration**: test several parts together, with a real database.
 - **End to end**: the whole thing, through the interface. Slow, sometimes unreliable, but the closest to reality.
 
 Many fast ones, few slow ones. And always: **test behaviour, not the inside.** If a refactoring without any change in behaviour breaks 40 tests, they're testing the wrong thing.
@@ -37,7 +37,7 @@ Go through this list for each function:
 
 Don't think up examples, but describe *what always holds*, and let the computer look for counter-examples:
 
-- **There and back**: `decode(encode(x)) == x`.
+- **There and back**: check that `decode(encode(x)) == x`.
 - **Invariant**: sorted output has the same elements.
 - **Oracle**: the fast version gives the same as the simple one.
 - **Doesn't crash.** The weakest, and yet finds an incredible amount.
@@ -104,9 +104,9 @@ attempt 3: fails with 499 bytes, reduced to 256 times 'a'
 
 **Coverage**: shows what is *not* tested. 100% doesn't mean that anything is checked.
 
-**TDD**: write the test first, see it fail, make it pass, tidy up. Good for clear problems. No religion.
+**TDD**: write the test first, see it fail, make it pass, tidy up. Good for clear problems. But it is not a religion.
 
-**Flaky tests** sometimes fail. They train everyone to ignore red. Repair or delete at once.
+**Flaky tests** sometimes fail. They train everyone to ignore red. Repair them or delete them at once.
 
 ## Testing interfaces
 
@@ -133,23 +133,23 @@ Automate the five paths that earn money (sign up, buy, pay …), and test the re
 
 Service A calls B. A's tests use a fake B, and B's tests are green. In production it breaks, because B has renamed a field. An end-to-end test with all 30 services would find it, but nobody can keep that running.
 
-A **contract test** divides it: A writes down what it expects ("for `GET /user/7` I need `name` as text"), and B checks *in its own CI* whether it fulfils this. Each side runs alone. Tool: Pact. Often a check that the API description (OpenAPI, Protobuf) has only changed compatibly is enough.
+A **contract test** divides it: A writes down what it expects ("for `GET /user/7` I need `name` as text"), and B checks *in its own CI* whether it fulfils this. Each side runs alone. A tool for this is Pact. Often a check that the API description (OpenAPI, Protobuf) has only changed compatibly is enough.
 
 ## Debugging
 
 A bug is a place where your picture of the program and the program differ. So the work is *finding the wrong assumption*, and not "trying something out".
 
-1. **Reproduce.** Reliably, with the smallest input possible.
-2. **Read the error message.** Really. Entirely. The *first* one.
+1. **Reproduce it** reliably, with the smallest input possible.
+2. **Read the error message.** Read all of it, and begin with the *first* one.
 3. **Halve.** Where is it still right, where is it already wrong? Binary search in code, in data, in the history (`git bisect`).
-4. **Write a hypothesis** that you can *refute*, and an experiment for it. One change at a time.
+4. **Write a hypothesis** that you can *refute*, and an experiment for it. Change one thing at a time.
 5. **Find the cause, not the symptom.** An `if x == null return` often hides it.
 6. **A test** that fails without the fix.
 7. Is the same mistake somewhere else as well?
 
 If you're stuck: explain it out loud (**rubber duck**). Check the "impossible" things: is this even the code that's running? Sleep on it.
 
-**Tools**: debugger (watch points!), `strace`, sanitizers, `rr` (record and go *backwards*), Wireshark, browser tools. And `print`, without shame.
+**Tools**: debugger (watch points!), `strace`, sanitizers, `rr` (record and go *backwards*), Wireshark, browser tools. And use `print` without shame.
 
 | Behaviour | Suspect |
 |---|---|

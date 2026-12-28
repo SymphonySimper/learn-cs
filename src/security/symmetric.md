@@ -39,9 +39,9 @@ The nonce makes each message's stream different. It need not be secret, but **mu
 
 A block cipher alone encrypts only 16 bytes. For more, you need a **mode**:
 
-- **ECB**: every block for itself. Wrong! Equal blocks give equal results, so patterns stay visible (search for "ECB penguin").
+- **ECB**: every block is encrypted by itself. Wrong! Equal blocks give equal results, so patterns stay visible (search for "ECB penguin").
 - **CTR**: encrypt a counter and use the result as a stream.
-- **GCM**: CTR plus a check for changes. The standard.
+- **GCM**: CTR plus a check for changes. This is the standard today.
 
 ## Encryption alone is not enough
 
@@ -59,7 +59,7 @@ A **cryptographic hash** makes a fingerprint of fixed length from any data. Thre
 
 Because of the birthday paradox, finding a collision for \\( n \\) bits takes only about \\( 2^{n/2} \\) attempts. So 256 bits give 128 bits of security.
 
-- **SHA-256**, **SHA-3**, **BLAKE3**: good.
+- **SHA-256**, **SHA-3** and **BLAKE3** are good.
 - **MD5**, **SHA-1**: broken for collisions. In 2017, Google showed two different PDFs with the same SHA-1.
 
 Used for: integrity of downloads, Git, Merkle trees, signatures, deduplication.

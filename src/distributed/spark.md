@@ -114,9 +114,9 @@ Look in the **Spark UI** in this order:
 ## Other tools of the same kind
 
 - **Trino**: interactive SQL across several sources, keeps everything in memory, no repeating of parts. For seconds and minutes, not for hours.
-- **Flink**: stream first. **Beam**: one description, several engines.
+- **Flink** was built for streams first. **Beam** lets you write one description for several engines.
 - **Dask, Ray**: distributed Python, close to ML.
-- **DuckDB, Polars**: one machine. Begin here! Up to a few hundred GB it's often faster than a cluster, and always easier.
+- **DuckDB, Polars**: these run on one machine. Begin here! Up to a few hundred GB they are often faster than a cluster, and always easier.
 
 Managed: Databricks, EMR, Dataproc, BigQuery.
 

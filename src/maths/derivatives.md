@@ -26,7 +26,7 @@ At x = 3 the slope is 6: near 3, nudging x by 0.01 moves the result by about 0.0
 
 \\( f'(x) \\), \\( \frac{df}{dx} \\) and \\( \dot{x} \\) (a dot, for change over time) all mean the derivative. Read \\( \frac{df}{dx} \\) as "how much f changes, per change in x". It behaves much like a fraction, which is no accident.
 
-The second derivative is the change of the change. Position → **velocity** → **acceleration**.
+The second derivative is the change of the change. From position you get **velocity**, and from velocity **acceleration**.
 
 ## Rules
 
@@ -48,7 +48,7 @@ Note \\( e^x \\): the function that equals its own slope. Whatever grows in prop
 
 ## The chain rule
 
-What if functions are nested, \\( f(g(x)) \\)? Nudge x. That moves g by \\( g' \\) times as much. That in turn moves f by \\( f' \\) times *that*. So the rates multiply:
+What if functions are nested, \\( f(g(x)) \\)? Imagine that you nudge x a little. That moves g by \\( g' \\) times as much. That in turn moves f by \\( f' \\) times *that*. So the rates multiply:
 
 \\[ \frac{df}{dx} = \frac{df}{dg} \cdot \frac{dg}{dx} \\]
 
@@ -64,7 +64,7 @@ Most functions have more than one input. The **partial derivative** \\( \frac{\p
 
 \\[ \nabla f = \left( \frac{\partial f}{\partial x}, \frac{\partial f}{\partial y}, \dots \right) \\]
 
-If f is the height of a landscape, the gradient points **straight uphill**, and its length is how steep it is. Why uphill? Stepping in direction d changes f by the dot product \\( \nabla f \cdot d \\), and a dot product is largest when both point the same way.
+If f is the height of a landscape, the gradient points **straight uphill**, and its length is how steep it is. Why does it point uphill? Stepping in direction d changes f by the dot product \\( \nabla f \cdot d \\), and a dot product is largest when both point the same way.
 
 So to make f *smaller*, step against the gradient. That is **gradient descent**, and it is how every modern AI model is trained:
 

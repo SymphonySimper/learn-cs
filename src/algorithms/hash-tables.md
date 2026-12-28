@@ -91,7 +91,7 @@ With open addressing you cannot simply empty a bucket: a later search would stop
 
 If an attacker knows your hash function, they can send thousands of keys that all collide. Each insertion is then O(n), and a small request keeps a server busy for minutes (**hash flooding**). In 2011 this hit most web languages at once. The defence is a hash with a random secret key per process, such as **SipHash**, the default in Rust and Python.
 
-This is also why the iteration order in many languages looks random: you must not depend on it. (Python and JavaScript preserve insertion order, on purpose.)
+This is also why the iteration order in many languages looks random: you must not depend on it. (Python's `dict` and JavaScript's `Map` preserve insertion order, on purpose.)
 
 ## Hash functions are not all the same
 

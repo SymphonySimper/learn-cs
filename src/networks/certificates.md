@@ -93,7 +93,7 @@ Look at the first line: `BEGIN CERTIFICATE`, `BEGIN PRIVATE KEY` or `BEGIN CERTI
 
 ## Be your own CA
 
-First the root. It signs itself, because nobody stands above it (**self-signed**):
+First comes the root. It signs itself, because nobody stands above it (**self-signed**):
 
 ```bash
 openssl req -x509 -newkey ed25519 -nodes -keyout root.key -out root.crt -days 3650 \
@@ -150,7 +150,7 @@ A **wildcard** (`*.example.org`) covers one level: `a.example.org`, not `a.b.exa
 
 ## Revoking
 
-A private key has been stolen. What now? In theory, the CA revokes the certificate:
+A private key has been stolen. What happens now? In theory, the CA revokes the certificate:
 
 - **CRL**: a signed list of revoked numbers. Gets long.
 - **OCSP**: the client asks the CA about each certificate. Slow, and tells the CA who visits what. If the CA does not answer, most clients let it pass (*soft fail*), so an attacker only has to block the question. It is on its way out: Let's Encrypt switched its OCSP service off in 2025.

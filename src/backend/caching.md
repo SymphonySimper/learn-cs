@@ -13,7 +13,7 @@ The nearer to the user, the greater the gain, and the harder it is to take somet
 
 ## What does it bring?
 
-Mean time = hit rate × fast + (1 − hit rate) × slow. With 1 ms and 100 ms:
+Mean time = hit rate × fast + (1 − hit rate) × slow. If the cache takes 1 ms and the database 100 ms, you get:
 
 | Hits | Mean | Load on the database |
 |---|---|---|
@@ -35,8 +35,8 @@ Access is mostly unevenly distributed (**Zipf**): a few things are asked for con
 
 When is an entry outdated?
 
-1. **By time** (TTL). Simple and robust. The question is only: how old may it be? 5 seconds are often harmless, and take away nearly all of the load.
-2. **On change**, delete. More current, but you must not forget *any* place that changes something. And it is a double write.
+1. **By time** (TTL): entries expire after a while. This is simple and robust. The question is only: how old may it be? 5 seconds are often harmless, and take away nearly all of the load.
+2. **On change**: delete the entry when the data change. The cache is then more current, but you must not forget *any* place that changes something. And it is a double write.
 3. **By key**: put the version into the key, `user:5:v17`. The old one is never wrong, only unused. For files: a hash in the name.
 
 Always combine 2 with a TTL as a safety net.
@@ -99,9 +99,9 @@ Also remember *non-existence* ("user 999 does not exist"), or else everyone who 
 
 When memory is full:
 
-- **LRU**: least recently used. Good default. Weakness: one scan over everything flushes out the useful entries.
+- **LRU**: least recently used. This is a good default. Weakness: one scan over everything flushes out the useful entries.
 - **LFU**: least frequently used. Weakness: yesterday's stars remain.
-- **W-TinyLFU, S3-FIFO, ARC**: combine both, and admit newcomers only after a trial. Clearly better in practice.
+- **W-TinyLFU, S3-FIFO, ARC**: combine both, and admit newcomers only after a trial. They are clearly better in practice.
 
 How to build LRU with hash map and linked list is in the algorithms part.
 

@@ -8,7 +8,7 @@ HTTP works like letters: you ask, you get an answer. What if the *server* has so
 
 **Long polling.** The server holds the request open until there is something. Works everywhere.
 
-**Server-sent events** (SSE). A response that never ends, line by line. One direction only, plain HTTP. The browser reconnects by itself and says which event it saw last. Ideal for notifications and for streaming the text of a language model.
+**Server-sent events** (SSE). A response that never ends, line by line. It goes in one direction only, and is plain HTTP. The browser reconnects by itself and says which event it saw last. Ideal for notifications and for streaming the text of a language model.
 
 ```text
 Content-Type: text/event-stream
@@ -104,7 +104,7 @@ So every remote call needs a **deadline**, a plan for retrying (idempotent?), an
 
 ## REST, gRPC, GraphQL?
 
-- Public API: HTTP with JSON. Everybody can call it with `curl`.
+- For a public API, use HTTP with JSON. Everybody can call it with `curl`.
 - Between your own services with many calls: gRPC. Types, speed, streaming.
 - Many different clients that each need a different selection of data: GraphQL.
 

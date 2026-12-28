@@ -69,7 +69,7 @@ If you search the same text often, prepare it.
 
 ## Similar, not equal
 
-- **Edit distance**: from the last chapter. For a dictionary of 100,000 words, comparing with all is slow. Use a trie with a bound, a **Levenshtein automaton**, or first fetch the words that share enough trigrams.
+- **Edit distance**: you know it from the last chapter. For a dictionary of 100,000 words, comparing with all is slow. Use a trie with a bound, a **Levenshtein automaton**, or first fetch the words that share enough trigrams.
 - **Phonetic codes** such as Soundex map words that sound alike to the same key.
 - **MinHash** estimates how similar two *documents* are. See probabilistic structures.
 - **Embeddings** compare meaning. See machine learning.

@@ -4,7 +4,7 @@ A sorted array is quick to search but slow to insert into: everything behind the
 
 ## A tree of questions
 
-Insert `5 2 8 1 3 9`, one after another. The rule: **smaller goes left, larger goes right**, until there's a free place.
+Insert the numbers `5 2 8 1 3 9`, one after another. The rule: **smaller goes left, larger goes right**, until there's a free place.
 
 ```text
 5            5            5            5              5              5
@@ -16,9 +16,9 @@ Insert `5 2 8 1 3 9`, one after another. The rule: **smaller goes left, larger g
 
 This is a **binary search tree** (BST). The top node is the **root**, those below a node are its **children**, and one without children is a **leaf**.
 
-Searching for 3: smaller than 5 → left. Larger than 2 → right. Found, after 3 looks. Each step throws away a whole half, as in [binary search](sorting-by-hand.md).
+Searching for 3: it is smaller than 5, so go left. It is larger than 2, so go right. There it is, after 3 looks. Each step throws away a whole half, as in [binary search](sorting-by-hand.md).
 
-Now walk through it by this rule: *first everything on the left, then the node itself, then everything on the right*. On paper: 1 2 3 5 8 9. **Sorted**, all by itself. This is called an **in-order** walk.
+Now walk through it by this rule: *first everything on the left, then the node itself, then everything on the right*. On paper, you get 1 2 3 5 8 9. **Sorted**, all by itself. This is called an **in-order** walk.
 
 ```c
 #include <stdio.h>
@@ -119,7 +119,7 @@ insert 6, 7      [5 6 7] too full, the 6 goes up: [2 4 6] too full as well! The 
 
 Look at the last picture: perfectly balanced, although the data came sorted. **All leaves are always at the same depth**, because the tree only gets higher if the *root* splits, and then everywhere at once.
 
-Searching works as before, only that a node with keys `2 4` asks: smaller than 2? between 2 and 4? larger than 4?
+Searching works as before. At a node with the keys `2 4`, there are now three questions: is it smaller than 2, between 2 and 4, or larger than 4?
 
 ```c
 #include <stdio.h>

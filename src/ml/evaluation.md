@@ -11,10 +11,10 @@
 
 - **Precision** = TP / (TP + FP): of those reported, how many are real?
 - **Recall** = TP / (TP + FN): of the real ones, how many were found?
-- **F1**: the harmonic mean of both.
+- **F1**: combines both, as their harmonic mean.
 - **Accuracy**: the share of correct ones. Only makes sense if the classes are of similar size.
 
-Precision and recall pull in opposite directions. Report everyone: recall 100%. Which one matters depends on the *costs*. Cancer screening: recall. Spam filter: precision.
+Precision and recall pull in opposite directions. If you report everyone, recall is 100%, but precision is terrible. Which one matters depends on the *costs*. For cancer screening, recall matters more. For a spam filter, precision does.
 
 ## The threshold
 
@@ -61,13 +61,13 @@ If a model says "70%", is it right in 70% of such cases? A **calibrated** model 
 
 ## Numbers instead of categories
 
-- **MAE**: mean absolute error. "On average 3 °C off."
+- **MAE**: the mean absolute error. You can say it in words: "on average 3 °C off".
 - **RMSE**: punishes large outliers.
 - **R²**: which share of the variation is explained?
 
 ## Cross-validation
 
-Little data? Divide into 5 parts, train five times on four of them, test on the fifth, average. You also see the *spread*. If model A has 0.81 ± 0.03 and B 0.82 ± 0.03, then you don't know which is better.
+What if you have little data? Divide into 5 parts, train five times on four of them, test on the fifth, average. You also see the *spread*. If model A has 0.81 ± 0.03 and B 0.82 ± 0.03, then you don't know which is better.
 
 - **Time series**: always train on the past, test on the future.
 - **Groups**: all rows of a patient on the *same* side.
@@ -94,7 +94,7 @@ A better number in testing doesn't mean that users are happier. The final word g
 - **Sample ratio mismatch**: planned 50:50, got 50.8:49.2 with a million people. That isn't chance, but a bug (the new page crashes before counting, say). Throw the result away, look for the bug.
 - **Guardrails**: measures that must *not* get worse: loading time, cancellations, complaints.
 - **Novelty**: new things get clicked because they're new. Run for at least two whole weeks.
-- **Mutual influence**: drivers in group A take rides from group B. Then divide by city or by period instead.
+- **Mutual influence**: drivers in group A take rides from group B. In that case, divide by city or by period instead.
 
 **And if you can't draw lots?** "Users of feature X stay longer" doesn't show that X *causes* it: perhaps loyal ones find it. Something behind both is a **confounder**. A help is **difference-in-differences**: compare the *change* in Bavaria, where it was introduced, with the change in Hesse, where it wasn't. It assumes that both would otherwise have developed in parallel, so look at the time before.
 

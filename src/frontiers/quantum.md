@@ -26,7 +26,7 @@ Operations are matrices that preserve length (**unitary**), and so always revers
 
 ## Grover's search
 
-Among N = 2ⁿ entries, one is marked. Classically: N/2 attempts on average. Grover: about \\( \frac{\pi}{4}\sqrt N \\).
+Among N = 2ⁿ entries, one is marked. Classically: N/2 attempts on average. Grover's algorithm needs about \\( \frac{\pi}{4}\sqrt N \\).
 
 Two steps, repeated: turn the sign of the marked amplitude, then reflect all of them about their mean. The marked one grows a little each time.
 
@@ -91,8 +91,8 @@ When? One needs thousands of *error-free* qubits, i.e. on today's estimates hund
 ## What it's good for
 
 - **Simulating quantum systems**: molecules, materials. The original idea (Feynman, 1981), and probably the most useful.
-- Factorising, discrete logarithm.
-- Searching and optimising: only *quadratically* faster. In practice, often eaten up by the overhead.
+- It can factorise numbers and solve the discrete logarithm.
+- Searching and optimising get only *quadratically* faster. In practice, the overhead often eats up this gain.
 - *Not*: databases, office, NP-complete problems (as far as one knows), "AI in general".
 
 It's a special device, not a faster PC.

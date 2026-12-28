@@ -55,9 +55,9 @@ aim at None
 
 ## Lerp, and its relatives
 
-`lerp(a, b, t) = a + (b - a) * t`. The most useful function in game development.
+`lerp(a, b, t) = a + (b - a) * t`. This is the most useful function in game development.
 
-- **Inverse lerp**: `(x - a) / (b - a)`: how far am I? Both together: **remap**, "health 0–100 → colour red–green".
+- **Inverse lerp**: `(x - a) / (b - a)` answers "how far along am I?" Both together: **remap**, "health 0–100 → colour red–green".
 - **Smooth following**: `x = lerp(x, goal, 0.1)` each frame. Nice, but depends on the frame rate! Right:
 
 \\[ x \leftarrow \text{lerp}\left(x, \text{goal}, \\; 1 - e^{-k \\, \Delta t}\right) \\]
@@ -109,7 +109,7 @@ Tile of a point: `floor(x / size)`, not `as i32` (which rounds towards 0, so the
 
 ## Curves for progress
 
-Experience for level n: linear is boring, exponential (\\( 1.1^n \\)) gets steep, and quadratic is a usual middle way. Damage formula: `attack * 100 / (100 + armour)`. Never negative, each point of armour is worth the same. Draw the curves before you play them.
+Experience for level n: linear is boring, exponential (\\( 1.1^n \\)) gets steep, and quadratic is a usual middle way. A common damage formula is `attack * 100 / (100 + armour)`. It never gets negative, and each point of armour is worth the same. Draw the curves before you play them.
 
 ## Large worlds
 

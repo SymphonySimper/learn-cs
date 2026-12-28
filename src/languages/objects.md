@@ -79,7 +79,7 @@ This is the reason for the advice **prefer composition over inheritance**: *have
 
 A set of principles that is quoted constantly:
 
-- **S**ingle responsibility: one reason to change.
+- **S**ingle responsibility: a class has only one reason to change.
 - **O**pen–closed: extend without modifying.
 - **L**iskov substitution: see above.
 - **I**nterface segregation: several small interfaces rather than a large one.

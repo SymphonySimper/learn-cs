@@ -4,7 +4,7 @@ Making programs fast is less a matter of tricks than of method. People who guess
 
 ## First: how fast could it be?
 
-Before measuring, estimate. From the machine part:
+Make an estimate before you measure. These numbers are from the machine part:
 
 | | |
 |---|---|
@@ -20,11 +20,11 @@ Before measuring, estimate. From the machine part:
 
 ## The method
 
-1. **Goal**: "p99 under 100 ms". Otherwise you never finish.
+1. **Goal**: set one, such as "p99 under 100 ms". Otherwise you never finish.
 2. **Reproduce** with real data and quantities.
 3. **Profile.** Where does the time go?
-4. *One* change to the largest item.
-5. Measure again. No gain? *Take it out.*
+4. Make *one* change, to the largest item.
+5. Measure again. If there is no gain, *take it out*.
 
 **Amdahl**: if a part makes up 5% of the time, you gain at most 5%, even if you make it infinitely fast.
 
@@ -68,16 +68,16 @@ And first of all: *what has changed?* Before you alter anything, write down what
 
 ## The order of the levers
 
-From large to small:
+Try these in order, from large to small:
 
 1. **Don't do it.** Is anyone using the result?
 2. **Better algorithm.** O(n²) → O(n log n) beats everything.
 3. **Do it less often**: cache, batch, only what has changed.
 4. **Less input/output.** N+1 queries, small `write` calls.
 5. **Data layout.** Sequential, compact, no chains of pointers.
-6. **Less allocating and copying.**
-7. **In parallel.**
-8. **SIMD, assembly.** Last.
+6. **Allocate and copy less.**
+7. **Work in parallel.**
+8. **SIMD and assembly.** These come last.
 
 ```rust
 use std::collections::HashMap;
@@ -122,7 +122,7 @@ sorted, binary search                  0.10 ms
 - **Release build**, always.
 - **`black_box`**, otherwise the compiler deletes your experiment.
 - **Repeat**, and look at the *distribution*. Averages hide the outliers that users feel.
-- **Warm or cold** cache? Decide.
+- Is the cache **warm or cold**? Decide which one you want to measure.
 - Beware of: turbo, energy saving, other programs, even the length of an environment variable.
 - **Coordinated omission**: if your load generator waits politely for the slow answer before asking the next question, it doesn't measure what waiting users experience. Send at a *fixed rate*.
 - Microbenchmarks lie: in the real program, others occupy the cache.

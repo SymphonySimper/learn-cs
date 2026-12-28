@@ -47,9 +47,9 @@ admin
 
 ## CSV: not a format, but a family
 
-Comma or semicolon? What if the text contains a comma? A line break? Which character encoding? Is `007` a number? Excel turns the gene name `MARCH1` into a date. In 2020, human genes were renamed because of it (now `MARCHF1`).
+Is the separator a comma or a semicolon? What if the text contains a comma, or a line break? Which character encoding is it? Is `007` a number? Excel turns the gene name `MARCH1` into a date. In 2020, human genes were renamed because of it (now `MARCHF1`).
 
-Never split by hand:
+So never split the lines by hand:
 
 ```python
 import csv, io
@@ -101,7 +101,7 @@ Why does everyone use it anyway? Comments, little noise, multi-line texts. **TOM
 
 ## Binary with a schema
 
-`{"id":150,"item":"tea"}` has 23 bytes. In Protobuf:
+`{"id":150,"item":"tea"}` has 23 bytes. In Protobuf, it looks like this:
 
 ```python
 def varint(n):

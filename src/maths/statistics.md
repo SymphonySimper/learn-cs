@@ -46,7 +46,7 @@ mean 210, std dev 629
 p50 11, p90 14, p99 2000
 ```
 
-Why divide by n − 1 for the standard deviation? The distances are measured from the mean of *this sample*, which sits a little closer to the data than the true mean does. Dividing by n − 1 corrects for that. For large n it makes no difference.
+Why do we divide by n − 1 for the standard deviation? The distances are measured from the mean of *this sample*, which sits a little closer to the data than the true mean does. Dividing by n − 1 corrects for that. For large n it makes no difference.
 
 **Always plot the data.** Two groups of response times, one at 5 ms (cache hits) and one at 200 ms (misses), have a mean at a value that never occurs. A histogram shows it at once.
 
@@ -54,7 +54,7 @@ Why divide by n − 1 for the standard deviation? The distances are measured fro
 
 You want to know about all users (the **population**) and can measure some (the **sample**). Two different errors can occur:
 
-- **Sampling error**, from luck. It shrinks with more data, like \\( 1/\sqrt{n} \\).
+- **Sampling error** comes from luck. It shrinks with more data, like \\( 1/\sqrt{n} \\).
 - **Bias**, from the way you chose. It does **not** shrink with more data. A million answers from people who like surveys tell you about people who like surveys.
 
 **Survivorship bias** is the most famous kind. In the Second World War, returning bombers had holes in the wings and the fuselage but few in the engines. The advice of Abraham Wald was to armour the engines. The planes that were hit there had not come back.
@@ -77,7 +77,7 @@ For two proportions, measure the difference in units of its standard error:
 
 \\[ z = \frac{p_1 - p_2}{\sqrt{p(1-p)\left(\frac{1}{n_1} + \frac{1}{n_2}\right)}} \\]
 
-Here p = 0.0525 and z ≈ 1.58, which gives p ≈ 0.11. Not significant. You would see such a difference about one time in nine even if the button did nothing.
+Here p = 0.0525 and z ≈ 1.58, which gives p ≈ 0.11. This is not significant. You would see such a difference about one time in nine even if the button did nothing.
 
 What a p-value is **not**: it is not the probability that the null hypothesis is true, and not the size of the effect. With enough data, a uselessly tiny difference becomes significant. Report the size and its interval, not only "significant".
 

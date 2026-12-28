@@ -42,7 +42,7 @@ Code is divided into **basic blocks**, runs without jumps into or out of the mid
 - *Loop-invariant code motion*: move what does not change out of the loop.
 - *Strength reduction*: replace `i * 8` by adding 8 each time.
 - *Unrolling*: do 4 rounds per jump.
-- *Vectorisation*: SIMD.
+- *Vectorisation*: use SIMD instructions.
 - *Interchange, tiling*: go through memory in a better order (rarely done automatically).
 
 **Scalar replacement and escape analysis.** Keep fields of a struct in registers. Do not allocate objects that never leave.
@@ -118,7 +118,7 @@ Most questions ("is this variable used later?", "is this pointer possibly null?"
 
 ## Levels and profiles
 
-`-O0`: none, for debugging. `-O1`: cheap ones. `-O2`: the standard. `-O3`: more inlining and vectorising, sometimes slower due to size. `-Os`: small.
+`-O0` does nothing, which is good for debugging. `-O1` does the cheap ones. `-O2` is the standard. `-O3` does more inlining and vectorising, and is sometimes slower because the code gets larger. `-Os` keeps the code small.
 
 **Profile-guided optimisation** (PGO) runs the program first and records which branches and functions are hot. Then it compiles again with that knowledge. Gains of 10–30% are usual for large programs such as browsers and compilers.
 

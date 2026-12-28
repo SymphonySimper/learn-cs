@@ -4,7 +4,7 @@ Rasterising asks: which pixels does this triangle cover? **Ray tracing** asks th
 
 ## Intersections
 
-A ray: \\( p(t) = o + t\\,d \\) with \\( t > 0 \\).
+A ray is written as \\( p(t) = o + t\\,d \\) with \\( t > 0 \\).
 
 **Sphere**: insert into \\( |p - c|^2 = r^2 \\) and you get a quadratic equation. No solution: missed. **Triangle**: intersect the plane, then test the barycentric coordinates (Möller–Trumbore).
 
@@ -121,18 +121,18 @@ The error falls with \\( 1/\sqrt{N} \\): for half the noise, four times as many 
 
 - **Importance sampling**: more samples where more light comes from. For each, divide by its probability, so the mean stays right.
 - **Next event estimation**: at each hit, ask a light source directly. For small lamps, this brings a factor of a hundred.
-- **Multiple importance sampling**: combine both (Veach, 1997).
+- **Multiple importance sampling**: combine both methods (Veach, 1997).
 - **Russian roulette**: end weak paths by chance, and count the surviving ones for more.
 - **Better random numbers**: evenly spread sequences (Sobol, blue noise) instead of truly random ones.
-- **Denoise** at the end.
+- **Denoise** the picture at the end.
 
 Clever ways to difficult light (through a glass of water onto the table, **caustics**): *bidirectional* path tracing, *photon mapping*, *Metropolis*.
 
 ## BVH: a million triangles
 
-Testing each ray against each triangle doesn't work. Put boxes around groups, boxes around boxes, up to a tree: the **bounding volume hierarchy**. If the ray misses the box, everything within is settled. \\( O(\log n) \\) instead of \\( O(n) \\).
+Testing each ray against each triangle doesn't work. Put boxes around groups, boxes around boxes, up to a tree: the **bounding volume hierarchy**. If the ray misses the box, everything within is settled. So a ray needs \\( O(\log n) \\) tests instead of \\( O(n) \\).
 
-How to divide? **SAH** (surface area heuristic): the probability that a ray hits a box is proportional to its *surface*. So choose the division that minimises (surface × number) on both sides. Test for a box: compare entry and exit for three pairs of planes (**slab test**), a few instructions.
+How should you divide the triangles into groups? **SAH** (surface area heuristic): the probability that a ray hits a box is proportional to its *surface*. So choose the division that minimises (surface × number) on both sides. Test for a box: compare entry and exit for three pairs of planes (**slab test**), a few instructions.
 
 If something moves, adapt the boxes from below (*refit*), and now and then build the tree anew. GPUs have hardware for traversal.
 

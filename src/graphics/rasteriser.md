@@ -142,7 +142,7 @@ fn main() {
 
 1. **Clipping**: triangles that go through the near plane. Divide by \\( z \approx 0 \\) and everything explodes. They must be cut beforehand (Sutherland–Hodgman).
 2. **Fill rule**: if two triangles share an edge, each pixel must belong to exactly *one*. GPUs follow the *top-left rule*.
-3. **Textures.** Interpolate coordinates \\( (u, v) \\) and look up in an image. From afar, one pixel covers many texels: flicker. Remedy: **mipmaps**, versions of the texture at half, quarter … size, 33% more memory. *Trilinear*: blend between two. *Anisotropic*: better at a slant.
+3. **Textures.** Interpolate coordinates \\( (u, v) \\) and look up in an image. From afar, one pixel covers many texels: flicker. Remedy: **mipmaps**, versions of the texture at half, quarter … size, 33% more memory. *Trilinear* filtering blends between two of these versions. *Anisotropic* filtering looks better on surfaces seen at a slant.
 4. **Loading models.** The `.obj` format is text: `v x y z` for corners and `f 1 2 3` for faces. An afternoon's work, and worth it.
 5. **Speed.** Several rows at once with threads, 8 pixels at once with SIMD: the edge functions change by a constant amount per pixel.
 

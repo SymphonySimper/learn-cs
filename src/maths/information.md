@@ -76,7 +76,7 @@ No code is the beginning of another (a **prefix code**), so you need no separato
 
 So all compression is prediction plus coding. If you can predict the next symbol better, you can compress better. A language model is, in a precise sense, a compressor.
 
-Encrypted or already compressed data looks random. It has maximal entropy, and cannot be compressed again. So compress first and then encrypt. (But be careful: if an attacker can insert text next to a secret and watch the *length*, compression leaks it. That was the CRIME attack on TLS.)
+Encrypted or already compressed data looks random. It has maximal entropy, and cannot be compressed again. So compress first, and encrypt afterwards. (But be careful: if an attacker can insert text next to a secret and watch the *length*, compression leaks it. That was the CRIME attack on TLS.)
 
 ## Noisy channels
 

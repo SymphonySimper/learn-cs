@@ -17,7 +17,7 @@ Estimates are nearly always too low, because one estimates the *known* work.
 - Give **ranges**: "3 to 8 days", with the reason.
 - Compare with the **past**: how long did the last similar thing take?
 - Divide into parts of 1–2 days. What you can't divide, you haven't understood: do a limited **spike** first.
-- Estimate ≠ promise ≠ target. Ask which one is meant.
+- An estimate is not a promise, and not a target. Ask which one is meant.
 
 ```python
 import random
@@ -44,7 +44,7 @@ Each single estimate was reasonable. The sum is nearly impossible, because thing
 - **Scrum**: fixed cycles (sprints) with planning, daily exchange, review, retrospective.
 - **Kanban**: a board, and *limit the work in progress*. Little's law: lead time = work in progress / throughput. Starting less finishes more.
 
-If a ritual helps nobody, drop it. The most useful is the **retrospective**: what do we change next week? *One* thing.
+If a ritual helps nobody, drop it. The most useful is the **retrospective**: what do we change next week? Choose only *one* thing.
 
 ## Writing
 
@@ -62,7 +62,7 @@ Purpose, agenda, decision at the end, who does what by when. Can it be a text? T
 ## Feedback and disagreement
 
 - Concrete behaviour + effect: "In yesterday's review there were 14 comments about style. Leo has not opened a PR since." Not: "You're too critical."
-- Praise in public, criticise in private. Soon.
+- Praise in public, and criticise in private. Do both soon.
 - **Strong opinions, weakly held.** Ask: "What would have to be true for you to be right?"
 - **Disagree and commit**: say it clearly, and then pull along.
 - **Psychological safety**: may one say "I don't understand it" or "that was me"? According to Google's research, the strongest sign of good teams.
@@ -85,7 +85,7 @@ You build things that affect people who have no say in it.
 - What data do I *really* need?
 - Would I be comfortable if it were in the newspaper with my name?
 
-*Therac-25* (1985–87): a radiation machine with a race condition and without a hardware lock. Deaths. *Volkswagen* (2015): software that recognised the test bench. An engineer went to prison. "I was only told to" didn't hold. The **ACM Code of Ethics** is four pages long.
+*Therac-25* (1985–87) was a radiation machine with a race condition and without a hardware lock. People died. *Volkswagen* (2015) had software that recognised the test bench. An engineer went to prison, and "I was only told to" didn't help. The **ACM Code of Ethics** is four pages long.
 
 ## Jargon you can now read
 

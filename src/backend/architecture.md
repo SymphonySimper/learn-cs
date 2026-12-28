@@ -9,14 +9,14 @@ The two concepts on which everything hangs:
 - **Cohesion**: does what is together belong together? High is good.
 - **Coupling**: how much does one part have to know about another? Low is good.
 
-A test: imagine a typical change. How many parts do you have to touch? If "new field on the order" needs changes in six services, the boundaries are in the wrong place.
+Here is a test: imagine a typical change. How many parts do you have to touch? If "new field on the order" needs changes in six services, the boundaries are in the wrong place.
 
 ## Monolith
 
-*One* program, *one* deployment, usually *one* database. The word sounds like an insult, and is mostly the right choice.
+A monolith is *one* program with *one* deployment, and usually *one* database. The word sounds like an insult, and is mostly the right choice.
 
 - Function calls instead of network calls: a million times faster, and they don't fail.
-- One transaction over everything.
+- One transaction can cover everything.
 - Refactoring across boundaries with the compiler's help.
 - One place for logs, tests, debugging.
 
@@ -44,7 +44,7 @@ The worst result is the **distributed monolith**: many services that must be dep
 
 - **Ubiquitous language**: the same words in conversation and in the code.
 - **Bounded context**: within it, a word has exactly one meaning. "Customer" is something different for sales (interests, contacts) than for accounting (invoice address, tax number). Two models are *better* than one gigantic one that suits nobody.
-- **Aggregate**: what must be consistent together. An order with its lines. *One* aggregate per transaction; between them, eventual consistency.
+- **Aggregate**: the things that must be consistent together, such as an order with its lines. Change only *one* aggregate per transaction. Between aggregates, eventual consistency is enough.
 - **Anti-corruption layer**: a translator at the border to a foreign system, so that its concepts do not seep in.
 
 Cut by **capability** (order, pay, ship), not by technical layers (UI team, database team), and not by nouns ("customer service" that everyone calls).
@@ -103,7 +103,7 @@ Never rewrite everything at once. It takes three times as long, and the old one 
 
 ## Writing decisions down
 
-An **ADR** (architecture decision record): one page. Context, decision, alternatives, consequences. In two years somebody will ask "why on earth …?", and the answer is there.
+An **ADR** (architecture decision record) is one page. It gives the context, the decision, the alternatives and the consequences. In two years somebody will ask "why on earth …?", and the answer is there.
 
 ## Jargon you can now read
 

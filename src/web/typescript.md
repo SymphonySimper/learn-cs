@@ -19,7 +19,7 @@ Annotate the boundaries (parameters, exports) and leave the rest to inference.
 
 ## Unions and narrowing
 
-The heart of the language:
+This is the heart of the language:
 
 ```ts
 type Shape =
@@ -54,8 +54,8 @@ type Loaded =
 ## `unknown`, `any`, `never`
 
 - `any` switches the check off and spreads like a disease.
-- `unknown`: "I don't know, check first". Correct for foreign data.
-- `never`: cannot happen.
+- `unknown`: "I don't know, check first". This is the right type for data from outside.
+- `never`: a value that cannot exist.
 
 ## Generics
 
@@ -137,7 +137,7 @@ colours.red;      // still known precisely; colours.green would be an error
 
 `"strict": true`, always. In addition, `noUncheckedIndexedAccess` (`list[5]` may be missing). Build tools remove types quickly, *without* checking; so run `tsc --noEmit` separately in CI. Node itself can run simple `.ts` files by now.
 
-TypeScript is deliberately **unsound**: there are places where the type is wrong, since convenience was more important. A strong safety net, and no proof.
+TypeScript is deliberately **unsound**: there are places where the type is wrong, since convenience was more important. So it is a strong safety net, but not a proof.
 
 ## Jargon you can now read
 

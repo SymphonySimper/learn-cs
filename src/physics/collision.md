@@ -4,10 +4,10 @@ Do these two things touch? And if so: where, in which direction, how deep? This 
 
 ## Two phases
 
-1000 bodies are half a million pairs. Hardly any of them touch.
+1000 bodies are half a million pairs. But hardly any of them touch.
 
 **Broad phase**: quickly find pairs that *might* touch, with simple boxes (**AABB**, axis-aligned bounding box).
-**Narrow phase**: for these few, calculate exactly.
+**Narrow phase**: for the few pairs that are left, calculate exactly.
 
 ## Broad phase
 

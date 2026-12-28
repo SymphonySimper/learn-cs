@@ -13,14 +13,14 @@ All programs in this part are plain Python, with no libraries. That is slow, but
 
 1. **Data**: pairs (input \\( x \\), desired answer \\( y \\)).
 2. **Model**: a function \\( f_\theta(x) \\) with adjustable numbers \\( \theta \\), the **parameters**.
-3. **Loss**: how wrong is it? One number.
+3. **Loss**: how wrong is it? This is one number.
 4. **Optimiser**: turn the parameters so that the loss gets smaller.
 
 Everything in this part is a variation of it, from the straight line to the language model.
 
 ## Kinds of learning
 
-- **Supervised**: with answers. *Regression*: a number (price). *Classification*: a category (spam?).
+- **Supervised**: the examples come with answers. In *regression*, the answer is a number (a price). In *classification*, it is a category (spam or not).
 - **Unsupervised**: only inputs. Find groups, structure, outliers.
 - **Self-supervised**: make the answers out of the data itself: "what's the next word?" Needs no labels, so *all* text on the internet becomes training data.
 - **Reinforcement**: act, and get a reward from time to time.
@@ -55,11 +55,11 @@ learned by heart     on training data 0.00   on new data 2.46
 straight line        on training data 1.13   on new data 1.33
 ```
 
-- *Always the average* is too simple: **underfitting**. Bad everywhere.
+- *Always the average* is too simple: **underfitting**. It is bad everywhere.
 - *Learned by heart* is perfect on the training data, and worse on new data: it has learned the *noise* too. **Overfitting**.
 - The *line* makes errors while training, and is the best where it counts.
 
-(No model gets below about 1.0 here: that is the noise that was mixed in. **Irreducible error**.)
+(No model gets below about 1.0 here: that is the noise that was mixed in. This is the **irreducible error**.)
 
 ## Bias and variance
 
@@ -69,13 +69,13 @@ The error on new data consists of three parts:
 
 **Bias**: the model *cannot* express it. **Variance**: other training data would have given an entirely different result. A more powerful model lowers the first and raises the second. Against variance help more data, or **regularisation** (making complicated solutions expensive).
 
-(Very large neural networks behave surprisingly: beyond the point at which they can learn everything by heart, they get *better* again. **Double descent**. Why exactly is still being researched.)
+(Very large neural networks behave surprisingly: beyond the point at which they can learn everything by heart, they get *better* again. This is called **double descent**. Why exactly is still being researched.)
 
 ## Dividing the data
 
-- **Training**: for learning.
+- **Training**: the data the model learns from.
 - **Validation**: for choosing between models and settings.
-- **Test**: *once*, at the very end.
+- **Test**: used only *once*, at the very end.
 
 If you look at the test data again and again and keep improving, you are fitting to them, and the number becomes a lie.
 

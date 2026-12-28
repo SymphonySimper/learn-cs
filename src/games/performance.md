@@ -31,7 +31,7 @@ steady: 62 fps on average, 1% low 62 fps
 hitchy: 71 fps on average, 1% low 8 fps
 ```
 
-Higher average, much worse game.
+The average is higher, but the game feels much worse.
 
 ## Memory
 
@@ -75,12 +75,12 @@ peak 616 bytes, too much: None
 
 - With garbage collection (C#, Java): reuse objects, no temporary lists, watch the "GC spikes".
 - **Pools** for bullets and particles.
-- Data layout, from the architecture chapter. Often the largest gain of all.
+- Improve the data layout, as in the architecture chapter. This is often the largest gain of all.
 
 ## Threads
 
-- Traditional: game thread → render thread → GPU, each one frame behind. More throughput, more latency.
-- Today: a **job system**. The frame is a graph of hundreds of small tasks, spread over all cores by work stealing.
+- Traditional: game thread → render thread → GPU, each one frame behind. This gives more throughput, but also more latency.
+- Today most engines use a **job system**. The frame is a graph of hundreds of small tasks, spread over all cores by work stealing.
 - Loading, compiling and decompressing always go in the background.
 
 ## Do less
@@ -109,7 +109,7 @@ SSDs deliver gigabytes per second. The bottleneck is then *unpacking* and many s
 
 Give each area its milliseconds and megabytes, and measure automatically each night with a recorded playthrough. If it gets worse, you know which change it was.
 
-Test on the *weakest* device you support. On a phone, additionally: heat. After ten minutes it throttles, so 70% load is the real upper limit.
+Test on the *weakest* device you support. On a phone, heat is a problem too. After ten minutes it throttles, so 70% load is the real upper limit.
 
 ## Jargon you can now read
 

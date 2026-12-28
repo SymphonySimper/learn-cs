@@ -4,7 +4,7 @@
 
 ## Two rules
 
-- **Product rule.** If you make independent choices one after another, multiply. A 4-digit PIN: 10 × 10 × 10 × 10 = 10,000.
+- **Product rule.** If you make independent choices one after another, multiply. A 4-digit PIN has 10 × 10 × 10 × 10 = 10,000 possibilities.
 - **Sum rule.** If you choose from separate groups, add. A code that is either a 4-digit PIN or a 6-digit PIN: 10,000 + 1,000,000.
 
 If the groups overlap, you counted the overlap twice, so take it away again: \\( \lvert A \cup B \rvert = \lvert A \rvert + \lvert B \rvert - \lvert A \cap B \rvert \\). This is **inclusion–exclusion**.

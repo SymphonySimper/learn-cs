@@ -8,7 +8,7 @@ John Ousterhout names three signs:
 
 - **Change amplification**: one small change, 15 places.
 - **Cognitive load**: how much do you have to keep in your head to do anything here?
-- **Unknown unknowns**: you don't even know what you should have known. The worst.
+- **Unknown unknowns**: you don't even know what you should have known. This is the worst kind.
 
 And two causes: **dependencies** and **obscurity**.
 
@@ -84,9 +84,9 @@ Decisions into **pure** functions (data in, data out). Input and output in a thi
 
 ## The famous rules, and their limits
 
-- **DRY** (don't repeat yourself): each piece of *knowledge* in one place. But two pieces of code that happen to look alike aren't the same knowledge. If you join them, you soon have a function with six switches. "Duplication is far cheaper than the wrong abstraction" (Sandi Metz). Rule of thumb: from the third time.
+- **DRY** (don't repeat yourself): each piece of *knowledge* in one place. But two pieces of code that happen to look alike aren't the same knowledge. If you join them, you soon have a function with six switches. "Duplication is far cheaper than the wrong abstraction" (Sandi Metz). A rule of thumb: join them from the third time on.
 - **YAGNI**: you aren't gonna need it. Don't build for imagined futures. But do keep open what would be *expensive* to change: data formats, public interfaces.
-- **KISS**: the simplest that works. *Simple* (not intertwined) isn't the same as *easy* (familiar). (Rich Hickey)
+- **KISS**: the simplest that works. *Simple* (not intertwined) isn't the same as *easy* (familiar). (This distinction comes from Rich Hickey.)
 - **SOLID**: five rules for object-oriented design. The most useful: *dependency inversion*: the core knows no database, only an interface it has defined itself.
 - **Law of Demeter**: don't reach through three objects: `a.b().c().d()`.
 
@@ -100,10 +100,10 @@ The book of the "Gang of Four" (1994) collected 23. Many have disappeared into l
 
 - **Layers**: interface → logic → data. Works.
 - **Hexagonal / ports and adapters**: the logic in the middle, everything technical as an exchangeable adapter around it.
-- **Event-driven**, **CQRS**, **microservices**: see back end. First a **modular monolith**.
+- **Event-driven**, **CQRS**, **microservices**: see back end. Begin with a **modular monolith**.
 - **Domain-driven design**: speak the language of the subject in the code (*ubiquitous language*). "Customer" means something different in sales than in support: two models with a boundary (*bounded context*), and not one that fits neither.
 
-**Architecture** is what's hard to change later. For such decisions, take time and write them down (**ADR**: context, decision, consequences, half a page). Everything else: decide quickly.
+**Architecture** is what's hard to change later. For such decisions, take time and write them down (**ADR**: context, decision, consequences, half a page). Decide everything else quickly.
 
 ## Drawing it: UML and simpler
 

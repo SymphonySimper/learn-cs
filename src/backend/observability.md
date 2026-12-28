@@ -12,7 +12,7 @@ Your program is running, somewhere, for people you do not see. How do you know t
 
 Then you can filter and count by `code`. Never log passwords, tokens or card numbers. And think of personal data: logs are kept for long, and many people read them.
 
-**Metrics**: numbers over time. Cheap, even at a million requests, because only sums are stored. *Counters* (requests), *gauges* (memory in use), *histograms* (duration). Danger: **cardinality**. Each combination of labels is a series of its own. With `user_id` as a label, you have a million of them.
+**Metrics**: numbers over time. They are cheap, even at a million requests, because only sums are stored. *Counters* (requests), *gauges* (memory in use), *histograms* (duration). The danger is called **cardinality**. Each combination of labels is a series of its own. With `user_id` as a label, you have a million of them.
 
 **Traces**: the path of *one* request through all services, as a tree of **spans** with start and duration. For this, a trace ID travels in the headers (`traceparent`). They show at once where the time goes:
 
@@ -80,8 +80,8 @@ An average of 24 ms, and yet every hundredth user waits for a second.
 ## SLO: how good is good enough?
 
 - **SLI** (indicator): what is measured. "Share of requests answered without error in under 300 ms."
-- **SLO** (objective): the target. "99.9% over 30 days."
-- **SLA** (agreement): a contract with penalties. Weaker than the SLO.
+- **SLO** (objective): the target you set yourself. "99.9% over 30 days."
+- **SLA** (agreement): a contract with penalties. It promises less than the SLO.
 
 The clever part is the **error budget**: 99.9% means that 0.1%, 43 minutes per month, *may* go wrong. If there is budget left, take risks and ship. If it is used up, take care of stability first. So the endless quarrel between "new features" and "stability" becomes a number.
 
@@ -102,7 +102,7 @@ Wake somebody only if **users are suffering now** and **a human has to act**.
 
 ## Debugging in production
 
-What is different? Form a hypothesis, look for a comparison: only one version, one region, one customer, one machine? Since when? Binary search over the differences, as in the debugging chapter.
+What is different? Form a hypothesis, look for a comparison: only one version, one region, one customer, one machine? When did it begin? Binary search over the differences, as in the debugging chapter.
 
 **Continuous profiling** shows where all the machines together spend their CPU time. It costs about 1%.
 

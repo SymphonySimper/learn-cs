@@ -12,7 +12,7 @@ The IR uses as many variables as it likes. The CPU has 16 or 32 registers. Two v
 
 Make a graph: values are nodes, and those alive together are joined. Colour it with as many colours as there are registers. Graph colouring is NP-complete, so compilers use heuristics:
 
-- **Graph colouring** (Chaitin): remove nodes with few neighbours, colour them in reverse order. Good code, slower.
+- **Graph colouring** (Chaitin): remove nodes with few neighbours, colour them in reverse order. This gives good code, but takes longer.
 - **Linear scan**: go through the program once, with a list of what is alive. Fast, and popular in JITs.
 
 If there are not enough registers, some values move to the stack (**spilling**).

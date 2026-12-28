@@ -22,7 +22,7 @@ True
 False
 ```
 
-Why the random value? There are only three choices; without it, the other side would try them all.
+Why is the random value needed? There are only three choices; without it, the other side would try them all.
 
 ## Zero-knowledge proofs
 

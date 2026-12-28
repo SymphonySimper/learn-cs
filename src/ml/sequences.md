@@ -36,7 +36,7 @@ print("after 'the':", dict(model(1)[("the",)]))
 after 'the': {'cat': 4, 'mat': 2, 'dog': 4, 'rug': 1, 'bird': 2}
 ```
 
-More memory, better text. But: with 50,000 words there are \\( 50000^3 \\) triples, and you will never have seen most of them. The table knows nothing about "cat" and "dog" being similar.
+With more memory, the text gets better. But: with 50,000 words there are \\( 50000^3 \\) triples, and you will never have seen most of them. The table knows nothing about "cat" and "dog" being similar.
 
 ## Neural instead of counting
 
@@ -60,7 +60,7 @@ Two weaknesses remain. The entire content of a sentence must go through *one* ve
 
 It is a soft lookup in a table:
 
-- **Query**: what am I looking for?
+- **Query**: what this word is looking for.
 - **Key**: what do I offer?
 - **Value**: what do I pass on?
 
@@ -95,11 +95,11 @@ The price: every word looks at every word, \\( O(n^2) \\).
 
 ## Is there anything else?
 
-**State space models** (Mamba): recurrent again, but formulated such that training is parallel. Linear in the length. Often mixed with attention in newer models.
+**State space models** (Mamba): recurrent again, but formulated such that training is parallel. The cost is linear in the length. Often mixed with attention in newer models.
 
 ## Time series
 
-Sales, electricity, temperature. Look at **trend**, **season** and remainder. First the baseline: "as a week ago". It is hard to beat. Then exponential smoothing, ARIMA, or gradient boosting with features such as day of the week and yesterday's value. Neural networks only with a great many series. And always test on the *future*.
+Examples are sales, electricity and temperature. Look at **trend**, **season** and remainder. Begin with the baseline "the same as a week ago". It is hard to beat. Then try exponential smoothing, ARIMA, or gradient boosting with features such as day of the week and yesterday's value. Use neural networks only with a great many series. And always test on the *future*.
 
 ## Jargon you can now read
 

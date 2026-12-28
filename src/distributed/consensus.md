@@ -4,7 +4,7 @@ Several nodes are to agree on *one* thing, although some fail and messages get l
 
 ## The requirements
 
-- **Agreement**: no two decide differently.
+- **Agreement**: no two nodes decide differently.
 - **Validity**: what is decided was proposed by someone.
 - **Termination**: at some point a decision is made (if the network calms down, see FLP).
 

@@ -23,13 +23,13 @@ Moral: take a library (`cosmic-text`, `parley`, Pango, DirectWrite, CoreText).
 Rasterise each glyph once in each size, and collect them in a large texture, the **glyph atlas**. Then text is just many small textured rectangles in *one* draw call.
 
 - **Hinting**: pull stems onto the pixel grid. Important on coarse screens, unnecessary at 200 dpi.
-- **Subpixel rendering** (ClearType): use the three coloured strips of a pixel individually. Triple horizontal resolution, coloured edges. Dying out.
+- **Subpixel rendering** (ClearType): use the three coloured strips of a pixel individually. This triples the horizontal resolution, but gives coloured edges. It is dying out.
 - **SDF fonts**: store distances instead of coverage, and scale without blur. In games. **MSDF** keeps corners sharp.
 - Mix with the right gamma, or else light text on dark looks too bold.
 
 ## Layout: line breaking
 
-*Greedy*: fill each line as full as possible. Browsers do that. **Knuth and Plass** (TeX) minimise the raggedness of the *whole paragraph* with dynamic programming:
+The *greedy* way fills each line as full as possible. Browsers do that. **Knuth and Plass** (TeX) minimise the raggedness of the *whole paragraph* with dynamic programming:
 
 ```rust
 fn wrap(words: &[&str], width: usize, best: bool) -> Vec<String> {
@@ -76,9 +76,9 @@ whole paragraph:
 
 ## Two ways to build a GUI
 
-**Retained mode**: a tree of widgets lives in memory, and you change it. Browser, Qt, GTK, Cocoa, Flutter. Only draws what changes, good for accessibility and complex layout.
+**Retained mode**: a tree of widgets lives in memory, and you change it. Browsers, Qt, GTK, Cocoa and Flutter work like this. Only what changes is drawn again, and it is good for accessibility and complex layout.
 
-**Immediate mode**: call `if button("Save") { ... }` for each frame. No tree, no synchronising of states. Dear ImGui, egui. Ideal for tools and debugging menus. The trick is that only *two* pieces of information are remembered:
+**Immediate mode**: you call `if button("Save") { ... }` for each frame. There is no tree, and no state to keep in step. Dear ImGui and egui work like this. It is ideal for tools and debugging menus. The trick is that only *two* pieces of information are remembered:
 
 ```rust
 #[derive(Default)]
@@ -129,15 +129,15 @@ frame 5
 count = 1
 ```
 
-**Declarative** (React, SwiftUI, Compose): written like immediate mode, underneath a retained tree. The best of both.
+**Declarative** (React, SwiftUI, Compose): you write it like immediate mode, and underneath there is a retained tree. This combines the best of both.
 
 ## Layout of widgets
 
-A principle from Flutter that is easy to remember: **"Constraints go down, sizes go up, parents set positions."** The parent says "you may be at most this wide", the child answers "then I'm this large", and the parent places it. One pass, linear time. (Taffy is a Rust library for flexbox and grid.)
+A principle from Flutter that is easy to remember: **"Constraints go down, sizes go up, parents set positions."** The parent says "you may be at most this wide", the child answers "then I'm this large", and the parent places it. This takes one pass, so the time is linear. (Taffy is a Rust library for flexbox and grid.)
 
 ## What belongs to a real toolkit
 
-- **Input**: focus, Tab order, keyboard shortcuts, drag and drop, touch gestures. **IME** for entering Chinese and Japanese.
+- **Input**: focus, Tab order, keyboard shortcuts, drag and drop, touch gestures. An **IME** (input method editor) is needed for entering Chinese and Japanese.
 - **Accessibility**: a second tree for screen readers (AccessKit).
 - **Text field**: cursor, selection, undo, double click, clipboard, scrolling, bidi. On its own months of work.
 - Scale factor, dark mode, animations, several windows.

@@ -58,7 +58,7 @@ Ctrl+C                      1.75 s
 | 1 s | train of thought is kept |
 | 10 s | attention is gone |
 
-Over 1 second: show something. Over 10: progress with an estimate, and a "cancel".
+If it takes over 1 second, show something. If it takes over 10, show progress with an estimate, and a "cancel".
 
 ## Dealing with errors
 
@@ -75,7 +75,7 @@ In this order:
 
 - **Closeness**: what belongs together stands together. White space groups better than lines.
 - **Alignment**: a few invisible lines.
-- **Contrast**: *one* most important thing per screen.
+- **Contrast**: there should be *one* most important thing per screen.
 - **Repetition**: same things look the same.
 - Type: 45–75 characters per line, line spacing 1.5, two sizes are often enough.
 - **Colour** never as the only sign (8% of men see red and green poorly).

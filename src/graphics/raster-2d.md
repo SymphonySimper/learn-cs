@@ -4,7 +4,7 @@ The screen knows only pixels, and you want shapes. Turning shapes into pixels is
 
 ## A line
 
-Naive: for each x, compute y and round. If the line is steep, there are gaps. **Bresenham** (1962) does it with integers only: carry along an error, and take a step to the side when it gets too large.
+The obvious way is to compute y for each x, and round it. If the line is steep, there are gaps. **Bresenham** (1962) does it with integers only: carry along an error, and take a step to the side when it gets too large.
 
 ## A better question
 
@@ -70,17 +70,17 @@ An edge does not follow the pixel grid. If each pixel is only "in" or "out", you
 The solution is always the same: do not ask for the *point*, but form the **mean over the pixel's area**.
 
 - **Analytical**: calculate the covered area (as above, from the distance).
-- **Supersampling** (SSAA): 4 to 64 samples per pixel, average. Good and expensive.
+- **Supersampling** (SSAA): calculate 4 to 64 samples per pixel, and take the average. This looks good and is expensive.
 - **MSAA**: only the *edges* several times, the colour once.
-- **FXAA, SMAA**: find and soften edges in the finished image. Cheap, slightly blurry.
+- **FXAA, SMAA**: find and soften edges in the finished image. This is cheap, but slightly blurry.
 - **TAA**: different sample positions in each frame, averaged over time. Standard in games, with ghosting on fast motion.
 
 ## Filling polygons
 
 Is a point inside? Send a ray in any direction and count intersections with the edge.
 
-- **Even–odd**: odd = inside.
-- **Non-zero**: count +1 or −1 according to the direction. Not zero = inside. This allows holes on purpose, by direction.
+- **Even–odd**: count the crossings. An odd number means inside.
+- **Non-zero**: add 1 or subtract 1 at each crossing, depending on the direction. If the result is not zero, the point is inside. This allows holes on purpose, by direction.
 
 Fast for whole shapes: go line by line, sort intersections, fill between them (**scanline**).
 

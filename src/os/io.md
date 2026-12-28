@@ -6,7 +6,7 @@ A server has 10,000 open connections, and at any moment nearly all are silent. H
 
 By default, `read` on a socket without data puts the thread to sleep until something arrives. This is simple to program: one thread per connection, and the code reads from top to bottom.
 
-The cost is one thread for each connection: memory for its stack, and switches. A few thousand work well. It is still the right choice for many programs.
+The cost is one thread for each connection: memory for its stack, and switches. This works well for a few thousand connections. It is still the right choice for many programs.
 
 ## Non-blocking
 

@@ -1,6 +1,6 @@
 # Batch processing: from MapReduce on
 
-The data does not fit on one computer, or one computer would take weeks. So a thousand work together. How do you program that without having to deal yourself with distribution, failures and stragglers?
+The data does not fit on one computer, or one computer would take weeks. So a thousand computers work together. How do you program that without having to deal yourself with distribution, failures and stragglers?
 
 ## MapReduce
 
@@ -80,13 +80,13 @@ Today one rarely writes this by hand, but rather SQL or data frames, and an opti
 
 ## Joins on many machines
 
-- **Broadcast join**: the small table is sent to all. No shuffle of the large one.
+- **Broadcast join**: the small table is sent to all. The large table needs no shuffle.
 - **Shuffle join**: both are distributed by key.
-- **Skew**: one key has 30% of all rows (`country = 'US'`, or `NULL`!). One worker is still busy while 999 wait. Remedy: **salting**, i.e. splitting the key into `US_0` … `US_9`, and copying the other side ten times.
+- **Skew**: one key has 30% of all rows (`country = 'US'`, or `NULL`!). One worker is still busy while 999 wait. The remedy is **salting**: split the key into `US_0` … `US_9`, and copy the other side ten times.
 
 ## Graphs
 
-PageRank with MapReduce: one job per round, slow. **Pregel** ("think like a vertex"): each node receives messages, computes, sends to its neighbours, and all in step (**bulk synchronous parallel**).
+PageRank with MapReduce needs one job per round, which is slow. **Pregel** ("think like a vertex"): each node receives messages, computes, sends to its neighbours, and all in step (**bulk synchronous parallel**).
 
 ## Do you need it?
 

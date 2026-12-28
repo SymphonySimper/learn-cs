@@ -20,7 +20,7 @@ What's different from a computer:
 - **Shops**: review takes days. Feature flags, gradual roll-out. 15–30% commission.
 - **Fingers**: targets of at least 44 points. Notches, dark mode, font sizes.
 
-**Which way?**
+**Which way should you choose?**
 
 | | | |
 |---|---|---|
@@ -38,10 +38,10 @@ The inside of all this is in [building mobile apps](mobile.md).
 
 ## Desktop
 
-- **Native**: Win32/WinUI, AppKit/SwiftUI, GTK/Qt. Fits in, separately for each system.
+- **Native**: Win32/WinUI, AppKit/SwiftUI, GTK/Qt. The app fits in with the system, but you write it separately for each one.
 - **Electron**: brings along a whole browser. 150 MB, but one code base and web developers. VS Code shows that it can be good.
-- **Tauri**: uses the system's browser, with Rust in the background. A few MB.
-- **Immediate mode** (Dear ImGui, egui): "draw a button *now*, was it clicked?" in every frame. No state in the interface. Ideal for tools and games.
+- **Tauri**: uses the system's browser, with Rust in the background. The app is only a few MB large.
+- **Immediate mode** (Dear ImGui, egui): "draw a button *now*, was it clicked?" in every frame. The interface keeps no state of its own. Ideal for tools and games.
 
 What gets forgotten: signing and **notarising** (otherwise there's a warning at start), automatic updates, several screens with different density, keyboard shortcuts of each system, sleep mode, accessibility.
 
@@ -53,12 +53,12 @@ Good manners:
 
 - `--help` with *examples*. `--version`.
 - **Results to `stdout`, everything else to `stderr`.** Otherwise `|` breaks.
-- **Exit code** 0 = good, otherwise not.
+- **Exit code** 0 means success, and any other number means an error.
 - Read from `stdin` if there's no file (`-`).
 - `--json` for machines. Colours only if the output is a terminal, and respect `NO_COLOR`.
 - Ask before destroying; `--yes` for scripts; `--dry-run`.
 - Errors say *what to do*: "No config found. Create one with `app init`."
-- Configuration: flag > environment variable > file > default.
+- Settings are looked up in this order: flag > environment variable > file > default.
 - Respond within 100 ms, progress display after 1 s.
 
 ```rust
@@ -124,9 +124,9 @@ In practice, `clap` (Rust) reads arguments, including help and shell completion.
 
 ## Local data
 
-**SQLite**. For nearly everything. In a transaction, robust in case of a crash, one file. For small settings, JSON or TOML: write to a temporary file, `fsync`, rename.
+**SQLite** is right for nearly everything. It has transactions, survives a crash, and is a single file. For small settings, use JSON or TOML: write to a temporary file, `fsync`, rename.
 
-In the right place: `~/.config`, `~/.cache`, `~/.local/share` (XDG), `%APPDATA%`, `~/Library`. Version the schema, since users will skip five versions.
+Put files in the right place: `~/.config`, `~/.cache`, `~/.local/share` (XDG), `%APPDATA%`, `~/Library`. Version the schema, since users will skip five versions.
 
 ## Extending
 

@@ -19,12 +19,12 @@ int main(void) {
 hello
 ```
 
-Line by line:
+Here it is line by line:
 
 - `#include <stdio.h>`: "I want to use the input and output functions". Without it, the compiler doesn't know `printf`.
 - `int main(void)`: every program begins in `main`. `int`: it gives back a whole number. `void`: it takes nothing.
 - `printf("hello\n");`: print. `\n` is the end of the line. Every statement ends with a **semicolon**.
-- `return 0;`: tell the system "all went well". Any other number means an error.
+- `return 0;`: this tells the system "all went well". Any other number means an error.
 
 C has to be **compiled**: a program turns your text into a file the machine can run.
 
@@ -291,11 +291,11 @@ a.c:5:5: error: expected ',' or ';' before 'printf'
       |     ^~~~~~
 ```
 
-- `a.c:5:5`: file, line, column.
+- `a.c:5:5` means file, line and column.
 - It complains about line **5**, but the semicolon is missing on line **4**. The compiler only noticed it at the next word. *So always look at the line before, too.*
 - It doesn't mention `aples` yet. Repair the **first** error, compile again, and don't read the rest: it's often only a consequence.
 
-Next round:
+Compile again, and you get:
 
 ```text
 b.c:5:20: error: 'aples' undeclared (first use in this function); did you mean 'apples'?

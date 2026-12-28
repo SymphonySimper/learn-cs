@@ -19,11 +19,11 @@ The average of all mass points, \\( \sum m_i x_i / \sum m_i \\). A free body alw
 
 ## Torque
 
-A force that does not act on the centre makes the body turn. In 2D:
+A force that does not act on the centre makes the body turn. In 2D, the turning force (**torque**) is:
 
 \\[ \tau = r \times F = r_x F_y - r_y F_x \\]
 
-\\( r \\) goes from the centre to the point of application. Long lever, much torque. Try pushing a door near its hinge.
+\\( r \\) goes from the centre to the point of application. A long lever gives much torque. Try pushing a door near its hinge.
 
 ## Moment of inertia
 
@@ -85,7 +85,7 @@ pushed at the corner: moved 2.00, turned -138 degrees
    the pushed point moves at (3.20, 2.40)
 ```
 
-Both move equally far! The push at the corner adds rotation *on top*. That seems wrong, but it is right: the same impulse gives the same momentum. (The hand simply does more work at the corner, because the point moves away faster.)
+Both centres move equally far! The push at the corner adds rotation *on top*. That seems wrong, but it is right: the same impulse gives the same momentum. (The hand simply does more work at the corner, because the point moves away faster.)
 
 ## Three dimensions
 

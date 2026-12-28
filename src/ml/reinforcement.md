@@ -1,6 +1,6 @@
 # Reinforcement learning
 
-Nobody tells you which move was right. Only at the end: won or lost. That is how people learn to ride a bicycle, how AlphaGo learned Go, and how language models learn to be helpful.
+Nobody tells you which move was right. You learn it only at the end: won or lost. That is how people learn to ride a bicycle, how AlphaGo learned Go, and how language models learn to be helpful.
 
 ## The setting
 
@@ -18,7 +18,7 @@ What makes it hard:
 
 Ten slot machines, unknown chances. Which one do you play?
 
-- **ε-greedy**: mostly the best so far, 10% at random.
+- **ε-greedy**: mostly take the best action so far, but 10% of the time a random one.
 - **UCB**: optimism in the face of uncertainty: value + bonus for the rarely tried.
 - **Thompson sampling**: draw from what you believe about each, and play the best draw.
 
@@ -26,7 +26,7 @@ Used for: headlines, advertising, and as a more economical A/B test.
 
 ## Q-learning
 
-\\( Q(s, a) \\): how much reward do I expect if I do \\( a \\) in \\( s \\) and act optimally afterwards? If you know it, just take the largest. The **Bellman equation**:
+\\( Q(s, a) \\): how much reward do I expect if I do \\( a \\) in \\( s \\) and act optimally afterwards? If you know it, just take the largest. This gives the **Bellman equation**:
 
 \\[ Q(s,a) = r + \gamma \max_{a'} Q(s', a') \\]
 
@@ -89,7 +89,7 @@ If you can simulate the rules, you can *think ahead*. **AlphaZero**: network + M
 ## Where it breaks
 
 - **Reward hacking**: you get what you reward, not what you want. The boat in a racing game drives in circles for ever and collects bonus points, rather than finishing the race. It's the same as Goodhart.
-- **Sample hunger**: millions of attempts. Fine in simulation, expensive in reality. **Sim-to-real**: train with randomly varied physics, so that reality is just one more variant.
+- **Sample hunger**: millions of attempts. This is fine in simulation, but expensive in reality. **Sim-to-real**: train with randomly varied physics, so that reality is just one more variant.
 - **Sparse rewards**: if you never reach the goal by chance, you learn nothing. Help: intermediate rewards (careful, see above), or imitating people first (**imitation learning**).
 - **Fragile**: other random seeds, other results.
 

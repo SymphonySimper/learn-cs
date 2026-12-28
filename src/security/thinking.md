@@ -78,8 +78,8 @@ parameter: []
 Saltzer and Schroeder wrote most of these down in 1975:
 
 - **Least privilege**: everyone and everything gets only the rights it needs. If the web server is taken over, it should not be able to delete backups.
-- **Fail safe defaults**: forbidden unless allowed. An allowlist, not a blocklist.
-- **Economy of mechanism**: small and simple. What nobody understands, nobody can check.
+- **Fail safe defaults**: forbidden unless allowed. Use a list of what is allowed, not a list of what is forbidden.
+- **Economy of mechanism**: keep it small and simple. What nobody understands, nobody can check.
 - **Complete mediation**: check *every* access, not only the first.
 - **Open design**: the security must not depend on the secrecy of the design, only on the key (**Kerckhoffs's principle**).
 - **Defence in depth**: several layers, so that one failure is not the end.
@@ -95,8 +95,8 @@ So don't ask "who was so stupid?" but "why was one click enough?"
 
 1. **Reconnaissance**: what is running there? Which versions?
 2. **Entry**: phishing, a known hole, a leaked password.
-3. **Persistence**: come back after a restart.
-4. **Privilege escalation**: from a normal user to administrator.
+3. **Persistence**: the attacker makes sure to come back after a restart.
+4. **Privilege escalation**: the attacker goes from a normal user to administrator.
 5. **Lateral movement**: on to other machines.
 6. **Goal**: copy data, encrypt it, extort money.
 

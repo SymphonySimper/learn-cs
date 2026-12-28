@@ -107,7 +107,7 @@ This table is behind spell checkers, `diff` (which looks for the **longest commo
 
 ## Where you meet it
 
-- `git diff`, spell checking, DNA alignment.
+- It is used in `git diff`, spell checking and DNA alignment.
 - Breaking paragraphs into good lines (TeX).
 - **Viterbi**: the most likely sequence of hidden states, in radio and speech recognition.
 - Database query optimisers choosing the order of joins.

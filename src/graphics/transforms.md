@@ -4,9 +4,9 @@ A character stands in a world, a camera is looking at it, and at the end there i
 
 ## Matrices as transforms
 
-Scale, rotate, shear: each a 3×3 matrix. Moving is missing, as a matrix always leaves the origin in place.
+Scaling, rotating and shearing are each a 3×3 matrix. Moving is missing, as a matrix always leaves the origin in place.
 
-The trick: a fourth coordinate, \\( w = 1 \\). **Homogeneous coordinates**:
+The trick is to add a fourth coordinate, \\( w = 1 \\). **Homogeneous coordinates**:
 
 \\[ \begin{pmatrix} 1 & 0 & 0 & t_x \\\\ 0 & 1 & 0 & t_y \\\\ 0 & 0 & 1 & t_z \\\\ 0 & 0 & 0 & 1 \end{pmatrix} \begin{pmatrix} x \\\\ y \\\\ z \\\\ 1 \end{pmatrix} = \begin{pmatrix} x + t_x \\\\ y + t_y \\\\ z + t_z \\\\ 1 \end{pmatrix} \\]
 
@@ -25,7 +25,7 @@ model space --[Model]--> world --[View]--> camera --[Projection]--> clip space
 
 - **Model**: where is the thing?
 - **View**: the inverse of the camera's position. Instead of moving the camera to the right, the entire world moves to the left.
-- **Projection**: perspective.
+- **Projection**: adds the perspective.
 - **NDC**, normalised device coordinates: everything visible lies in a cube from −1 to 1.
 
 ## Perspective
@@ -135,11 +135,11 @@ half of 90: 45.0 degrees
 the short way from 350 to 10: 1.0
 ```
 
-Quaternions seem mysterious. As a user, you need only: they are "axis and angle, cleverly packed". \\( q \\) and \\( -q \\) are the same rotation. Normalise from time to time.
+Quaternions seem mysterious. As a user, you need only: they are "axis and angle, cleverly packed". \\( q \\) and \\( -q \\) are the same rotation. Normalise them from time to time, because of rounding.
 
 ## Conventions
 
-Right-handed or left-handed? Is y or z up? Rows or columns? Depth 0..1 or −1..1? Each engine has its own answers. When something is mirrored, inside out or black: that is why. Write yours down.
+Right-handed or left-handed? Is y or z up? Rows or columns? Does depth run from 0 to 1, or from −1 to 1? Each engine has its own answers. When something is mirrored, inside out or black: that is why. Write yours down.
 
 ## Jargon you can now read
 

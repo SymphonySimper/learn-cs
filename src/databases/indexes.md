@@ -49,7 +49,7 @@ An index on `(user, day)` is sorted like a phone book: by surname, and by first 
 
 - `user = 77`: yes.
 - `user = 77 AND day > 300`: yes, very well.
-- `day = 300` alone: no. Search a phone book for all people called Anna.
+- `day = 300` alone: the index does not help. It is like searching a phone book for all people called Anna.
 
 This is the **leftmost prefix** rule. The guideline for the order: first the columns with `=`, then the one with a range or for sorting. After the first range, the following columns no longer help to narrow the search.
 
@@ -59,8 +59,8 @@ Since the index is sorted, it also saves sorting: `WHERE user = 77 ORDER BY day 
 
 ## Why an index is not used
 
-- **A function on the column**: `WHERE lower(email) = ...`, `WHERE date(created) = ...`. The index is sorted by `email`, not by `lower(email)`. Create the index on the *expression*, or rewrite: `created >= '2026-01-01' AND created < '2026-01-02'`.
-- **`LIKE '%abc'`**: no beginning to search for. `'abc%'` works.
+- **A function on the column**: `WHERE lower(email) = ...`, `WHERE date(created) = ...`. The index is sorted by `email`, not by `lower(email)`. Create the index on the *expression*, or rewrite the condition: `created >= '2026-01-01' AND created < '2026-01-02'`.
+- **`LIKE '%abc'`**: there is no beginning to search for. `'abc%'` works.
 - **Types do not match**, and the column gets converted.
 - **Too many hits.** If half of the table fits, then reading all in sequence is *faster* than half a million jumps. The database is right.
 - **Outdated statistics.** `ANALYZE` helps.
@@ -92,7 +92,7 @@ For two-dimensional space, a B-tree on `(x, y)` does not help well: it finds a s
 1. Find the slow queries (`pg_stat_statements`, slow query log). What counts is duration × frequency.
 2. `EXPLAIN (ANALYZE, BUFFERS)`.
 3. Look for scans over many rows with few results.
-4. Create the index, measure again.
+4. Create the index, and measure again.
 5. With realistic amounts of data. On your laptop with 100 rows, everything is fast.
 
 ## Jargon you can now read

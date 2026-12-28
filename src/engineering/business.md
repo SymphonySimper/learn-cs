@@ -102,7 +102,7 @@ Without a licence, others may *not* use your code, even if it's public on GitHub
 | **SSPL, BSL, Elastic** | source visible, but not open source: competing offers forbidden |
 | **Creative Commons** | for texts and pictures, not for code |
 
-**Copyleft** is the idea of using copyright to keep things free. In a company: a tool in CI that checks the licences of all dependencies. **Dual licence**: free under AGPL, or pay. **CLA**: contributors grant rights, so that the company can change the licence later, which some have done.
+**Copyleft** is the idea of using copyright to keep things free. In a company: a tool in CI that checks the licences of all dependencies. With a **dual licence**, the software is free under the AGPL, or you pay for other terms. **CLA**: contributors grant rights, so that the company can change the licence later, which some have done.
 
 **Patents** protect concrete inventions (not mere ideas), **copyright** the text, **trademarks** the name.
 

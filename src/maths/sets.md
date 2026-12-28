@@ -62,7 +62,7 @@ Whenever you write an equality method, you promise an equivalence relation. If y
 
 ### Orders
 
-Reflexive, antisymmetric and transitive: a **partial order**. If in addition any two elements can be compared, it is a **total order**.
+A relation that is reflexive, antisymmetric and transitive is a **partial order**. If in addition any two elements can be compared, it is a **total order**.
 
 Numbers are totally ordered. Tasks with dependencies are only partially ordered: "compile before link" is fixed, but two independent tests have no order between them. The same goes for commits in Git, and for events in a distributed system, where "which happened first?" sometimes has no answer.
 

@@ -4,10 +4,10 @@ A minute of uncompressed 4K video at 30 pictures per second is 45 GB. A streamin
 
 ## Two kinds
 
-**Lossless**: exactly the same afterwards. Text, programs, databases. Usually a factor of 2–5.
-**Lossy**: throw away what nobody notices. Pictures, sound, video. A factor of 10–500.
+**Lossless**: the data are exactly the same afterwards. Use it for text, programs and databases. It usually saves a factor of 2–5.
+**Lossy**: throw away what nobody notices. Use it for pictures, sound and video. It saves a factor of 10–500.
 
-And there is an unbreakable limit. **No method makes every file smaller**: there are \\( 2^n \\) files of length n, and fewer shorter ones. For anything that shrinks, something else must grow. It works only because real data have *patterns*. Encrypted or random data cannot be compressed. So: *first* compress, *then* encrypt.
+And there is an unbreakable limit. **No method makes every file smaller**: there are \\( 2^n \\) files of length n, and fewer shorter ones. For anything that shrinks, something else must grow. It works only because real data have *patterns*. Encrypted or random data cannot be compressed. So compress *first*, and encrypt *afterwards*.
 
 ## Entropy: the limit
 
@@ -67,7 +67,7 @@ fn main() {
 
 Look at the row of `a`: "go back 1, copy 39". The source overlaps with the target, and it works, since it is copied byte by byte. That's how LZ77 also covers runs.
 
-**DEFLATE** (ZIP, gzip, PNG) = LZ77 + Huffman. The others are variations of the same idea:
+**DEFLATE** (used in ZIP, gzip and PNG) is LZ77 followed by Huffman coding. The others are variations of the same idea:
 
 | | Speed | Ratio | |
 |---|---|---|---|
@@ -87,9 +87,9 @@ Before the actual compression, bring data into a form in which it has more patte
 
 ## Pictures: JPEG
 
-1. RGB → YCbCr, colour at half the resolution. −50%, invisible.
+1. Convert RGB to YCbCr, and store the colour at half the resolution. This saves 50%, and nobody sees it.
 2. Blocks of 8×8, **DCT** for each (a real-valued relative of Fourier). Most of the energy lies in few low frequencies.
-3. **Quantise**: divide by a table and round. High frequencies become 0. *Here, and only here*, something is lost.
+3. **Quantise**: divide by a table, and round. High frequencies become 0. *Here, and only here*, something is lost.
 4. Read in a zigzag, runs of zeros, Huffman.
 
 ```rust
@@ -126,7 +126,7 @@ afterwards  [50, 54, 61, 70, 80, 89, 96, 99]
 
 Two or three small numbers rather than eight, and an error of a few brightness steps.
 
-Text and sharp edges need all frequencies, so there JPEG shows flickering. For those: PNG. WebP and AVIF come from video codecs: larger flexible blocks, prediction from neighbours, arithmetic coding.
+Text and sharp edges need all frequencies, so there JPEG shows flickering. Use PNG for those. WebP and AVIF come from video codecs: larger flexible blocks, prediction from neighbours, arithmetic coding.
 
 ## Sound: MP3, AAC, Opus
 
@@ -134,7 +134,7 @@ Text and sharp edges need all frequencies, so there JPEG shows flickering. For t
 
 **Opus** is today's best general one, from 6 kbit/s speech to transparent music at 128, with low latency.
 
-Lossless: **FLAC**: predict linearly, code the error compactly. Around 60%.
+For lossless sound there is **FLAC**. It predicts each value linearly, and stores the small error compactly. The file is about 60% of the original size.
 
 ## Practical matters
 

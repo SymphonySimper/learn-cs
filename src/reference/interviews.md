@@ -30,7 +30,7 @@ The size of the input betrays what's expected (about 10⁸ simple steps per seco
 
 ## The order
 
-1. **Ask.** Empty input? Negative numbers? Duplicates? How large? Do an example by hand. (3 minutes)
+1. **Ask.** Empty input? Negative numbers? Duplicates? How large can it get? Do an example by hand. (3 minutes)
 2. **Say the simple solution**, with its cost. Even if it's slow, it's a base.
 3. **Improve**: what is being calculated twice? What would be easy if it were sorted, or if I could look it up?
 4. **Agree** before you write. "I'd do it like this: … Shall I?"
@@ -54,7 +54,7 @@ Practising: 60–100 problems by *pattern*, not 500 at random. 30 minutes each, 
 - **Action**: what did *you* do, and why that way? This is the longest part.
 - **Result**: with a number if possible, and what you'd do differently today.
 
-With a mistake, name a real one. "I'm too much of a perfectionist" is not an answer.
+If they ask about a mistake, name a real one. "I'm too much of a perfectionist" is not an answer.
 
 **Your questions** are part of it: "How does a change get into production here?" "What woke you up last?" "What happened to the last person who made a big mistake?" The answers tell you more than the website does.
 

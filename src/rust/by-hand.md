@@ -154,7 +154,7 @@ card ending in 4242
 voucher XMAS, used up
 ```
 
-Now forget one:
+Now see what happens if you forget one:
 
 ```text
 error[E0004]: non-exhaustive patterns: `Light::Yellow` not covered
@@ -271,7 +271,7 @@ Read the chain aloud: *go through v, keep those larger than 2, square each, coll
 ## The most frequent beginners' questions
 
 - **`String` or `&str`?** `String` *owns* the text and can change it. `&str` only *looks* at text somewhere. In structs usually `String`, in function parameters usually `&str`.
-- **Why `*x`?** `x` is a reference (an arrow), and `*x` is what it points to. As in C. Often Rust does it for you.
+- **Why `*x`?** `x` is a reference (an arrow), and `*x` is what it points to. This is the same as in C. Often Rust does it for you.
 - **"value used after move"?** That's [ownership](ownership-by-hand.md), the next big step, with a chapter of its own.
 - **How do I get started?** `cargo new test`, write, `cargo run`. `cargo check` only checks, and is faster. `cargo clippy` gives tips.
 

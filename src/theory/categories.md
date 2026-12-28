@@ -129,7 +129,7 @@ Logged(12, ["doubled 3", "doubled 6"])
 laws: true true true
 ```
 
-The same pattern three times: *what happens between the steps*? With `Option`: stop at nothing. With `Vec`: do it for all. With `Logged`: collect. The `?` in Rust and `await` everywhere are **syntax for monads**. You've been using them for a long time.
+The same pattern appears three times: *what happens between the steps*? With `Option`, you stop if there is nothing. With `Vec`, you do it for all. With `Logged`, you collect the messages. The `?` in Rust and `await` everywhere are **syntax for monads**. You've been using them for a long time.
 
 In Haskell, input and output is a monad too, so that a language of pure functions can have an order of effects.
 
@@ -140,12 +140,12 @@ Now the joke: endofunctors (types → types) can themselves be put together, `Op
 - **Product and sum**: struct (both) and enum (either–or). Defined only by arrows, they're mirror images of one another (**duality**: turn all arrows round). Therefore "algebraic data types".
 - **Applicative**: between functor and monad: combine *independent* steps. Since they don't depend on each other, they may run in parallel, and collect *all* errors instead of only the first.
 - **Natural transformation**: from one container to another without looking at the contents: `Option → Vec`, `list.first()`.
-- **Isomorphism**: there and back without loss. `(A, B) → C` ≅ `A → (B → C)` is **currying**.
+- **Isomorphism**: you can go there and back without loss. `(A, B) → C` ≅ `A → (B → C)` is **currying**.
 - **Yoneda lemma**: a thing is completely determined by its relationships to all others. Programmers would say: an object *is* its interface.
 
 ## Is it good for anything?
 
-Honestly: rarely directly. Indirectly:
+Honestly, you will rarely use it directly. Indirectly:
 
 - **Laws as test ideas**: `map` twice = once; joining is associative. Ideal for [property-based tests](../engineering/testing.md).
 - **Design**: if your thing is a monoid, it can be distributed, cached and calculated incrementally. Ask: is there a neutral element? Is it associative?

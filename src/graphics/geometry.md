@@ -20,7 +20,7 @@ How do you store a shape? How do you find the hull around a cloud of points, or 
 
 Two arrays: points, and triples of indices. For questions such as "which faces adjoin this edge?", you need neighbourhood, for example a **half-edge** structure: each edge is split into two directed ones that know each other, the next, and their face.
 
-**Euler's formula** for closed bodies without holes: \\( V - E + F = 2 \\). A good test. A torus gives 0.
+**Euler's formula** for closed bodies without holes: \\( V - E + F = 2 \\). This is a good test of whether a mesh is intact. A torus gives 0.
 
 **Manifold**: each edge belongs to exactly two faces. Only then does "inside" make sense. 3D printers insist on it.
 
@@ -85,7 +85,7 @@ fn main() {
 8 corners, area 297
 ```
 
-\\( O(n \log n) \\), because of the sorting. This function `turn` is the atom of almost all planar geometry: is a point left of a line? Do two segments cross? Which way round does a polygon run?
+It takes \\( O(n \log n) \\), because of the sorting. This function `turn` is the atom of almost all planar geometry: is a point left of a line? Do two segments cross? Which way round does a polygon run?
 
 ## Robustness
 
@@ -95,7 +95,7 @@ With floating-point numbers, `turn` can give the wrong *sign* for nearly straigh
 
 **Ear clipping** for a simple polygon: find a corner whose triangle contains no other point, cut it off, repeat.
 
-**Delaunay triangulation** for points: no other point is in the circumcircle of any triangle. This avoids thin splinters. For terrain and simulation.
+**Delaunay triangulation** for points: no other point is in the circumcircle of any triangle. This avoids thin splinters. It is used for terrain and simulation.
 
 **Voronoi diagram**: for each point, the area that is closest to it. It is the *dual* of Delaunay: connect the points of neighbouring cells. "Which shop is closest?", mobile phone cells, giraffe patterns.
 
@@ -103,7 +103,7 @@ With floating-point numbers, `turn` can give the wrong *sign* for nearly straigh
 
 "What is near here?" without looking at everything:
 
-- **Uniform grid**: with things of roughly equal size, unbeatable. Hash of the cell → list.
+- **Uniform grid**: with things of roughly equal size, unbeatable. A hash table maps each cell to the list of things in it.
 - **Quadtree / octree**: divide into 4 or 8, only where there is much.
 - **k-d tree**: divide alternately by x and y. Nearest neighbours in few dimensions. (From about 20 it is no better than trying everything: the **curse of dimensionality**.)
 - **BVH**, **R-tree**: boxes around groups.
@@ -112,12 +112,12 @@ With floating-point numbers, `turn` can give the wrong *sign* for nearly straigh
 
 - **Sweep line**: move a line across the plane and only deal with events. All crossings of \\( n \\) segments in \\( O((n+k)\log n) \\).
 - **Rotating calipers**: diameter, smallest surrounding box.
-- **Minkowski sum**: grow an obstacle by the shape of the robot. Then the robot is a *point*, and path planning is easier. Again in the collision chapter.
+- **Minkowski sum**: grow an obstacle by the shape of the robot. Then the robot is a *point*, and path planning is easier. You will see it again in the collision chapter.
 - **ICP**: lay two scans over one another: alternately pair nearest points and find the best rotation.
 
 ## Shapes from photos
 
-**Photogrammetry**: find the same points in many pictures, calculate camera positions and depth. **NeRF** (2020): train a network that gives colour and density for each place and direction. **Gaussian splatting** (2023): millions of small coloured blobs, sorted and drawn, optimised so that they produce the photos. Real time, astonishingly real.
+**Photogrammetry**: find the same points in many pictures, calculate camera positions and depth. **NeRF** (2020): train a network that gives colour and density for each place and direction. **Gaussian splatting** (2023): millions of small coloured blobs, sorted and drawn, optimised so that they produce the photos. It runs in real time and looks astonishingly real.
 
 ## Jargon you can now read
 

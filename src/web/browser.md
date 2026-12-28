@@ -21,7 +21,7 @@ A normal `<script>` stops the parser, since it could change the document. So put
 
 **3. Style.** For each element: which rules match, who wins, what is inherited? Result: a computed value for each property.
 
-**4. Layout** (reflow). Where is each box, how large is it? A recursive walk through the tree: widths from top to bottom, heights from bottom to top.
+**4. Layout** (also called reflow). Where is each box, how large is it? A recursive walk through the tree: widths from top to bottom, heights from bottom to top.
 
 **5. Paint.** A list of drawing commands: rectangle, text, shadow.
 
@@ -94,7 +94,7 @@ In each such process there is one **main thread** for JavaScript, style, layout 
 
 ## The engines
 
-**Blink** + V8 (Chrome, Edge, Opera, and others), **WebKit** + JavaScriptCore (Safari), **Gecko** + SpiderMonkey (Firefox). New: Ladybird and Servo.
+**Blink** + V8 (Chrome, Edge, Opera, and others), **WebKit** + JavaScriptCore (Safari), **Gecko** + SpiderMonkey (Firefox). Two new ones are being written: Ladybird and Servo.
 
 ## Storage in the browser
 

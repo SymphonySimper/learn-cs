@@ -30,7 +30,7 @@ If the innermost loop is no fun, the outer ones do not save it. So build *it* fi
 
 ## Flow
 
-Too hard: frustration. Too easy: boredom. In between is a channel in which one forgets time (Csikszentmihalyi). It moves upwards, since the player gets better. The curve should be a *wave*: tension, relief, a little more tension.
+If a game is too hard, it is frustrating. If it is too easy, it is boring. In between is a channel in which one forgets time (Csikszentmihalyi). It moves upwards, since the player gets better. The curve should be a *wave*: tension, relief, a little more tension.
 
 Dynamic difficulty helps, as long as nobody notices. Offering a choice is more honest. Accessibility settings (slower, larger text, fewer simultaneous buttons) make games possible for more people and take nothing away from anyone.
 
@@ -104,7 +104,7 @@ Read each row: does somebody win against everyone? Then the others won't be play
 - **Watch, be silent.** Don't explain. You won't be sitting next to every player.
 - After five people, you know the largest problems.
 - What people *do* counts, not what they *suggest*. Problems they report are real, their solutions rarely are.
-- Early and often, and ugly.
+- Test early and often, even while it is still ugly.
 
 ## Finishing
 

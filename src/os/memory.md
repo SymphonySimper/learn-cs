@@ -22,9 +22,9 @@ Unused memory is wasted memory. A healthy Linux system shows little "free" and m
 
 The best choice is known: evict the page that will not be used for the longest time (**Bélády's algorithm**). It needs to know the future, so it only serves as a yardstick.
 
-- **FIFO**: evict the oldest. Simple and bad. It even has the property that *more* memory can cause *more* faults (Bélády's anomaly).
+- **FIFO**: evict the page that has been there longest. This is simple and bad. It even has the property that *more* memory can cause *more* faults (Bélády's anomaly).
 - **LRU**: evict what has not been used for the longest time. Good in practice, but recording the time of each access would be far too expensive.
-- **Clock**: an approximation. Pages lie in a circle. The hardware sets a "used" bit at each access. The hand goes round: if the bit is set, clear it and move on (a second chance). If it is not set, evict.
+- **Clock**: this is an approximation of LRU. Pages lie in a circle. The hardware sets a "used" bit at each access. The hand goes round: if the bit is set, clear it and move on (a second chance). If it is not set, evict.
 
 ```c
 #include <stdio.h>

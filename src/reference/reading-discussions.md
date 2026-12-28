@@ -82,7 +82,7 @@ Your own knowledge counts too: with the numbers from this book (100 ns, 500 µs,
 ## The method for daily use
 
 1. **Read the original first**, then the comments. Many haven't.
-2. Note down **at most three** unknown terms. Look up *these*. In the evening, not in the middle.
+2. Note down **at most three** unknown terms. Look up *these*. Do it in the evening, not in the middle of reading.
 3. For each: one sentence in your own words + one example. **If you can't write the sentence, you haven't got it.**
 4. Search for the **trade-off**.
 5. Ignore the rest without a guilty conscience.
@@ -93,7 +93,7 @@ After a few months the same terms come round again and again. There aren't infin
 
 ## Reading papers
 
-Not from front to back. Three passes (after S. Keshav):
+Don't read a paper from front to back. Three passes (after S. Keshav):
 
 1. **5 minutes**: title, abstract, introduction, headings, conclusion. What's the claim? Is it worth it?
 2. **An hour**: figures and tables, main idea, without proofs. Note what you don't understand.

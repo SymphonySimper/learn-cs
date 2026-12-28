@@ -1,16 +1,16 @@
 # Generative models
 
-Up to now: picture in, label out. Now the other way round: "a fox in a spacesuit" in, picture out. Mathematically: learn the *distribution* of all pictures, and draw a new one from it.
+Up to now, a picture went in and a label came out. Now the other way round: "a fox in a spacesuit" in, picture out. Mathematically: learn the *distribution* of all pictures, and draw a new one from it.
 
 The difficulty: of all the possible pixel patterns, almost everything is noise. Real pictures are a vanishingly thin surface in a huge space. How do you find your way there?
 
 ## Four ways
 
-**Autoregressive**: one after another, each depending on the previous ones. Language models. Exact and slow.
+**Autoregressive**: one after another, each depending on the previous ones. Language models. They are exact, but slow.
 
 **VAE** (variational autoencoder): squeeze the picture into a few numbers (**latent**) and unpack it, and see to it that this space is without gaps. Then draw random numbers and unpack them. Clean mathematics, somewhat blurred pictures.
 
-**GAN** (2014): a forger and a detective. The *generator* makes pictures, and the *discriminator* tries to expose them. Both get better. Sharp and fast, but hard to train: they get out of balance, or the generator always makes the same picture (**mode collapse**).
+**GAN** (2014): a forger plays against a detective. The *generator* makes pictures, and the *discriminator* tries to expose them. Both get better. Sharp and fast, but hard to train: they get out of balance, or the generator always makes the same picture (**mode collapse**).
 
 **Diffusion** (since 2020): the method behind most image generators.
 
@@ -25,7 +25,7 @@ Training is astonishingly simple:
 3. Show the network \\( x_t \\) and \\( t \\). It should guess \\( \epsilon \\).
 4. Loss: squared error.
 
-So, regression. No adversary, no collapse.
+So this is ordinary regression. There is no opponent, and nothing can collapse.
 
 The following program does it in one dimension. The "pictures" are numbers that lie around −2 or +2. Instead of a network, we calculate the best possible guess directly from the data, which in one dimension is possible:
 

@@ -82,9 +82,9 @@ Often you know a rule for change, and want the behaviour that follows. That is a
 
 **Growth and decay.** The rate is proportional to the amount: \\( x' = kx \\). The solution is \\( x(t) = x_0 e^{kt} \\). Radioactivity, cooling coffee, and smoothing in animations are all this equation with a negative k.
 
-**A spring.** Force pulls back in proportion to the distance: \\( x'' = -\omega^2 x \\). What function, differentiated twice, gives its own negative? Sine and cosine. So springs oscillate.
+**A spring.** Force pulls back in proportion to the distance: \\( x'' = -\omega^2 x \\). What function, differentiated twice, gives its own negative? Sine and cosine do. So springs oscillate.
 
-**With friction**, \\( x'' = -\omega^2 x - 2\zeta\omega x' \\). The number ζ (zeta) is the **damping ratio**. Below 1, it overshoots and wobbles (**underdamped**). Above 1, it creeps (**overdamped**). At exactly 1, it arrives as fast as possible without overshooting (**critically damped**). Every spring animation in a user interface library is this equation, and "stiffness" and "damping" are its two settings.
+**With friction**, the equation is \\( x'' = -\omega^2 x - 2\zeta\omega x' \\). The number ζ (zeta) is the **damping ratio**. Below 1, it overshoots and wobbles (**underdamped**). Above 1, it creeps (**overdamped**). At exactly 1, it arrives as fast as possible without overshooting (**critically damped**). Every spring animation in a user interface library is this equation, and "stiffness" and "damping" are its two settings.
 
 Most equations have no neat solution, so we step through time. The simplest way is **Euler's method**: pretend that the rate stays constant for a short step.
 

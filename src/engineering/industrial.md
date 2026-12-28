@@ -61,7 +61,7 @@ A modern car has 50–100 control units and over 100 million lines of code.
 - **CAN bus**: all on two wires, no addresses, but message numbers. The *lower number wins*, and without a collision destroying anything: a 0 overrides a 1 on the wire, and a sender that writes 1 but reads 0 stops sending. Brakes have low numbers, the radio high ones.
 - CAN has **no sender authentication**. In 2015, researchers drove a Jeep into a ditch over the internet, through the radio.
 - **Automotive Ethernet** for cameras, **LIN** for windows, **UDS/OBD-II** for diagnosis.
-- **AUTOSAR**: common architecture. The trend: few large computers instead of 100 small ones, and updates over the air ("software-defined vehicle").
+- **AUTOSAR**: a common architecture for the software in cars. The trend: few large computers instead of 100 small ones, and updates over the air ("software-defined vehicle").
 
 ```python
 def arbitrate(ids, bits=11):
@@ -94,17 +94,17 @@ In space: radiation flips bits, so ECC, watchdogs, "safe mode": in case of doubt
 
 *Safety* (nobody gets hurt) isn't *security* (nobody attacks), but today you can't have the first without the second.
 
-1. **Hazard analysis**: what could happen? How bad, how frequent, how controllable? This gives a level: **SIL** (industry), **ASIL A–D** (cars, ISO 26262), DAL (aviation).
+1. **Hazard analysis**: what could happen? How bad would it be, how often could it happen, and could a person still control it? This gives a level: **SIL** (industry), **ASIL A–D** (cars, ISO 26262), DAL (aviation).
 2. **FMEA**: for each part: how can it fail, what follows from that, how do we notice it?
 3. **Fault tree**: from the accident backwards: which combinations lead to it?
-4. **Safe state**: what does the system do if it no longer knows what to do? For a machine: stop. For an aircraft: *not* stop. That is the hardest question of all.
+4. **Safe state**: what does the system do if it no longer knows what to do? A machine should stop. An aircraft must *not* stop. That is the hardest question of all.
 5. **Independent layers**: the simple thing monitors the clever thing. A mechanical emergency stop doesn't trust the software.
 
 Numbers combine badly: if two failures are *independent*, multiply; but floods, power cuts and shared bugs hit both (**common cause**).
 
 **STPA** (Nancy Leveson): many accidents happen without *anything* breaking. Every part works as specified, but the interplay is wrong. Then it doesn't help to make parts more reliable.
 
-What you can take with you to the web: define the safe state. Stop buttons that work without the system. No automatic restart after a fault. Monitor with something simpler than what's monitored. And ask not only "how likely?", but also "how bad?".
+You can take some of this with you to the web. Define the safe state. Have stop buttons that work without the system. Do not restart automatically after a fault. Monitor with something simpler than what's monitored. And ask not only "how likely?", but also "how bad?".
 
 ## Jargon you can now read
 

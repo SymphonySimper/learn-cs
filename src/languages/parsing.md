@@ -105,7 +105,7 @@ The output shows the **abstract syntax tree** (AST), written in the style of Lis
 
 ## Statements
 
-Recursive descent, as pseudocode:
+Here is recursive descent, as pseudocode:
 
 ```text
 statement():

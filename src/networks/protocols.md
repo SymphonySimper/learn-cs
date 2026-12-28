@@ -74,7 +74,7 @@ The last line is only this friendly because the mail was forwarded *unchanged*. 
 
 ## SSH
 
-A safe terminal on a remote machine. It replaced Telnet, which sent passwords in plain text.
+SSH gives you a safe terminal on a remote machine. It replaced Telnet, which sent passwords in plain text.
 
 Its trust works differently from TLS, without any CA: at the first contact you see a fingerprint and say yes, and from then on the key must be the same (**trust on first use**). "REMOTE HOST IDENTIFICATION HAS CHANGED" means: new machine at this address, *or* someone in between. Find out which before you delete the line.
 
@@ -101,7 +101,7 @@ With 500 servers and 80 people, `authorized_keys` files become unmanageable. **S
 ## Moving files
 
 - **FTP** (1971): passwords in plain text, and a second connection for data which quarrels with every firewall. Use something else.
-- **SFTP**: file transfer inside SSH. Despite its name, not related to FTP. Common between companies.
+- **SFTP** transfers files inside SSH. Despite its name, not related to FTP. Common between companies.
 - **rsync**: sends only the *changed parts* of files. It finds them with a **rolling hash**, which can slide along by one byte without starting anew (Rabin–Karp, from the strings chapter).
 - **SMB** (Windows shares) and **NFS** (Unix): a remote disk that looks local. Until the network is gone, and every program that touches it hangs.
 - **S3** has become the usual way for programs.
@@ -113,7 +113,7 @@ With 500 servers and 80 people, `authorized_keys` files become unmanageable. **S
 
 ## Watching devices
 
-**SNMP** asks routers, printers and UPSs for numbers (traffic per port, temperature, toner). **Syslog** collects messages. Newer: streaming telemetry.
+**SNMP** asks routers, printers and UPSs for numbers (traffic per port, temperature, toner). **Syslog** collects messages. A newer way is streaming telemetry.
 
 ## Bluetooth and other short distances
 

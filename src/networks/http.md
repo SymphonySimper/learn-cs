@@ -54,12 +54,12 @@ Clients may retry 5xx and 429, with backoff. Retrying a 4xx is pointless.
 ## Headers worth knowing
 
 - `Host`: many sites can share one address.
-- `Content-Type`: what the body is. `Accept`: what I want.
+- `Content-Type`: what the body is. `Accept`: what kind of answer I want.
 - `Content-Encoding: gzip` or `br`, `zstd`: compressed.
 - `Authorization: Bearer ...`: identity.
 - `Set-Cookie`, `Cookie`: the server gives the client a small piece of data, and the browser returns it with each request. This is how sessions arise on a stateless protocol.
 - `Location`: where to, for redirects.
-- `Range: bytes=1000-`: resume a download, or jump in a video.
+- `Range: bytes=1000-`: used to resume a download, or to jump in a video.
 
 ## Caching
 
@@ -74,11 +74,11 @@ The usual recipe: files with a hash in the name (`app.3f9a1c.js`) may be cached 
 
 ## Versions
 
-**HTTP/1.1** (1997). One request after another per connection. If the first is slow, the rest wait. Browsers open six connections as a workaround.
+**HTTP/1.1** (1997). On each connection, one request follows another. If the first is slow, the rest wait. Browsers open six connections as a workaround.
 
 **HTTP/2** (2015). Binary frames. Many **streams** share one connection (**multiplexing**), and headers are compressed. But below there is still TCP: one lost packet halts all streams.
 
-**HTTP/3** (2022). Runs over **QUIC**, which builds on UDP. Streams are independent also in case of loss, encryption is built in, connection and encryption take one RTT together, or none for known servers. A connection has an ID, so it survives the change from Wi-Fi to mobile. Why UDP? Middleboxes let nothing else through but TCP and UDP, and new TCP features take a decade to arrive in operating systems.
+**HTTP/3** (2022). Runs over **QUIC**, which builds on UDP. Streams are independent also in case of loss, encryption is built in, connection and encryption take one RTT together, or none for known servers. A connection has an ID, so it survives the change from Wi-Fi to mobile. Why does it use UDP? Middleboxes let nothing else through but TCP and UDP, and new TCP features take a decade to arrive in operating systems.
 
 The meaning (methods, status, headers) is the same in all versions.
 

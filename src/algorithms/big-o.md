@@ -82,7 +82,7 @@ In general, for \\( T(n) = a\\,T(n/b) + n^d \\), compare the growth of the numbe
 
 ## Worst, average, amortised
 
-- **Worst case**: a guarantee. Important if somebody else chooses the input: attackers do exactly that.
+- **Worst case**: this is a guarantee. It is important if somebody else chooses the input: attackers do exactly that.
 - **Average case**: over random inputs. Is your input random?
 - **Expected**: over random choices that the *algorithm* makes. This holds for every input.
 - **Amortised**: averaged over a sequence of operations. Appending to a growing array costs n once in a while, when it is copied. But n appends copy at most 2n items in total, so each costs O(1) amortised. A single append can still be slow, which matters for real time.

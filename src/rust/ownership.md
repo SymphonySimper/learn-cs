@@ -26,8 +26,8 @@ Rule 2 is called **RAII** (resource acquisition is initialisation), and comes fr
 
 Moving in and out of each function would be tedious. So you can lend a value, by a **reference**:
 
-- `&T`, a **shared** reference: for reading. Any number at the same time.
-- `&mut T`, an **exclusive** reference: for reading and writing. Only one, and no shared ones beside it.
+- `&T`, a **shared** reference: for reading. There may be any number at the same time.
+- `&mut T`, an **exclusive** reference: for reading and writing. There may be only one, and no shared ones beside it.
 
 **Many readers or one writer.** You know this from cache coherence and read–write locks. Here it is checked at compile time, at no cost while running.
 
@@ -55,7 +55,7 @@ true
 
 ## What the rule prevents
 
-**Iterator invalidation**, a classic crash in C++:
+**Iterator invalidation** is a classic crash in C++:
 
 ```rust,ignore
 let mut v = vec![1, 2, 3];

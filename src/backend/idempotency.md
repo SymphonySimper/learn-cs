@@ -93,16 +93,16 @@ The database transaction does not include the bank. So a state machine, stored *
 created -> charging (key K sent to the bank) -> charged -> confirmed
 ```
 
-Crash during `charging`? On restart, ask the bank *with the same key K*. If the bank has no idempotency keys, ask "is there a payment with my reference?" *before* you repeat. If it offers neither, there's no safe way, and a person has to look at it. Say so honestly in the design.
+What if the program crashes during `charging`? On restart, ask the bank *with the same key K*. If the bank has no idempotency keys, ask "is there a payment with my reference?" *before* you repeat. If it offers neither, there's no safe way, and a person has to look at it. Say so honestly in the design.
 
-And at the end of the day: **reconciliation**. Compare your list with the bank's. Every serious payment system does it, because everything else has gaps.
+And at the end of the day comes the **reconciliation**. Compare your list with the bank's. Every serious payment system does it, because everything else has gaps.
 
 ## Who repeats, and how?
 
-- Only when it makes sense: timeouts, 429, 502, 503, 504. Not 400 or 401.
+- Only when it makes sense: timeouts, 429, 502, 503, 504. Do not repeat after a 400 or 401.
 - **Exponential backoff with jitter**: 1, 2, 4, 8 s, each randomly scattered. Without scattering, everybody comes back at the same moment.
 - Respect `Retry-After`.
-- A **limit**, and in *one* layer only. Three layers with three attempts each make 27 requests.
+- Set a **limit**, and repeat in *one* layer only. Three layers with three attempts each make 27 requests.
 - The key is created when the *user presses the button*, not in the function that sends. Otherwise each attempt gets a new one, a very frequent error.
 
 And in the interface: disable the button after the first click. This is politeness, not protection.

@@ -8,13 +8,13 @@ The sound card has a small buffer. When it is nearly empty, it calls you: "I nee
 
 So in the audio thread it is **forbidden** to: allocate memory, take locks, read files, output text, wait for anything. Everything that *might* take long. Communicate with the rest of the program through lock-free queues or atomics.
 
-Small buffer: low latency, high risk. For playing music, one wants under 10 ms; for a film it doesn't matter.
+A small buffer gives low latency, but a high risk of gaps in the sound. For playing music, one wants under 10 ms; for a film it doesn't matter.
 
 ## Making tones
 
-An oscillator is a **phase** that goes from 0 to 1, and a function of it. Sine: pure. Sawtooth: sharp, contains all overtones. Square: hollow, only odd ones.
+An oscillator is a **phase** that goes from 0 to 1, and a function of it. A sine sounds pure. A sawtooth sounds sharp, because it contains all overtones. A square wave sounds hollow, because it contains only the odd ones.
 
-**Envelope** (ADSR): attack, decay, sustain, release. It determines whether something sounds like a piano or like a violin. Without soft edges it clicks, because a jump contains all frequencies.
+The **envelope** (ADSR) has four stages: attack, decay, sustain and release. It determines whether something sounds like a piano or like a violin. Without soft edges it clicks, because a jump contains all frequencies.
 
 ```rust
 use std::f32::consts::TAU;
@@ -84,19 +84,19 @@ Write the file to disk and listen to it. There is a whole synthesiser in it.
 - **Additive**: add up sines.
 - **FM**: one oscillator modulates the frequency of another. Bells, the sound of the 1980s.
 - **Wavetable, sampling**: play recorded waves.
-- **Physical**: simulate a string. **Karplus–Strong**: a delay line filled with noise, whose output is averaged and fed back, sounds like a plucked guitar. Five lines.
+- **Physical**: simulate a real string. **Karplus–Strong**: a delay line filled with noise, whose output is averaged and fed back, sounds like a plucked guitar. Five lines.
 
 A naive sawtooth has overtones above half the sample rate, and so aliasing. Good synthesisers round off the corners (**PolyBLEP**) or compute at a multiple of the rate.
 
 ## Loudness
 
-The ear works logarithmically. −6 dB: half the amplitude. −10 dB: sounds *half as loud*. So a volume control should not be linear. Values above 1.0 get cut off (**clipping**) and sound awful. A **limiter** prevents it. Two simultaneous sources add up, so leave a reserve (**headroom**).
+The ear works logarithmically. At −6 dB the amplitude is half as large, but it takes about −10 dB to sound *half as loud*. So a volume control should not be linear. Values above 1.0 get cut off (**clipping**) and sound awful. A **limiter** prevents it. Two simultaneous sources add up, so leave a reserve (**headroom**).
 
 **LUFS** measures *perceived* loudness; streaming services normalise to about −14.
 
 ## Effects
 
-- **Delay, echo**: circular buffer.
+- **Delay, echo**: play the sound again a little later, from a circular buffer.
 - **Reverb**: many echoes, densely packed. Comb and all-pass filters, or convolution with a real room.
 - **Chorus, flanger**: a delayed copy whose delay wobbles.
 - **Compressor**: turn down loud parts, so that quiet ones can be louder.
@@ -105,7 +105,7 @@ The ear works logarithmically. −6 dB: half the amplitude. −10 dB: sounds *ha
 ## Space
 
 - **Panning**: a different volume on the left and right, at constant *power* (`cos`, `sin`).
-- **Distance**: quieter with 1/r, and duller.
+- **Distance**: a sound gets quieter with 1/r, and also duller.
 - **Doppler**: the delay changes as it moves.
 - **HRTF**: filters measured at real ears. Through headphones, sounds then come from above or behind.
 
@@ -115,7 +115,7 @@ The ear works logarithmically. −6 dB: half the amplitude. −10 dB: sounds *ha
 - Vary pitch and volume by ±5%, or else footsteps sound like a machine gun.
 - **Ducking**: music gets quieter when somebody talks.
 - **Adaptive music**: layers are faded in with the tension.
-- FMOD, Wwise; in Rust `cpal` (raw), `kira`.
+- Ready-made libraries are FMOD and Wwise. In Rust there are `cpal` (low level) and `kira`.
 
 ## Language and hearing
 

@@ -281,7 +281,7 @@ Three line numbers, and the whole story is told. Look for *your* file name, and 
 
 ## Reading pointer types
 
-From right to left:
+Read them from right to left:
 
 | | |
 |---|---|

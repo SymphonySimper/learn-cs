@@ -1,13 +1,13 @@
 # Solving contacts and constraints
 
-A crate lies on the floor. Gravity pulls, the floor holds. How strongly? Exactly as strongly as necessary, no more, no less. Finding out this "as strongly as necessary", for a thousand contacts that influence each other, is the heart of a physics engine.
+A crate lies on the floor. Gravity pulls, the floor holds. How strongly does it hold? Exactly as strongly as necessary, no more, no less. Finding out this "as strongly as necessary", for a thousand contacts that influence each other, is the heart of a physics engine.
 
 ## Constraint
 
 A **constraint** is a condition: "these points stay together", "this distance is at least 0". There are two kinds:
 
-- **Equality**: joint, rod, hinge.
-- **Inequality**: contact. It may push, and never pull.
+- **Equality**: the points must stay together, as in a joint, a rod or a hinge.
+- **Inequality**: this is a contact. It may push, and never pull.
 
 ## One impact
 
@@ -21,7 +21,7 @@ The denominator is the inverse **effective mass**: how easily do the points give
 
 If you solve contact A, contact B is disturbed again. An exact solution would be a large system of equations with conditions (**LCP**). The practical answer: go round and round, and it converges. That is **Gauss–Seidel** from numerics, and Erin Catto called it *sequential impulses*.
 
-The most important detail: a contact may correct itself. The *total* impulse must be ≥ 0, not each single step. So accumulate, and clamp the total.
+The most important detail: a contact may correct itself. The *total* impulse must be ≥ 0, not each single step. So add up the impulses, and clamp the total.
 
 ```rust
 /// Crates in a pile, one dimension: velocities only. Contact i is below crate i.
@@ -74,7 +74,7 @@ Solving velocities stops things from sinking *further*. Existing penetration rem
 
 ## Friction
 
-Coulomb: at most \\( \mu \\) × normal force, against the sliding. As a constraint: "relative velocity along the surface = 0", with the impulse limited to \\( \pm\mu j_n \\). If the limit holds, the crate stands (static), otherwise it slides. One clamp gives both.
+Coulomb's law says that friction works against the sliding, and is at most \\( \mu \\) × normal force. As a constraint: "relative velocity along the surface = 0", with the impulse limited to \\( \pm\mu j_n \\). If the limit holds, the crate stands (static), otherwise it slides. One clamp gives both.
 
 ## Joints
 

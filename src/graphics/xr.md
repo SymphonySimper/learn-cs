@@ -67,15 +67,15 @@ What makes it believable: **anchors** (stays put when you walk around), **occlus
 
 What works on a screen often fails here:
 
-- Text large and 1–3 m away. Menus on the arm or fixed in the room, never glued to the face.
+- Make text large, and place it 1–3 m away. Menus on the arm or fixed in the room, never glued to the face.
 - **Hands**: point and pinch, gaze + pinch, controllers. No resistance: a virtual wall doesn't stop your hand.
 - Holding arms out makes them tired in a minute (**gorilla arm**).
-- **Sickness** arises when the eyes report movement and the balance organ doesn't. So: *never* move the camera yourself. Teleport, or narrow the field of view while moving. Never drop below the frame rate.
+- **Sickness** arises when the eyes report movement and the balance organ doesn't. So *never* move the camera yourself. Teleport, or narrow the field of view while moving. Never drop below the frame rate.
 - **Presence** (the feeling of being there) is broken by small things: a hand that goes through a table.
 
 ## Building
 
-**OpenXR** is the common interface for all headsets. **Unity**, **Unreal**, **Godot** support it. **WebXR**: in the browser. **ARKit, ARCore** on phones: planes, light, anchors, ready-made.
+**OpenXR** is the common interface for all headsets. **Unity**, **Unreal**, **Godot** support it. **WebXR** does the same in the browser. **ARKit, ARCore** on phones: planes, light, anchors, ready-made.
 
 Start in the simulator, but test on real people. And after an hour of developing, you yourself are used to it, so you're no longer suitable for testing.
 

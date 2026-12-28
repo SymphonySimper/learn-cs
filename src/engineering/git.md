@@ -4,12 +4,12 @@ Most people learn Git as a list of magic spells, and when something goes wrong, 
 
 ## Four kinds of object
 
-Git is a store: put in content, get back its **hash**. Same content, same hash. (**Content-addressed.**)
+Git is a store: put in content, get back its **hash**. The same content always has the same hash. (**Content-addressed.**)
 
-- **Blob**: the content of a file. No name, only bytes.
+- **Blob**: the content of a file. It has no name, only bytes.
 - **Tree**: a directory: list of names → hashes of blobs or trees.
 - **Commit**: hash of a tree (*the entire state*) + parent commit(s) + author + message.
-- **Tag**: a name with a signature.
+- **Tag**: a name for a commit, which can carry a signature.
 
 So a commit is no difference. It is a **snapshot** of everything. Differences are calculated when you look. Unchanged files have the same hash and are stored once only.
 
@@ -65,7 +65,7 @@ A ← B ← C        main
         D ← E    feature  ← HEAD
 ```
 
-A **remote** branch (`origin/main`) is a note about where the branch was on the server when you last looked. `fetch` updates it. `pull` = `fetch` + `merge` (or rebase).
+A **remote** branch (`origin/main`) is a note about where the branch was on the server when you last looked. `fetch` updates it. `pull` is `fetch` followed by `merge` (or rebase).
 
 ## The three places
 
@@ -101,20 +101,20 @@ Git almost never deletes. Old commits are only no longer pointed to, and stay fo
 - `git blame -w -C file`: who, when, and *in which commit* (that's what matters: read its message).
 - `git log -S "text"`: when did this text come or go?
 - `git log --follow -p -- file`.
-- **`git bisect`**: binary search for the commit that broke something. `git bisect run ./test.sh` does it by itself: 1000 commits, 10 attempts.
+- **`git bisect`** does a binary search for the commit that broke something. `git bisect run ./test.sh` does it by itself: 1000 commits, 10 attempts.
 
 ## Good commits
 
-*One* thought per commit. The first line says what (`net: retry on timeout`), the body says **why**; what was changed can be seen. In a year, somebody will be looking for exactly this reason. Probably you.
+Put *one* thought into each commit. The first line says what (`net: retry on timeout`), the body says **why**; what was changed can be seen. In a year, somebody will be looking for exactly this reason. Probably you.
 
 **Ways of working**: *trunk-based*: short branches, merged every day, unfinished things behind feature flags. Suits nearly everyone. *Git flow* with long-lived branches is for software that maintains several versions at the same time.
 
 ## Worth knowing
 
-- `git worktree add ../fix main`: a second working directory, without stashing.
-- `git stash`; better a real commit "wip".
+- `git worktree add ../fix main` gives you a second working directory, without stashing.
+- `git stash` puts changes aside. A real commit called "wip" is safer.
 - `rerere`: remembers how you solved conflicts.
-- **Submodules**: another repository inside. Mostly more trouble than benefit.
+- **Submodules**: another repository inside. It is mostly more trouble than benefit.
 - **LFS** for large binary files.
 - **Hooks**: scripts before committing or pushing.
 - **jj** (Jujutsu): a newer interface to the same store; no index, conflicts can be postponed.

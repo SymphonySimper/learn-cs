@@ -4,7 +4,7 @@
 
 ## Scientific notation in binary
 
-There are infinitely many real numbers between 0 and 1, but only \\( 2^{64} \\) patterns. So we must choose which numbers can be stored. **Floating point** chooses them like scientific notation: 6.02 × 10²³ keeps a few digits and says where the point goes. In binary:
+There are infinitely many real numbers between 0 and 1, but only \\( 2^{64} \\) patterns. So we must choose which numbers can be stored. **Floating point** chooses them like scientific notation: 6.02 × 10²³ keeps a few digits and says where the point goes. In binary, it looks like this:
 
 \\[ (-1)^{s} \times 1.f \times 2^{e} \\]
 

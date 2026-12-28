@@ -80,8 +80,8 @@ If you turn at a constant speed and plot your height over time, you draw a sine 
 
 \\[ y(t) = A \sin(2\pi f t + \varphi) \\]
 
-- **Amplitude** A: how high. For sound, how loud.
-- **Frequency** f: turns per second, in **hertz** (Hz). For sound, the pitch. Concert A is 440 Hz.
+- **Amplitude** A: how high the wave goes. For sound, this is how loud it is.
+- **Frequency** f: turns per second, in **hertz** (Hz). For sound, this is the pitch. Concert A is 440 Hz.
 - **Phase** φ: where in the turn you start.
 - **Period**: the time for one turn, \\( 1/f \\).
 

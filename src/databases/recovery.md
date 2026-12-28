@@ -16,7 +16,7 @@ If you only change them in memory and write later, the crash loses confirmed dat
 **Before you change something, write down what you are about to do.**
 
 1. Describe each change in a log that only ever grows at the end.
-2. At commit: write the log to disk (**`fsync`**). *Then* confirm.
+2. At commit: write the log to disk (**`fsync`**). Only *then* confirm.
 3. The changed pages get to the disk sometime later.
 
 One sequential write instead of many random ones, so it is *faster and* safer. After a crash, repeat what is in the log.
@@ -89,7 +89,7 @@ PostgreSQL needs no undo: the old versions are still in the table (MVCC), and un
 
 ## Checkpoints
 
-Without an end, the log would grow for ever, and recovery would take days. A **checkpoint** writes all dirty pages. Recovery can start from there, and older log can be deleted. Often: fast recovery, more writing. Seldom: the reverse.
+Without an end, the log would grow for ever, and recovery would take days. A **checkpoint** writes all dirty pages. Recovery can start from there, and older log can be deleted. If you do this often, recovery is fast, but there is more to write. If you do it seldom, it is the reverse.
 
 ## `fsync`, the hard truth
 

@@ -8,7 +8,7 @@ Measure at regular intervals: a CD does so 44,100 times a second, with 16 bits e
 
 > **Sampling theorem** (Nyquist, Shannon): if a signal contains no frequencies of \\( B \\) or above, it is *completely* determined by samples at a rate of \\( 2B \\). Nothing is lost between them.
 
-People hear up to 20 kHz. So 44.1 kHz suffices.
+People hear sounds up to 20 kHz. So 44.1 kHz suffices.
 
 What if there are higher frequencies? Then they do not vanish but appear as *false low* ones: **aliasing**.
 
@@ -100,13 +100,13 @@ Every linear, time-invariant system is completely described by its **impulse res
 
 ## Filters
 
-- **Low-pass**: remove high ones (smooth, blur). **High-pass**: remove low ones. **Band-pass**: only one range.
+- **Low-pass**: remove high ones (smooth, blur). **High-pass**: remove low ones. **Band-pass**: keep only one range.
 - **FIR**: weighted sum of the last inputs. Always stable.
-- **IIR**: also uses its own outputs. Few steps, sharp effect, can become unstable. The simplest: `y += a * (x - y)`, the exponential average.
+- **IIR**: also uses its own outputs. Few steps, sharp effect, can become unstable. The simplest one is `y += a * (x - y)`, the exponential average.
 
 ## In two dimensions
 
-The same for pictures: "frequency" is then how fast brightness changes in space. Smooth sky: low. Grass: high. JPEG discards the high ones.
+The same works for pictures. "Frequency" is then how fast the brightness changes in space. A smooth sky has low frequencies, and grass has high ones. JPEG discards the high ones.
 
 ## Where it is used
 

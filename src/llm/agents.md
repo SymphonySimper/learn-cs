@@ -4,7 +4,7 @@ A model knows only what was in the training data, and can only write text. Your 
 
 ## The prompt
 
-Everything a model knows about your matter is in the context. No magic, only clear writing:
+Everything a model knows about your matter is in the context. There is no magic in it, only clear writing:
 
 - **Say what it's for**, for whom, and what a good result looks like.
 - **Examples** say more than descriptions.
@@ -136,7 +136,7 @@ That's the entire principle, including that of programming agents. What makes th
 
 **MCP** (Model Context Protocol): a common standard for connecting tools and data with models, so that not every pair needs its own adapter.
 
-**Workflow or agent?** If the steps are known, write them as an ordinary program with individual model calls. More predictable, cheaper, testable. An agent only where the way is really open beforehand.
+**Workflow or agent?** If the steps are known, write them as an ordinary program with individual model calls. It is more predictable, cheaper, and easy to test. Use an agent only if nobody can know the steps beforehand.
 
 ## The security problem
 
@@ -144,7 +144,7 @@ That's the entire principle, including that of programming agents. What makes th
 
 It becomes dangerous when three things come together: (1) access to private data, (2) foreign content, (3) a way to the outside. (Simon Willison's "lethal trifecta".) Take away at least one.
 
-- Least privilege. Tools run with the *user's* rights, never more.
+- Give it the fewest rights possible. Tools run with the *user's* rights, never more.
 - Sandbox without network, or with a list of permitted targets.
 - A person confirms what can't be undone.
 - Treat the model's output as *user input*: escape it, never `eval` it.

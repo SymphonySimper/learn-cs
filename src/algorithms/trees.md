@@ -36,7 +36,7 @@ The tool for balancing is a **rotation**. It changes the height and keeps the or
 
 In both, the in-order sequence is A x B y C.
 
-- **AVL trees** store heights and allow a difference of 1 between siblings. Very flat, good for reading.
+- **AVL trees** store heights and allow a difference of 1 between siblings. They are very flat, and good for reading.
 - **Red–black trees** colour the nodes. No red node has a red child, and all paths from the root down have equally many black nodes. So the longest path is at most twice the shortest. Fewer rotations. Used in C++'s `std::map`, Java's `TreeMap`, and the Linux kernel.
 - **Splay trees** move what was accessed to the root, so frequent things become fast.
 - **Treaps** give each node a random priority and keep the tree a heap by priority. The result is as if the keys had come in random order: balanced with high probability. They are the easiest to write:
@@ -122,10 +122,10 @@ It is good in memory too, because a node fits a few cache lines. Rust's `BTreeMa
 
 ## Heaps, tries and others
 
-- **Heap**: only the smallest item is easy to find. Next chapter.
+- **Heap**: only the smallest item is easy to find. It comes in the next chapter.
 - **Trie**: branches by letters of the key. See advanced structures.
 - **Merkle tree**: each node stores the hash of its children, so the root's hash fingerprints everything, and two copies can find their differences quickly. Git, Bitcoin, and databases that compare replicas use it.
-- **k-d tree, quadtree, BVH**: for space. See the chapter on geometry.
+- **k-d tree, quadtree, BVH**: these are for finding things in space. See the chapter on geometry.
 - **Syntax tree**: programs.
 
 ## Persistent trees

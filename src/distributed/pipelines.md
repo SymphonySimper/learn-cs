@@ -12,12 +12,12 @@ sources  →  ingest  →  raw  →  cleaned  →  modelled  →  dashboards, ML
 
 The three layers are also called **bronze, silver, gold**. *Always keep the raw data*: if you find a mistake in the cleaning after half a year, you can recalculate everything.
 
-**ETL**: transform *before* loading. **ELT**: load first, then transform in the warehouse with SQL. Since storage and computing became cheap, ELT has won.
+**ETL**: transform the data *before* loading. **ELT**: load first, then transform in the warehouse with SQL. Since storage and computing became cheap, ELT has won.
 
 ## Getting data out
 
-- **Full copy** every night. Simple and robust. Begin like that.
-- **Incremental**: "everything with `updated_at` > yesterday". Misses *deleted* rows, and rows whose transaction was still open at that moment.
+- **Full copy**: copy everything each night. This is simple and robust. Begin like that.
+- **Incremental**: fetch only "everything with `updated_at` > yesterday". Misses *deleted* rows, and rows whose transaction was still open at that moment.
 - **CDC** (change data capture, Debezium): read the database's log. Sees everything, incl. deletions, and hardly loads the source.
 
 APIs of others: limits, paging, silent changes. Tools with hundreds of connectors (Fivetran, Airbyte) save dull work.
@@ -78,7 +78,7 @@ rows in the result: 2
 ## Lake, warehouse, lakehouse
 
 - **Warehouse** (Snowflake, BigQuery, Redshift): tables, SQL, transactions. Convenient, closed.
-- **Data lake**: files in object storage. Cheap, open, any format. Without discipline a **data swamp**.
+- **Data lake**: files in object storage. It is cheap and open, and takes any format. Without discipline it becomes a **data swamp**.
 - **Lakehouse**: files as in the lake, with a layer above that turns them into proper tables: **Apache Iceberg, Delta Lake, Hudi**.
 
 How does a pile of files become a table with transactions? By a small file that says *which* files belong to it:
@@ -92,7 +92,7 @@ Writing: put down new files, write new metadata, swap the pointer. Readers see t
 
 ## Quality
 
-Dashboards that are *slightly* wrong are worse than none. Test like code:
+Dashboards that are *slightly* wrong are worse than none. So test them like code:
 
 - **Freshness**: did anything come today? **Volume**: as many rows as usual? **Schema**: columns the same? **Values**: unique, not empty, in the range? **Distribution** shifted?
 - **Data contract**: the team that owns the source promises a form, and is told *in its own CI* if it breaks it. Most breakdowns arise because somebody renamed a column without knowing who's reading it.
@@ -102,7 +102,7 @@ Dashboards that are *slightly* wrong are worse than none. Test like code:
 A dull word for good questions: What data do we have? Whose are they? Who may see them? Where does this number come from? How long do we keep it?
 
 - **Catalogue**: search engine for tables, with owners and descriptions.
-- **Lineage**: from the dashboard back to the source. Shows what breaks if you change something.
+- **Lineage**: the path from the dashboard back to the source. Shows what breaks if you change something.
 - **Personal data**: mark it, encrypt or replace it (**pseudonymise**), delete it on request, also in all copies. It's easiest if they don't get into the lake at all.
 - **One definition**: what is an "active customer"? A **semantic layer** keeps formulas in one place, so that two departments don't report two numbers.
 

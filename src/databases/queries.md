@@ -104,7 +104,7 @@ Rows are flat, objects have references. An **ORM** (object-relational mapper: Hi
 - **Unit of work**: remember what was changed, and write everything together at the end.
 - **Lazy loading**: `order.customer` queries only on access. Convenient, and the cause of **N+1**: 100 orders, 100 further queries. **Eager loading**: say beforehand what you need (`include`, `joinedload`).
 
-The dispute is old. In favour: less routine code, migrations, safe from injection. Against: you don't see what happens, and for reports you fight against the tool. The sober position: use it for loading and saving single things, write SQL for everything that reads many. And switch on the query log during development.
+The dispute is old. In favour of an ORM: there is less routine code, it helps with migrations, and it is safe from injection. Against it: you don't see what happens, and for reports you fight against the tool. The sober position is to use it for loading and saving single things, and to write SQL for everything that reads many. And switch on the query log during development.
 
 Between them: **query builders** (Knex, jOOQ, Diesel) put SQL together with types, and **generators** (sqlc, SQLx) go the other way: *you* write SQL, and the tool checks it against the database and produces typed functions. For many teams that's the best of both.
 

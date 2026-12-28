@@ -22,22 +22,22 @@ These 20 files are the heart. Files with *many changes* and *high complexity* ar
 
 ## Follow one thing
 
-Don't read from top to bottom. Take *one* concrete action ("user clicks on Save"), and follow it through all the layers. Note down file and line. After three such paths, you know the architecture.
+Don't read from top to bottom. Take *one* concrete action ("user clicks on Save"), and follow it through all the layers. Note down the file and line at each step. After three such paths, you know the architecture.
 
 Ways of following:
 
 - **Search for text on the screen**: an error message, the label of a button.
-- **Go to definition / find references** (language server). `rg` for everything else.
+- **Go to definition / find references** (language server). Use `rg` (a fast text search) for everything else.
 - **Debugger**: breakpoint at the end, then look at the call stack. It shows the way *there*.
 - **Read tests**: executable examples.
 - **Data first**: "Show me your tables, and I won't usually need your flowcharts" (Fred Brooks). Schema and central types tell you more than functions.
 - **Change something, see what breaks.**
 
-Then write it down. Half a page. It helps you and the next person.
+Then write it down. Half a page is enough. It helps you and the next person.
 
 ## Understanding why it is so strange
 
-**Chesterton's fence**: don't remove a fence before you know why it was put up. The strange `sleep(100)`, the special case for customer 4711: there's usually a story. `git blame` → commit → ticket. If you find no reason, then remove it *deliberately*, watched and easy to undo.
+**Chesterton's fence**: don't remove a fence before you know why it was put up. The strange `sleep(100)`, the special case for customer 4711: there's usually a story. Follow it from `git blame` to the commit to the ticket. If you find no reason, then remove it *deliberately*, watched and easy to undo.
 
 And: they weren't stupid. They had other information, less time, and other constraints.
 
@@ -57,7 +57,7 @@ For large changes: **expand → migrate → contract**, as with databases. Both 
 
 **As the author**: read it yourself first. Describe why, what was considered, how it was tested. Small.
 
-**As the reviewer**, in this order: 1. Should this exist at all? 2. Is it right? Edge cases, errors, concurrency, security. 3. Will one understand it in a year? 4. Tests. Leave formatting to the machine.
+**As the reviewer**, ask in this order. 1. Should this exist at all? 2. Is it right? Think of edge cases, errors, concurrency and security. 3. Will people understand it in a year? 4. Are there tests? Leave formatting to the machine.
 
 - Ask rather than command: "What happens if the list is empty?"
 - Mark what is a must and what is taste (`nit:`).
@@ -70,7 +70,7 @@ For large changes: **expand → migrate → contract**, as with databases. Both 
 1. Use it, and stumble over something.
 2. Read `CONTRIBUTING`, look for an existing issue.
 3. For something larger *ask first*.
-4. A small, complete contribution with a test.
+4. Offer a small, complete contribution with a test.
 5. Be patient. They do this in their spare time.
 
 Good first projects: the tools you use every day.

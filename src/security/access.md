@@ -10,7 +10,7 @@ Separate two things: where it is *decided* (one place), and where it is *enforce
 
 ## Growing up in five steps
 
-**1. Owner.** `invoice.owner == user`. Enough for a diary.
+**1. Owner.** `invoice.owner == user`. This is enough for a diary.
 
 **2. Roles (RBAC).** Admin, editor, reader. Check *permissions* in the code, never role names: `can("invoice:delete")`, not `role == "admin"`. Otherwise you'll be searching the whole code when the role "accountant" is added.
 
@@ -61,7 +61,7 @@ This is the principle of Google's **Zanzibar** (Drive, YouTube, Calendar) and it
 
 ## The hard question: lists
 
-`check` answers about *one* object. But the page shows "all documents I may see", sorted, 20 per page, out of 10 million. Load everything and filter? Impossible. Two ways:
+`check` answers about *one* object. But the page shows "all documents I may see", sorted, 20 per page, out of 10 million. Should you load everything and filter it? That is impossible. There are two ways:
 
 - Put the condition into the SQL query. Fast, but now the rule exists twice.
 - Ask the authorisation service "which objects may Ada see?", and filter by these numbers. Works up to a few thousand.
@@ -100,12 +100,12 @@ Separation concerns more than tables: the *cache key* must contain the tenant, a
 
 ## Special cases that always come
 
-- **Support staff** want to see what the customer sees (**impersonation**): with a reason, limited in time, logged, visible to the customer. Never through their password.
-- **Break glass**: emergency access with an alarm.
+- **Support staff** want to see what the customer sees (**impersonation**): with a reason, limited in time, logged, visible to the customer. They never use the customer's password.
+- **Break glass**: emergency access that sets off an alarm.
 - **Service accounts**: whom do they belong to when the person leaves?
-- **Shared links**: anyone who has the link has the right. With expiry and withdrawal.
+- **Shared links**: anyone who has the link has the right. So links should expire, and you must be able to withdraw them.
 - **Separation of duties**: the person who enters a payment may not approve it. A protection against fraud, and against mistakes.
-- **Audit log**: who did what, when, on whose behalf. Append only.
+- **Audit log**: who did what, when, on whose behalf. Entries can only be added, never changed.
 
 ## Testing
 

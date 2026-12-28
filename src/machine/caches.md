@@ -121,7 +121,7 @@ address:  [      tag       |  set index  | offset in line ]
 ```
 
 - **Direct mapped**: one way. Simple, but two hot addresses may keep throwing each other out.
-- **Fully associative**: a line may go anywhere. Flexible and expensive.
+- **Fully associative**: a line may go anywhere. This is flexible, but expensive.
 - **Set associative**: the compromise that everyone uses.
 
 If a set is full, one line is thrown out (**eviction**), usually one that has not been used for a while (approximately **LRU**, least recently used).

@@ -38,7 +38,7 @@ Content-Type: application/problem+json
   "trace_id": "4bf92f35" }
 ```
 
-Fixed `code`s for programs, text for people, a trace ID for support. All errors at once, and not one per attempt. And never 200 with `"success": false`.
+Fixed `code`s for programs, text for people, a trace ID for support. Report all errors at once, and not one per attempt. And never answer 200 with `"success": false`.
 
 ## Idempotency
 
@@ -62,7 +62,7 @@ The simple way: a form with `multipart/form-data`, through your server. For prof
 
 A **presigned URL** contains a signature by your server. The storage checks it without asking you. Downloads work the same way.
 
-What's forgotten: size limit *in the signature*. Don't believe the file name or stated type, look at the first bytes. A checksum. Serve foreign files from another domain, so that an uploaded HTML page can't act in your name. And uploads that nobody finishes: a rule that deletes them after a day.
+People often forget some things here. Put the size limit *into the signature*. Don't believe the file name or the stated type, but look at the first bytes. Check a checksum. Serve foreign files from another domain, so that an uploaded HTML page can't act in your name. And some uploads are never finished, so add a rule that deletes them after a day.
 
 ## Changing without breaking
 
@@ -71,7 +71,7 @@ What's forgotten: size limit *in the signature*. Don't believe the file name or 
 
 **Hyrum's law**: "With a sufficient number of users, every observable behaviour will be depended on by somebody." Even the order of a list you never promised.
 
-**Postel's rule**, "be liberal in what you accept", is disputed today: tolerance leads to everyone doing it slightly wrong, and you must support it for ever. Better strict from the first day.
+**Postel's rule**, "be liberal in what you accept", is disputed today: tolerance leads to everyone doing it slightly wrong, and you must support it for ever. It is better to be strict from the first day.
 
 If it must be: versions. `/v2/` in the path is the simplest. Stripe uses dates: each customer remains on the version of their start, and small converters translate. Announce the end long in advance (`Deprecation`, `Sunset` headers), and *measure* who is still using the old one.
 
@@ -126,7 +126,7 @@ t=2.6: 200
 t=2.7: 429, retry later
 ```
 
-Answer with 429 and `Retry-After`. Say in the headers how much is left.
+If a client sends too much, answer with 429 and `Retry-After`. Say in the headers how much is left.
 
 ## Webhooks
 

@@ -110,7 +110,7 @@ spec:
 
 **Requests** are for the scheduler: this much is *reserved*. **Limits** are enforced: above the memory limit it's killed (**OOMKilled**); above the CPU limit it's slowed down, visible as strange pauses. Common advice: set requests for both, a limit for memory, and none for CPU. (This is disputed in shared clusters.)
 
-**Probes**: *readiness* = "send me traffic". *Liveness* = "if not, restart me". A liveness probe that asks the database is a classic: the database hiccups, and *all* your pods restart.
+**Probes**: *readiness* = "send me traffic". *Liveness* = "if this fails, restart me". A liveness probe that asks the database is a classic: the database hiccups, and *all* your pods restart.
 
 ## Networking
 

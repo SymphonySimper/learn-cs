@@ -25,7 +25,7 @@ Pages in memory are held by the **buffer pool**. It evicts like the operating sy
 
 ## Family 1: B-tree
 
-From the algorithms part: a flat, wide tree. Each node is a page with hundreds of keys. With 400 children per node, three levels reach 64 million entries, and the upper two are in memory. So: **one disk access per search**.
+From the algorithms part: a flat, wide tree. Each node is a page with hundreds of keys. With 400 children per node, three levels reach 64 million entries, and the upper two are in memory. So you need only **one disk access per search**.
 
 A **B+ tree** holds the data only in the leaves, and links these in sequence, so that range queries (`BETWEEN`) just walk along.
 
@@ -35,7 +35,7 @@ Used by: PostgreSQL, MySQL/InnoDB, SQLite, Oracle, SQL Server.
 
 ## Family 2: LSM-tree
 
-Never change anything in place.
+The idea: never change anything in place.
 
 1. Write into a sorted table *in memory* (**memtable**), and into a log for safety.
 2. When it is full, write it to disk in one go, sorted: an **SSTable**, never changed again.

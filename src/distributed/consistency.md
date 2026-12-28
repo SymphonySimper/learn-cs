@@ -6,7 +6,7 @@ Careful, the word has two meanings. The C in ACID means "constraints hold". Here
 
 ## Linearisability: like one single copy
 
-The strongest usual contract. Each operation seems to happen at one single moment, between its start and its end. **As soon as one reader has seen the new value, all later ones see it.**
+This is the strongest contract in common use. Each operation seems to happen at one single moment, between its start and its end. **As soon as one reader has seen the new value, all later ones see it.**
 
 ```text
 real time ------------------------------------------------>
@@ -62,15 +62,15 @@ You *need* it for: locks, choosing a leader, uniqueness ("is this name still fre
 
 ## Weaker contracts
 
-From strong to weak:
+Here they are, from strong to weak:
 
-- **Linearisable**: like one copy, in real time.
+- **Linearisable**: the system behaves like one copy, in real time.
 - **Sequential**: all see *the same* order, and each node's own is kept. But it can lag behind real time.
 - **Causal**: if you see an effect, you have also seen its cause. Concurrent things may appear in different orders. Strongest model that stays available during a network partition.
 - **Session guarantees**: read your writes, monotonic reads.
 - **Eventual**: if nobody writes any more, all agree *sometime*. In between, anything is possible.
 
-Beside this stands **serializability** from the databases part. The difference:
+Beside this stands **serializability** from the databases part. The difference is this:
 
 - *Serializable*: about **transactions** over many objects; *some* order, not necessarily that of real time.
 - *Linearisable*: about **one** object; the order of real time.
@@ -80,14 +80,14 @@ Beside this stands **serializability** from the databases part. The difference:
 
 Eric Brewer's theorem: if the network separates (**P**), you have to decide between
 
-- **C**: linearisability. The part without a majority refuses to answer.
+- **C** (linearisability): the part without a majority refuses to answer.
 - **A**: every node that is alive answers, possibly with something outdated.
 
 "Choose two out of three" is misleading. Partitions are not a choice; they happen. The real question is: **what do you do *when* it happens?**
 
 - A cash machine offline: pay out up to 200 € and settle later (A), or refuse (C)?
-- Shopping cart: better accept (A).
-- Assigning a username: better refuse (C).
+- For a shopping cart, it is better to accept (A).
+- For assigning a username, it is better to refuse (C).
 
 The choice is not made for the whole system but for each operation.
 

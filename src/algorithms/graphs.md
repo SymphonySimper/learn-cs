@@ -130,11 +130,11 @@ int main(void) {
 A to E: 20, backwards: E F C A
 ```
 
-With a heap: O((V + E) log V).
+With a heap, it takes O((V + E) log V).
 
 **A\*** adds an estimate h of the remaining distance and takes the node with the smallest distance + h. If h never overestimates (it is **admissible**), the result is still optimal. On a map, the straight line is such an estimate. It pulls the search towards the goal, and game characters find their way with it.
 
-**Bellman–Ford** allows negative weights: relax all edges V − 1 times. If something still improves after that, there is a negative cycle. O(V · E). Internet routing between neighbours (distance vector) is a distributed version of it.
+**Bellman–Ford** allows negative weights: relax all edges V − 1 times. If something still improves after that, there is a negative cycle. This takes O(V · E). Internet routing between neighbours (distance vector) is a distributed version of it.
 
 **Floyd–Warshall** gives the shortest paths between *all* pairs with three nested loops, in O(V³).
 
@@ -142,7 +142,7 @@ Real route planners precompute shortcuts (**contraction hierarchies**) and answe
 
 ## Minimum spanning tree
 
-Connect everything with the least total cable. Both algorithms are greedy:
+The task is to connect everything with the least total cable. Both algorithms are greedy:
 
 - **Kruskal**: sort the edges, and take each one unless it closes a cycle. A **union–find** structure ([a later chapter](advanced-structures.md)) checks that almost for free.
 - **Prim**: grow a tree, always adding the cheapest edge that leads out.

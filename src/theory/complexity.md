@@ -19,7 +19,7 @@ Problems are sorted by the resources that the best possible algorithm needs, as 
 
 We know that P ≠ EXP. So at least one of these steps is a real one, but nobody has been able to prove which.
 
-Why **polynomial**? It is robust: any reasonable machine can simulate another with polynomial overhead, and polynomials of polynomials are polynomials. And in practice, problems in P usually turn out to have algorithms with small exponents.
+Why does the definition say **polynomial**? It is robust: any reasonable machine can simulate another with polynomial overhead, and polynomials of polynomials are polynomials. And in practice, problems in P usually turn out to have algorithms with small exponents.
 
 ## NP: finding and checking
 
@@ -51,7 +51,7 @@ To show that *your* problem is NP-hard, reduce a *known hard* problem **to** it.
 
 **Quantum**: **BQP** is what quantum computers do efficiently. It contains factoring. It is *not* believed to contain NP-complete problems. "Quantum computers try all solutions at once" is a misunderstanding.
 
-**Interaction.** If you may ask questions of an all-knowing but untrustworthy being, how much can you verify? As much as PSPACE (**IP = PSPACE**). From this grew **zero-knowledge proofs**, in which you convince someone that you know something and reveal nothing else. See advanced cryptography.
+**Interaction.** If you may ask questions of an all-knowing but untrustworthy being, how much can you verify? You can verify as much as PSPACE contains (**IP = PSPACE**). From this grew **zero-knowledge proofs**, in which you convince someone that you know something and reveal nothing else. See advanced cryptography.
 
 **Parallelism.** **NC** is what can be solved very fast with many processors. **P-complete** problems probably cannot be parallelised well.
 

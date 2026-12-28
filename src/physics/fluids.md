@@ -15,7 +15,7 @@ A grid of points with constraints: neighbours (stretching), diagonals (shearing)
 ## Fluids: two views
 
 **Eulerian**: a fixed grid. "What flows through here?" (Weather station.)
-**Lagrangian**: particles that move along. "Where am I flowing?" (Balloon.)
+**Lagrangian**: particles move along with the flow. It is like sitting in a balloon and asking "where am I being carried?"
 
 The laws are the **Navier–Stokes equations**: Newton for fluids.
 
@@ -121,13 +121,13 @@ Weakness: the interpolation smooths out fine swirls. **Vorticity confinement** g
 
 ## Water as particles: SPH
 
-**Smoothed-particle hydrodynamics.** Each particle has mass. The density at a place is a weighted sum over the neighbours. Density too high → pressure → push apart. Splashes come by themselves, and a surface has to be built around the points afterwards (marching cubes).
+**Smoothed-particle hydrodynamics.** Each particle has mass. The density at a place is a weighted sum over the neighbours. If the density is too high, there is pressure, and the particles push each other apart. Splashes come by themselves, and a surface has to be built around the points afterwards (marching cubes).
 
 Two thirds of the time is neighbour search: the spatial grid. **PBF** treats "density = rest density" as a constraint in PBD, and is the usual choice for games.
 
 ## The best of both: FLIP and MPM
 
-**FLIP**: particles carry the velocity, and a grid calculates the pressure. Transfer over, solve, transfer back. Film water is made that way.
+**FLIP**: particles carry the velocity, and a grid calculates the pressure. The velocities are transferred to the grid, the pressure is solved there, and the result goes back to the particles. Film water is made that way.
 
 **MPM** (material point method): the same for everything that both flows and holds: snow, sand, mud. Known from Disney's *Frozen*.
 

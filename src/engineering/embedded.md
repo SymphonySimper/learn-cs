@@ -98,7 +98,7 @@ presses: naive 5, debounced 1
 
 **Real time ≠ fast.** It means: *on time, always*. The airbag needs to fire within 20 ms, in the worst case, not on average.
 
-- **Hard**: late = catastrophe. **Soft**: late = annoying.
+- **Hard**: being late is a catastrophe. **Soft**: being late is only annoying.
 - So people work out the worst-case time (**WCET**), and avoid `malloc` and loops without a limit.
 - **RTOS** (FreeRTOS, Zephyr): tasks with fixed priorities, the most important ready one *always* runs.
 - **Priority inversion**: an unimportant task holds a lock that an important one needs, and a middling one pushes ahead. In 1997, this kept restarting *Mars Pathfinder*, on Mars. Repaired by radio, by switching on *priority inheritance*.
@@ -115,11 +115,11 @@ presses: naive 5, debounced 1
 
 If something doesn't work: a **logic analyser** for 10 euros shows what is really on the wire. Usual causes: common ground missing, 5 V to 3.3 V, pull-up resistor missing, wires swapped.
 
-**PWM**: switch on and off quickly. 30% on = 30% brightness, or motor speed. **ADC**: measure voltages.
+**PWM** switches a pin on and off very quickly. If it is on for 30% of the time, a lamp has 30% of its brightness, or a motor turns more slowly. An **ADC** measures voltages.
 
 ## Electricity
 
-A button cell has 220 mAh. With 10 mA, that lasts a day, with 10 µA for two and a half years. So: *sleep*. Wake up, measure, send, go back to sleep: 99.9% of the time asleep.
+A button cell has 220 mAh. With 10 mA, that lasts a day, with 10 µA for two and a half years. So the device must *sleep*. Wake up, measure, send, go back to sleep: 99.9% of the time asleep.
 
 ## Control
 

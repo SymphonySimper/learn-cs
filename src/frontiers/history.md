@@ -5,10 +5,10 @@ Much in computing seems strange until you know where it comes from. Why 80 colum
 ## Before the machine
 
 - **c. 820** al-Khwarizmi describes calculating by fixed rules. *Algorithm* is his name, *algebra* a word from one of his titles.
-- **1703** Leibniz: arithmetic with 0 and 1.
-- **1804** Jacquard's loom: patterns on punched cards. Program separate from machine.
+- **1703** Leibniz describes arithmetic with 0 and 1.
+- **1804** Jacquard's loom: patterns on punched cards. The program is separate from the machine.
 - **1843** Ada Lovelace publishes a program for Babbage's Analytical Engine, which was never finished, and sees that it could process *symbols*, not only numbers.
-- **1854** Boole: logic as arithmetic.
+- **1854** Boole treats logic as arithmetic.
 - **1936** Turing and Church define what "computable" means, and at the same time that not everything is. *Before* there's a computer.
 - **1937** Claude Shannon's master's thesis: circuits *are* Boolean algebra. Perhaps the most influential master's thesis of all time.
 
@@ -47,11 +47,11 @@ Much in computing seems strange until you know where it comes from. Why 80 colum
 
 **The wheel turns.** Mainframe with terminals → PC → web → rich clients → cloud → edge. Computation wanders from the centre to the edge and back, according to what's cheaper: computing or transmitting.
 
-**Everything old is new.** Virtual machines: IBM, 1967. Containers: `chroot`, 1979. Garbage collection: 1959. Column databases: 1970s. Neural networks: 1943. Ideas wait until the hardware can do it.
+**Everything old is new.** Virtual machines came from IBM in 1967. Containers began with `chroot` in 1979. Garbage collection is from 1959, column databases from the 1970s, and neural networks from 1943. Ideas wait until the hardware can do it.
 
-**Worse is better** (Richard Gabriel): simple and *there* beats perfect and *later*. Unix, C, JavaScript, x86.
+**Worse is better** (Richard Gabriel): simple and *there* beats perfect and *later*. Examples are Unix, C, JavaScript and x86.
 
-**Layers remain.** 80 columns come from punched cards of 1928. The `\r\n` from the teleprinter. The save icon is a floppy disk.
+**Layers remain.** 80 columns come from punched cards of 1928. The `\r\n` comes from the teleprinter. The save icon is a floppy disk.
 
 **Overestimated in the short run, underestimated in the long run** (Amara's law). Two AI winters, the dot-com bubble, and nevertheless.
 

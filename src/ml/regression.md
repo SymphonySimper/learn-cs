@@ -64,7 +64,7 @@ With raw features it *explodes*: the area has values around 100, the rooms aroun
 
 ## Yes or no: logistic regression
 
-Spam or not? We want a probability between 0 and 1. So press the line through an S-curve, the **sigmoid**:
+Is a mail spam or not? We want a probability between 0 and 1. So press the line through an S-curve, the **sigmoid**:
 
 \\[ p = \sigma(w \cdot x + b), \qquad \sigma(z) = \frac{1}{1 + e^{-z}} \\]
 
@@ -113,7 +113,7 @@ A language model does exactly this, with a hundred thousand categories: the toke
 ## Regularisation
 
 - **L2** (ridge): add \\( \lambda \sum w^2 \\). Keeps weights small, distributes evenly.
-- **L1** (lasso): \\( \lambda \sum |w| \\). Makes many weights *exactly* 0 and so selects features.
+- **L1** (lasso) adds \\( \lambda \sum |w| \\). Makes many weights *exactly* 0 and so selects features.
 
 (From the Bayesian point of view, these are assumptions about which weights are likely beforehand.)
 

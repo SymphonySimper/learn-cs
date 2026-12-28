@@ -135,7 +135,7 @@ After four looks, the robot is fairly sure where it is, although no single one w
 
 **Expected utility**: probability × benefit, summed, and take the maximum. Benefit isn't money: the second million is worth less than the first.
 
-**Value of information**: what would I pay to know it beforehand? At most the difference between deciding with and without the knowledge. A useful question for every A/B test.
+**Value of information**: what would I pay to know it beforehand? At most the difference between deciding with and without the knowledge. This is a useful question for every A/B test.
 
 **Several agents**: game theory. In the **prisoner's dilemma**, everyone acts sensibly for themselves, and all lose. If it's repeated, cooperation can be worthwhile ("tit for tat"). **Mechanism design** turns it round: which rules make honesty the best strategy? In the second-price auction, it is to bid the true value. Advertising auctions come from here.
 

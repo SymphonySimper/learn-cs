@@ -35,7 +35,7 @@ The script then runs as *your* page, with all the rights of the person looking a
 
 Defences:
 
-1. **Escaping at output**, suitable for the place. React, Svelte, Vue and good templates do it by themselves. Every way around it (`dangerouslySetInnerHTML`, `{@html}`, `v-html`) deserves suspicion.
+1. **Escape at output**, in the way that suits the place. React, Svelte, Vue and good templates do it by themselves. Every way around it (`dangerouslySetInnerHTML`, `{@html}`, `v-html`) deserves suspicion.
 2. If users may write HTML: a tested sanitiser (DOMPurify), never your own regex.
 3. **Content Security Policy** (CSP) as a second layer: a header that says which scripts may run at all, best with a random **nonce** for each page.
 4. `HttpOnly` cookies limit the damage.
@@ -43,7 +43,7 @@ Defences:
 
 ## CSRF: your browser as a tool
 
-**Cross-site request forgery**. You are logged in at your bank. On `evil.example` there is a hidden form that submits to `bank.example/transfer`. The browser sends your cookies along.
+This is called **cross-site request forgery**. You are logged in at your bank. On `evil.example` there is a hidden form that submits to `bank.example/transfer`. The browser sends your cookies along.
 
 Defences: `SameSite=Lax` or `Strict` on cookies (now often the default), a **CSRF token** that a foreign page cannot read, checking `Origin` or `Sec-Fetch-Site`, and never changing anything by GET.
 
@@ -51,7 +51,7 @@ Defences: `SameSite=Lax` or `Strict` on cookies (now often the default), a **CSR
 
 **SQL injection** you saw in the first chapter: parameters, always. The names of columns and tables cannot be parameters. For those, use a fixed list of permitted ones.
 
-**Command injection**:
+**Command injection** looks like this:
 
 ```python
 import subprocess
@@ -69,7 +69,7 @@ converting photo.png; echo I could have deleted everything
 
 Pass a list, not a string through the shell. Better still, use a library.
 
-**Path traversal**: `?file=../../etc/passwd`. Resolve the path completely, then check that it still lies in the permitted folder.
+**Path traversal** looks like this: `?file=../../etc/passwd`. Resolve the path completely, then check that it still lies in the permitted folder.
 
 **Template injection**, **XXE** (XML that loads external files; switch it off in the parser), **unsafe deserialisation** (Python's `pickle` and Java's native format can run code when *loading*; use JSON for foreign data).
 
@@ -87,7 +87,7 @@ At the top of the OWASP list for years: **broken access control**. See the previ
 
 An average JavaScript project has over a thousand dependencies. Each can execute code on your computer during installation.
 
-- **Typosquatting**: `reqeusts` instead of `requests`.
+- **Typosquatting**: a package is called `reqeusts` instead of `requests`.
 - **Taken-over packages**: an author's account gets stolen, or a tired maintainer hands over to a friendly stranger. In 2024, an attacker worked on `xz` helpfully for two years before building in a back door. It was found because logging in over SSH took half a second longer than it should.
 
 Defences: few dependencies, lock files with checksums, updates with a few days' delay for new versions, automatic warnings about known holes, no secrets in the build environment that are not needed there.
@@ -96,7 +96,7 @@ Defences: few dependencies, lock files with checksums, updates with a few days' 
 
 ## Other things worth knowing
 
-- **Clickjacking**: your page lies invisibly over another. `frame-ancestors 'none'` in the CSP.
+- **Clickjacking**: an attacker's page puts yours invisibly over its own, so that people click on it without knowing. `frame-ancestors 'none'` in the CSP prevents it.
 - **Open redirect**: `?next=https://evil.example`. Permit only your own paths.
 - **Uploads**: serve them from a *different domain*, with a type you determine yourself. An SVG can contain script.
 - **Rate limits** for login, password reset, and anything expensive.

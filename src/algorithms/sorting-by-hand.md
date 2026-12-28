@@ -113,7 +113,7 @@ Ten times as many items, a hundred times the work. That's what **O(n²)** means,
 
 ## Merge sort: two sorted piles are easy
 
-A new idea. Suppose you already had two *sorted* piles: `2 5` and `1 3 4`. Joining them is easy: look only at the two top cards, take the smaller one, repeat.
+Now comes a new idea. Suppose you already had two *sorted* piles: `2 5` and `1 3 4`. Joining them is easy: look only at the two top cards, take the smaller one, repeat.
 
 ```text
 2 5     1 3 4      take 1
@@ -123,7 +123,7 @@ A new idea. Suppose you already had two *sorted* piles: `2 5` and `1 3 4`. Joini
 5                  take 5          → 1 2 3 4 5
 ```
 
-Five cards, about five steps. No searching at all.
+Five cards, about five steps. You never have to search.
 
 And where do the two sorted piles come from? Cut the pile in half and sort each half *in the same way*. Until a pile has only one card, because one card is always sorted.
 
@@ -192,7 +192,7 @@ Take any card, say 3, as the **pivot**. Smaller ones to the left, larger ones to
 2 1 | 3 | 5 4       the 3 is now in its final place
 ```
 
-Then the same with `2 1` and with `5 4`. Finished: `1 2 3 4 5`.
+Then do the same with `2 1` and with `5 4`. Finished: `1 2 3 4 5`.
 
 If the pivot is about in the middle, there are again log n levels. If it's always the smallest, only one card is removed each time, and we're back at n². That's why it's chosen at random. The code is in the [next chapter](sorting.md).
 

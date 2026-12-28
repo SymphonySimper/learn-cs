@@ -31,7 +31,7 @@ Two tricks:
 
 ## Stack
 
-Last in, first out (**LIFO**): `push`, `pop`. An array with a length is all you need.
+The last one in is the first one out (**LIFO**). The operations are `push` and `pop`. An array with a length is all you need.
 
 Stacks appear whenever things are nested: function calls, undo, brackets, going back in a browser, parsing. Any recursion can be rewritten with an explicit stack.
 
@@ -66,7 +66,7 @@ int main(void) {
 
 ## Queue
 
-First in, first out (**FIFO**). A naive array queue would shift everything at each `dequeue`. The good way is a **ring buffer**, which you saw in the chapter on devices: two indices running round in a circle.
+The first one in is the first one out (**FIFO**). A naive array queue would shift everything at each `dequeue`. The good way is a **ring buffer**, which you saw in the chapter on devices: two indices running round in a circle.
 
 A **deque** ("deck") allows both at both ends. It is the most flexible, and a ring buffer that grows does it with O(1).
 

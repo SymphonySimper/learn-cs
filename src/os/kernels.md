@@ -25,8 +25,8 @@ If this reminds you of "monolith versus microservices", you are right. It is the
 
 Kernel code is different from ordinary C:
 
-- No libc. No `printf`, no `malloc`: the kernel has its own `printk` and `kmalloc`.
-- A small stack, 16 KB on Linux x86-64. Deep recursion is forbidden.
+- There is no libc. No `printf`, no `malloc`: the kernel has its own `printk` and `kmalloc`.
+- The stack is small, 16 KB on Linux x86-64. Deep recursion is forbidden.
 - Normally no floating point, since saving those registers costs time.
 - An invalid access is not a segfault but an **oops** or a **kernel panic**.
 - Everything is concurrent: other cores, interrupts, preemption.
@@ -50,7 +50,7 @@ This avoids the **confused deputy**: a program with much power that is tricked i
 
 ## Write one
 
-Writing a toy kernel is one of the most instructive projects there are. A workable order:
+Writing a toy kernel is one of the most instructive projects there are. This order works:
 
 1. Boot and print a letter to the screen or the serial port, in the emulator QEMU.
 2. Handle exceptions and the timer interrupt.
@@ -58,7 +58,7 @@ Writing a toy kernel is one of the most instructive projects there are. A workab
 4. Two threads, and switching between them. (Saving and restoring registers is about 20 lines of assembly.)
 5. User mode and system calls.
 6. A program loaded from an image.
-7. A simple file system and a shell.
+7. Write a simple file system and a shell.
 
 RISC-V is easier for this than x86, because it carries less history.
 

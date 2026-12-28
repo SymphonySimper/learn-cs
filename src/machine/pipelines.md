@@ -81,7 +81,7 @@ The first `__asm__` line stops the compiler from removing the branch. Normally i
 
 ## Superscalar and out-of-order
 
-Why complete only one instruction per cycle? A **superscalar** CPU has several ALUs and load units, and fetches 4 to 10 instructions per cycle. But neighbours often depend on each other:
+Why should a CPU complete only one instruction per cycle? A **superscalar** CPU has several ALUs and load units, and fetches 4 to 10 instructions per cycle. But neighbours often depend on each other:
 
 ```text
 a = load x      ; may take 200 cycles, if x is not in a cache

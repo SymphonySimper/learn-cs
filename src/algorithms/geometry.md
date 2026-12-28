@@ -74,7 +74,7 @@ With 10,000 objects, testing all pairs means 50 million tests per frame. A spati
 
 **k-d tree.** Split at the median by x, then by y, then by x again. Finds the nearest neighbour in O(log n) in low dimensions. From about 20 dimensions, it is no better than looking at everything: the **curse of dimensionality**. In high dimensions, all points are about equally far apart.
 
-**BVH** (bounding volume hierarchy). Group *objects*, not space: each node has a box around its children. A ray that misses the box misses everything in it. Ray tracers and physics engines are built on it.
+A **BVH** is a bounding volume hierarchy. Group *objects*, not space: each node has a box around its children. A ray that misses the box misses everything in it. Ray tracers and physics engines are built on it.
 
 **R-tree.** A B-tree of rectangles, for databases with maps (PostGIS).
 

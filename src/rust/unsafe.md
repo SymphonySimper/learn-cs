@@ -93,7 +93,7 @@ Note:
 
 ## Calling C
 
-C's conventions are the common language of all languages. In Rust:
+C's conventions are the common language of all languages. In Rust, you write:
 
 ```rust
 use std::ffi::{c_char, c_double, CStr, CString};

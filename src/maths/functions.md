@@ -35,7 +35,7 @@ In a **linear** function \\( y = mx + b \\), each step in x adds the same amount
 
 Powers of two are the native units of computing, so learn these: \\( 2^{8} = 256 \\), \\( 2^{10} = 1024 \\), \\( 2^{16} = 65{,}536 \\), \\( 2^{32} \approx 4.3 \\) billion, \\( 2^{64} \approx 1.8 \times 10^{19} \\).
 
-A shortcut: \\( 2^{10} \approx 10^3 \\). So \\( 2^{40} \\) is about \\( 10^{12} \\), a trillion, because it is \\( 2^{10} \\) four times over.
+Here is a shortcut: \\( 2^{10} \approx 10^3 \\). So \\( 2^{40} \\) is about \\( 10^{12} \\), a trillion, because it is \\( 2^{10} \\) four times over.
 
 > **Units.** A kilobyte (KB) is officially 1000 bytes, and a kibibyte (KiB) is 1024. Much software says KB and means 1024. Disk makers use 1000, and operating systems often show 1024. That is why a "1 TB" disk looks like 931 GB.
 
@@ -51,7 +51,7 @@ It is the inverse of the exponential. Three ways to think of \\( \log_2 n \\), a
 - How **deep** is a balanced tree with n leaves, if each node has two children?
 - Roughly how many **bits** does it take to write n?
 
-That is why logarithms are everywhere. A binary search halves the range at each step, so finding one item among a billion takes about 30 steps. Among a trillion, 40. The input grew a thousandfold, and the work grew by a third.
+That is why logarithms are everywhere. A binary search halves the range at each step, so finding one item among a billion takes about 30 steps. For a trillion items, it takes 40. The input grew a thousandfold, and the work grew by a third.
 
 ```c
 #include <stdio.h>
@@ -85,7 +85,7 @@ Common bases: 2 in computing, 10 for people (sound in decibels, earthquakes), an
 
 ## The number e
 
-Put 1 unit of money in a bank at 100% yearly interest. Paid once, you end with 2. Paid as 50% twice, \\( 1.5^2 = 2.25 \\). Paid n times:
+Put 1 unit of money in a bank at 100% yearly interest. Paid once, you end with 2. If it is paid as 50% twice, you end with \\( 1.5^2 = 2.25 \\). Paid n times:
 
 \\[ \left(1 + \frac{1}{n}\right)^n \to e \approx 2.71828 \\]
 

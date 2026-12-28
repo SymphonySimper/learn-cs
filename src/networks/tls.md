@@ -39,9 +39,9 @@ client                                        server
   | -------------------------------------------> |
 ```
 
-One RTT. The older TLS 1.2 needs two. Versions before that, and SSL, are insecure and switched off.
+This takes one RTT. The older TLS 1.2 needs two. Versions before that, and SSL, are insecure and switched off.
 
-Why the signature over the conversation? Without it, somebody in the middle could agree on one key with you and another with the server, and read everything (**man in the middle**). The signature shows that the owner of the certificate's key has seen exactly *this* conversation.
+Why is the conversation signed? Without it, somebody in the middle could agree on one key with you and another with the server, and read everything (**man in the middle**). The signature shows that the owner of the certificate's key has seen exactly *this* conversation.
 
 The keys for the exchange are created anew for each connection and thrown away. If the server's long-term key is stolen later, old recordings remain unreadable: **forward secrecy**.
 

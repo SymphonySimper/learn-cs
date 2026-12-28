@@ -4,7 +4,7 @@ The base model knows a great deal, but it only wants to continue text. **Post-tr
 
 ## 1. Learning from examples (SFT)
 
-**Supervised fine-tuning**: tens of thousands to millions of conversations with good answers. Same algorithm as before, other text. The model learns the *form*: after a question comes an answer, helpful in tone, and then it's the other's turn.
+**Supervised fine-tuning**: tens of thousands to millions of conversations with good answers. The algorithm is the same as before, only the text is different. The model learns the *form*: after a question comes an answer, helpful in tone, and then it's the other's turn.
 
 Quality beats quantity. And be careful: if the examples contain facts that the model does *not* know, it learns to assert things.
 
@@ -12,13 +12,13 @@ Quality beats quantity. And be careful: if the examples contain facts that the m
 
 Writing the perfect answer is hard. Saying which of two is *better* is easy. So:
 
-**RLHF** (reinforcement learning from human feedback):
+This is **RLHF** (reinforcement learning from human feedback):
 
 1. Let the model write several answers. People choose the better one.
 2. Train a **reward model** that imitates this judgement.
 3. Improve the model by RL (PPO), so that its answers get a high reward, with a penalty for straying too far from the original.
 
-How do comparisons become numbers? As in chess: the **Bradley–Terry** model, \\( P(A \succ B) = \sigma(r_A - r_B) \\). The same formula underlies Elo ratings and the public leaderboards where people compare models blindly.
+How do comparisons become numbers? It works as in chess, with the **Bradley–Terry** model, \\( P(A \succ B) = \sigma(r_A - r_B) \\). The same formula underlies Elo ratings and the public leaderboards where people compare models blindly.
 
 ```python
 import math, random
@@ -46,7 +46,7 @@ polite, but wrong  truth  -0.5   learned  -0.6
 rude               truth  -2.0   learned  -2.2
 ```
 
-**DPO** (direct preference optimisation) skips the reward model, and trains directly: make the preferred answer more likely, the other less. Simpler, stable, very widespread.
+**DPO** (direct preference optimisation) skips the reward model, and trains directly: make the preferred answer more likely, the other less. It is simpler and more stable, and very widespread.
 
 **Constitutional AI / RLAIF**: a model judges, following written principles, instead of people. Scales better, and the rules are open to read.
 
@@ -58,7 +58,7 @@ What emerges from this are **reasoning models**: they write a long chain of thou
 
 Why does thinking aloud help? Each token has a fixed number of layers, so a fixed amount of computation. A hard problem needs more, and the text serves as scratch paper.
 
-Do the thoughts written down show the real reasons? Not always. Useful for supervision, but no proof.
+Do the thoughts written down show the real reasons? Not always. So they are useful for supervision, but they are no proof.
 
 ## Where it goes wrong
 

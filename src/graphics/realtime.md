@@ -54,20 +54,20 @@ cell 0.2  bias 0.4 ..............MMMM#########.......MM#####.........
 
 Normally (**forward**): for each object, all lights. 1000 objects × 100 lights, and much of it gets painted over later.
 
-**Deferred**: first draw only properties into several textures (position, normal, colour, roughness: the **G-buffer**). Then calculate light, once per *visible* pixel. Costs no longer depend on the number of objects. Disadvantages: much memory bandwidth, transparency has to be handled separately, no MSAA.
+**Deferred**: first draw only properties into several textures (position, normal, colour, roughness: the **G-buffer**). Then calculate the light only once per *visible* pixel. Costs no longer depend on the number of objects. Disadvantages: much memory bandwidth, transparency has to be handled separately, no MSAA.
 
-**Clustered forward** (Forward+): divide the visible space into small blocks, and list for each the lights that reach it. Then draw normally, with just these. Popular today.
+**Clustered forward** (Forward+): divide the visible space into small blocks, and list for each the lights that reach it. Then draw normally, with just these. This method is popular today.
 
 ## Ambient occlusion
 
-Corners and folds are darker, since less light gets there. **SSAO** looks into the depth buffer: how much of the surroundings of this pixel is in front? Then blur. Physically dubious, a huge effect: things stand firmly on the ground.
+Corners and folds are darker, since less light gets there. **SSAO** looks into the depth buffer: how much of the surroundings of this pixel is in front? Then the result is blurred. Physically dubious, a huge effect: things stand firmly on the ground.
 
 ## Reflections
 
-- **Cube map**: a panorama from one point. Cheap, not exact.
-- **Planar**: draw the scene again, mirrored. For one mirror or one lake.
+- **Cube map**: a panorama taken from one point. It is cheap, but not exact.
+- **Planar**: draw the scene again, mirrored. This works for one mirror or one lake.
 - **SSR**, screen-space: follow the ray through the depth buffer. Good, but what is not in the picture can't be mirrored. Notice how reflections vanish at the edge of the screen.
-- **Ray tracing**: right, and expensive.
+- **Ray tracing**: gives the right picture, and is expensive.
 
 ## In time: TAA
 
@@ -83,7 +83,7 @@ Since 2018, GPUs have had units that test rays against triangles: billions per s
 
 ## Post-processing
 
-On the finished picture: bloom, depth of field, motion blur, tone mapping, colour grading, sharpening, film grain, vignette. Each one a full-screen pass.
+On the finished picture: bloom, depth of field, motion blur, tone mapping, colour grading, sharpening, film grain, vignette. Each of these is one more pass over the full screen.
 
 ## A frame of a modern game
 

@@ -63,7 +63,7 @@ basket redraws: {}
 one step back: {"items":{"tea":2},"theme":"dark"}
 ```
 
-The benefit: everything that happened is a list. Debugging by turning back, undo, replaying a customer's error. It's **event sourcing** in the browser. The price: writing for every little thing. Smaller stores (Zustand, Jotai, signals) today often suffice.
+The benefit: everything that happened is a list. Debugging by turning back, undo, replaying a customer's error. It's **event sourcing** in the browser. The price is that you write a lot of code for every little thing. Smaller stores (Zustand, Jotai, signals) today often suffice.
 
 **State machines** (XState) for processes: instead of `isLoading`, `isError`, `isOpen` with 8 combinations, one state out of four.
 
@@ -75,10 +75,10 @@ What a search engine does ([search](../databases/search.md)): **crawl** (follow 
 
 The technical part, which is yours:
 
-- Content in the *HTML from the server*. JavaScript is executed by Google with a delay, by many others not at all (including link previews and most AI crawlers).
+- Put the content into the *HTML from the server*. JavaScript is executed by Google with a delay, by many others not at all (including link previews and most AI crawlers).
 - Real links (`<a href>`), not `onClick`.
-- One address per content. If there are several: `<link rel="canonical">`.
-- `<title>` and description for each page. One `h1`. Sensible addresses.
+- Each piece of content should have one address. If there are several: `<link rel="canonical">`.
+- Give each page its own `<title>` and description, one `h1`, and a sensible address.
 - Right status codes: 404 for missing (not 200 with "not found"), **301** when moving. A relaunch without redirects is the classic way of losing half one's visitors.
 - `sitemap.xml`; `robots.txt` controls *crawling*, not indexing (use `noindex` for that), and is no protection for secrets. Don't combine the two: if a page is blocked in `robots.txt`, the crawler never sees its `noindex`.
 - **Structured data** (JSON-LD, schema.org) for prices, ratings, events.
@@ -89,7 +89,7 @@ The rest is having something worth finding. Anyone who promises "number one in t
 
 ## Dividing it up
 
-**Monorepo**: apps and shared components in one repository, with a tool that builds only what's affected (Nx, Turborepo). First choice.
+**Monorepo**: apps and shared components in one repository, with a tool that builds only what's affected (Nx, Turborepo). This is a good first choice.
 
 **Design system**: buttons, fields, dialogs once, with **design tokens** (colours, spacing as named values), documented in Storybook. Pays off from the second product.
 
@@ -106,7 +106,7 @@ Small programs with access to other people's pages. The parts:
 
 They talk through messages. For the content script, the page is *hostile*: don't trust anything that comes from it.
 
-As a user: an extension with "read and change data on all websites" sees your bank and your mails. Extensions get sold, and the new owner delivers an update. Install few.
+As a user: an extension with "read and change data on all websites" sees your bank and your mails. Extensions get sold, and the new owner delivers an update. So install only a few.
 
 ## Jargon you can now read
 

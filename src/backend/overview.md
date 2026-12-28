@@ -21,7 +21,7 @@ Within the application, nearly always the same steps:
 7. **Store**, in a transaction.
 8. **Answer**, and hand slow things to the background.
 
-The whole in miniature. Middleware is just functions around functions, from the chapter on functional programming:
+Here is the whole thing in miniature. Middleware is just functions around functions, from the chapter on functional programming:
 
 ```rust
 use std::collections::HashMap;

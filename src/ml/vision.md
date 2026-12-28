@@ -63,8 +63,8 @@ Cut the picture into 16×16 pieces, treat each like a word, and put it into a tr
 ## Tasks
 
 - **Classification**: what is it?
-- **Detection**: where, and what? Boxes. **YOLO** in one pass, in real time. **IoU** (area of overlap / total area) measures how well a box fits; **NMS** removes duplicates.
-- **Segmentation**: a class for *each pixel*. **U-Net**: down to understand, and up again to be precise, with bridges between. **SAM**: "cut out what I'm clicking on", for anything.
+- **Detection**: where is something, and what is it? The answer is a set of boxes. **YOLO** does it in one pass, in real time. **IoU** (area of overlap / total area) measures how well a box fits; **NMS** removes duplicates.
+- **Segmentation**: gives a class to *each pixel*. **U-Net**: down to understand, and up again to be precise, with bridges between. **SAM**: "cut out what I'm clicking on", for anything.
 - **Pose, depth, optical flow, OCR, tracking.**
 
 ## CLIP: pictures and text

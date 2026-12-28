@@ -4,7 +4,7 @@ You transfer 100 from A to B: subtract here, add there. What if the power fails 
 
 ## ACID
 
-- **Atomicity**: all or nothing. If something goes wrong, everything is undone.
+- **Atomicity**: either everything happens, or nothing. If something goes wrong, everything is undone.
 - **Consistency**: constraints hold before and after.
 - **Isolation**: transactions running at the same time do not disturb each other. *Ideally.*
 - **Durability**: what is confirmed survives a crash.
@@ -53,7 +53,7 @@ If everything ran in sequence, there would be no problem, and no speed either. S
 **Lost update** is the most frequent one in ordinary programs: read, compute in the application, write back. Solutions:
 
 1. Let the database compute: `SET count = count + 1`.
-2. Lock: `SELECT ... FOR UPDATE`.
+2. Lock the row with `SELECT ... FOR UPDATE`.
 3. Check: `UPDATE ... WHERE id = 5 AND version = 7`. Zero rows changed? Someone was faster, so do it again (**optimistic locking**).
 
 **Write skew** is the trickiest. At least one doctor must be on call. Alice and Bob both are. Both sign off at the same moment, each check sees "two are there, fine", each changes only their own row. Nobody is on call.
@@ -125,8 +125,8 @@ The price: old versions must be cleared away. PostgreSQL has **VACUUM** for this
 ## Practical rules
 
 - Check the constraint in the database if you can (`UNIQUE`, `CHECK`, `EXCLUDE`).
-- E-mail inside a transaction? If it is rolled back, the mail has been sent nevertheless. Write "send mail" into a table in the same transaction, and have a worker send it (**outbox**).
-- A job queue in PostgreSQL: `SELECT ... FOR UPDATE SKIP LOCKED LIMIT 1`. Several workers fetch without getting in each other's way.
+- Do you send an e-mail inside a transaction? If it is rolled back, the mail has been sent nevertheless. Write "send mail" into a table in the same transaction, and have a worker send it (**outbox**).
+- A job queue in PostgreSQL uses `SELECT ... FOR UPDATE SKIP LOCKED LIMIT 1`. Several workers fetch jobs without getting in each other's way.
 
 ## Jargon you can now read
 

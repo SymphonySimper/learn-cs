@@ -19,7 +19,7 @@ A **binary heap** is a complete binary tree in which every parent is ≤ its chi
 - **Push**: append at the end, and swap it upwards while it is smaller than its parent (**sift up**).
 - **Pop**: take the root, move the last item to the top, and swap it downwards with its smaller child (**sift down**).
 
-Both follow one path, so O(log n).
+Both follow one path, so they take O(log n).
 
 ```c
 #include <stdio.h>
@@ -85,7 +85,7 @@ To find the 10 largest of a billion numbers, keep a **min**-heap of size 10. If 
 
 ## Merging k sorted lists
 
-Keep the front of each list in a heap. Take the smallest and refill from its list. O(n log k). External sorting and LSM databases merge their files this way.
+Keep the front of each list in a heap. Take the smallest and refill from its list. This takes O(n log k). External sorting and LSM databases merge their files this way.
 
 ## Median of a stream
 
@@ -97,9 +97,9 @@ Dijkstra's algorithm wants to lower the priority of an item in the middle. You w
 
 ## Variants
 
-- **d-ary heap** with 4 or 8 children: flatter, and children share a cache line. Often faster in practice.
+- **d-ary heap** with 4 or 8 children: flatter, and children share a cache line. This is often faster in practice.
 - **Fibonacci heap**: decrease-key in O(1) amortised. Important in theory, too complicated in practice.
-- **Pairing heap**: simple, and fast in practice.
+- **Pairing heap**: this is simple, and fast in practice.
 - **Timing wheel**: for many timers with limited precision, an array of slots like the face of a clock. Inserting is O(1). Kernels and network libraries use it for millions of timeouts, most of which are cancelled before they fire.
 
 (The "heap" from which `malloc` takes memory has nothing to do with this one.)

@@ -80,7 +80,7 @@ In the middle, a long, narrow **fact table**: one row for each event, with numbe
 
 ## How data gets there
 
-**ETL**: extract, transform, load. Today more often **ELT**: load raw, and transform within the warehouse with SQL (dbt). The raw data remains, and one can change one's mind.
+**ETL** stands for extract, transform, load. Today **ELT** is more common: load the raw data, and transform them within the warehouse with SQL (dbt). The raw data remains, and one can change one's mind.
 
 It is a graph of dependent jobs, run each night by an **orchestrator** (Airflow, Dagster). Rules: each job is **idempotent** (runs twice without harm), works on one period (partition), and checks its results.
 
@@ -89,7 +89,7 @@ It is a graph of dependent jobs, run each night by an **orchestrator** (Airflow,
 In the past, the data lay on the computers that computed. Today it is in an **object store** (S3), cheap and unlimited, and computers are rented when needed: Snowflake, BigQuery. If nobody asks, you pay only for storage.
 
 - **Parquet**: an open column format as a file. With zone maps and compression.
-- **Data lake**: many such files in an object store. Danger: "data swamp".
+- **Data lake**: many such files in an object store. The danger is a "data swamp", where nobody knows what is in it.
 - **Table formats** (Iceberg, Delta Lake): bring transactions, versions and schema changes to these files. The combination is called **lakehouse**.
 - **Arrow**: the same idea for columns in memory, so that programs can exchange data without converting.
 

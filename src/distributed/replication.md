@@ -4,13 +4,13 @@ Keep the same data on several machines. There are three reasons: survive failure
 
 ## One leader
 
-The usual form. One node is the **leader** (primary) and accepts all writes. It sends its log to the **followers** (replicas), which apply it in the same order. Anyone can serve reads.
+This is the usual form. One node is the **leader** (primary) and accepts all writes. It sends its log to the **followers** (replicas), which apply it in the same order. Anyone can serve reads.
 
 **Synchronous**: the leader waits until a follower has it. Nothing gets lost if the leader dies. But if the follower is slow, everything is slow.
 
 **Asynchronous**: the leader confirms at once. Fast. If it dies, the last changes are gone, although they were *confirmed*.
 
-**Semi-synchronous**: one follower synchronous, the others not. A frequent compromise.
+**Semi-synchronous**: one follower synchronous, the others not. This is a frequent compromise.
 
 ## Replication lag
 
@@ -18,7 +18,7 @@ Followers are behind: usually milliseconds, under load minutes. This leads to st
 
 - **You don't see your own change.** You write a comment (leader), the page loads anew (follower), and it is gone. Remedy, **read your writes**: after writing, read from the leader for a while, or send along the log position and wait until the follower has reached it.
 - **Time runs backwards.** First request to a current follower, second to one that is behind. Remedy, **monotonic reads**: always the same follower for a user.
-- **Answer before question**. Remedy: **consistent prefix**.
+- You see the **answer before the question**. The remedy is called **consistent prefix**.
 
 ```rust
 struct Node { applied: usize }
@@ -61,7 +61,7 @@ later:       ("follower 1", Some(2))
 
 ## Failover
 
-The leader is dead. What now?
+The leader is dead. What happens now?
 
 1. **Notice** it (timeout, so guess).
 2. **Choose** the follower that is furthest ahead.
@@ -87,7 +87,7 @@ What to do about them:
 - **Avoid**: each record has one home region.
 - **LWW**: simple, loses data.
 - **Keep both** and let the application or the user decide (as Git does).
-- **CRDTs**: data types that always merge without conflict. Own chapter.
+- **CRDTs**: data types that always merge without conflict. They have a chapter of their own.
 
 If you can, avoid several leaders.
 
@@ -99,7 +99,7 @@ With \\( N \\) copies, \\( W \\) confirmations for writing and \\( R \\) answers
 
 \\[ W + R > N \\]
 
-then the two sets overlap, and at least one of those asked knows the newest value. Usual: N=3, W=2, R=2. One node may be missing, and everything goes on, without failover.
+then the two sets overlap, and at least one of those asked knows the newest value. The usual values are N=3, W=2, R=2. One node may be missing, and everything goes on, without failover.
 
 How a node that was away catches up:
 
@@ -111,7 +111,7 @@ Do not overrate quorums. Even with \\( W+R>N \\), there are cases with outdated 
 
 ## Chain replication
 
-A clever alternative: nodes in a chain. Write at the head, pass it along, confirm at the tail. Read at the tail. Everything there has been stored by all. Simple, strongly consistent, high throughput. A central controller repairs the chain. Used in storage systems.
+A clever alternative puts the nodes in a chain. You write at the head, each node passes it along, and the tail confirms. You read at the tail, because everything there has been stored by all. This is simple and strongly consistent, and has a high throughput. A central controller repairs the chain. It is used in storage systems.
 
 ## Jargon you can now read
 

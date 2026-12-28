@@ -12,7 +12,7 @@ The database gets simpler, and the application more complicated. Everything you 
 
 **Key–value.** This is a huge hash table with `get(key)` and `put(key, value)`. It is very fast and easy to distribute, but you cannot search inside the values. Examples are Redis/Valkey (in memory, with lists, sets and sorted sets), DynamoDB, and etcd (small and strongly consistent, for configuration). Use it for sessions, caches, counters and rate limits.
 
-**Documents.** The value is JSON, and the database can look inside. MongoDB, Firestore, CouchDB. Things that are read together are stored together.
+**Documents.** The value is JSON, and the database can look inside. Examples are MongoDB, Firestore and CouchDB. Things that are read together are stored together.
 
 ```text
 { "_id": 17, "customer": {"name": "Ada", "city": "London"},
@@ -23,13 +23,13 @@ Embed or refer? Embed what belongs to it and stays bounded (lines of an order). 
 
 **Wide column.** Examples are Cassandra, ScyllaDB, HBase and Bigtable. A key has two parts. The **partition key** decides which machine holds the row, and the **clustering key** decides the order of the rows there. This is ideal for "the last 50 messages of chat X". These databases are built on LSM-trees, so they can take in a very large number of writes.
 
-**Graph.** Neo4j. Nodes and edges, for questions over many steps: "friends of friends who know somebody at company X". For two or three steps, SQL with recursion is enough.
+**Graph.** An example is Neo4j. It stores nodes and edges, for questions over many steps: "friends of friends who know somebody at company X". For two or three steps, SQL with recursion is enough.
 
 **Time series.** InfluxDB, Prometheus, TimescaleDB. Values with a time: compressing strongly, summarising old ones, deleting whole periods.
 
 **Vector.** Pgvector, Qdrant and others: nearest neighbours of embeddings.
 
-**Search.** Elasticsearch, OpenSearch: own chapter.
+**Search.** Elasticsearch and OpenSearch have a chapter of their own.
 
 ## Modelling by questions
 
@@ -63,7 +63,7 @@ print(db.everywhere(lambda v: v[0] == "ada"))
 
 The second question, "everything by Ada", needs all machines. If you ask it often, you store each message *a second time*, by user. The double writing, and what happens if one of them fails, is your job.
 
-**Hot partition**: a celebrity's room receives a thousand times as much as others, and all of it lands on one machine. Remedy: split the key (`room#2026-01-14`, or `room#0…9`).
+**Hot partition**: a celebrity's room receives a thousand times as much as others, and all of it lands on one machine. The remedy is to split the key (`room#2026-01-14`, or `room#0…9`).
 
 ## "Schemaless"
 

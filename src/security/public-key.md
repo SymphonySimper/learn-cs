@@ -7,13 +7,13 @@ Symmetric encryption has a chicken-and-egg problem: how do two people who have n
 Some calculations are easy in one direction and practically impossible in the other.
 
 - Multiplying two primes: microseconds. Splitting the product (**factoring**) with 600 digits: no known way.
-- Computing \\( g^x \bmod p \\): fast. Finding \\( x \\) from the result (**discrete logarithm**): no known way.
+- Computing \\( g^x \bmod p \\) is fast. Finding \\( x \\) from the result (**discrete logarithm**): no known way.
 
 No one has *proved* that these are hard. Everything rests on decades of failed attempts by clever people.
 
 ## Diffie–Hellman
 
-Public: a prime \\( p \\) and a number \\( g \\).
+Two numbers are public: a prime \\( p \\) and a number \\( g \\).
 
 1. Alice chooses a secret \\( a \\) and sends \\( A = g^a \bmod p \\).
 2. Bob chooses a secret \\( b \\) and sends \\( B = g^b \bmod p \\).
@@ -38,7 +38,7 @@ True
 
 ## RSA
 
-Rivest, Shamir and Adleman, 1977. Two keys: a public one to lock, a private one to open.
+Rivest, Shamir and Adleman published it in 1977. Two keys: a public one to lock, a private one to open.
 
 1. Choose large primes \\( p, q \\). Let \\( n = pq \\).
 2. Choose \\( e \\) (usually 65537), and compute \\( d \\) with \\( ed \equiv 1 \pmod{(p-1)(q-1)} \\).
@@ -124,7 +124,7 @@ Mathematics protects the *key*. It does not say to whom the key belongs. Solutio
 
 - **Certificate authorities** (TLS).
 - **Trust on first use**, TOFU: SSH asks once, and warns if the key changes.
-- **Comparing in person**: the security number in Signal.
+- **Comparing in person**: you both look at the security number in Signal.
 
 ## Quantum computers
 

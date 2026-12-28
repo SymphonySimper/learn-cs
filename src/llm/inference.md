@@ -7,7 +7,7 @@ A model is trained once and used billions of times. So the question of how to ge
 1. **Prefill**: read the prompt. All tokens in parallel: the GPU has its hands full (*compute-bound*). Determines the **time to first token**.
 2. **Decode**: write, *one token after another*. For each one, all the weights must go past the arithmetic units. Limited by the *memory bandwidth*.
 
-The estimate for one user:
+Here is the estimate for one user:
 
 \\[ \text{tokens per second} \approx \frac{\text{memory bandwidth}}{\text{size of the weights used per token}} \\]
 
@@ -54,7 +54,7 @@ If the weights go past anyway, use them for many users at the same time. 64 user
 
 ## Making it smaller
 
-- **Quantisation**: 16 → 8 → 4 bits per weight. Hardly noticeable at 8, small losses at 4, clearly visible below. (GPTQ, AWQ, GGUF.)
+- **Quantisation**: 16 → 8 → 4 bits per weight. Hardly noticeable at 8, small losses at 4, clearly visible below. (Names you will see are GPTQ, AWQ and GGUF.)
 - **Distillation**: a small model learns from the answers of a large one.
 - **MoE**: only a part of the weights per token.
 
@@ -86,8 +86,8 @@ Checking is faster than writing, since it is parallel. So a small model guesses 
 The model gives probabilities. What do you do with them?
 
 - **Greedy**: always the most likely. Dull, tends to repeat.
-- **Temperature** \\( T \\): divide the logits by it. Below 1 bolder in the familiar, above 1 wilder. 0 = greedy.
-- **Top-p** (nucleus): only from the most likely ones that together make up p%. **Top-k**: only the best k.
+- **Temperature** \\( T \\): divide the logits by it. Below 1, the model keeps more to the likely words. Above 1, it gets wilder. 0 = greedy.
+- **Top-p** (nucleus): only from the most likely ones that together make up p%. **Top-k** chooses only from the best k.
 
 Even with temperature 0, answers aren't always identical: with other batches, floating-point sums are added in a different order.
 
@@ -95,8 +95,8 @@ Even with temperature 0, answers aren't always identical: with other batches, fl
 
 ## Running it yourself
 
-- **Laptop**: llama.cpp, Ollama, LM Studio. What counts is memory: with 4 bits, half a gigabyte per billion weights, plus cache.
-- **Server**: vLLM, SGLang, TensorRT-LLM.
+- **Laptop**: use llama.cpp, Ollama or LM Studio. What counts is memory: with 4 bits, half a gigabyte per billion weights, plus cache.
+- **Server**: use vLLM, SGLang or TensorRT-LLM.
 - **API**: only worth replacing if you have steady high load or strict data protection. An idle GPU also costs money.
 
 **Saving costs**: a small model for easy cases, a large one for difficult ones; use prefix caching; keep prompts short; limit the length of the answer (output tokens usually cost a multiple of input tokens); batch interfaces for what is not urgent.

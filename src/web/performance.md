@@ -20,8 +20,8 @@ In addition **TTFB** (first byte) and **FCP** (first content).
 
 In this order:
 
-1. **Server fast** and near: cache, CDN.
-2. **Main image discoverable early**: in the HTML, not from JavaScript or CSS. `fetchpriority="high"`, and *not* `loading="lazy"`.
+1. Make the **server fast**, and bring it near to the user: use a cache and a CDN.
+2. **Main image discoverable early**: in the HTML, not from JavaScript or CSS. Give it `fetchpriority="high"`, and *not* `loading="lazy"`.
 3. **Images right**: AVIF/WebP, proper size (`srcset`). Images are most of the bytes on most pages.
 4. **CSS small**, scripts `defer`.
 5. **Fonts**: `woff2`, only the needed characters, `font-display: swap`, preload the most important one.
@@ -33,7 +33,7 @@ Hints for the browser: `preconnect` (build the connection already), `preload` (n
 It is about the main thread. A click consists of: waiting until it is free + your handler + rendering.
 
 - **Less JavaScript.** Each KB must not only be loaded but also parsed and run. 200 KB of script are much more expensive than 200 KB of image.
-- **Third parties**: trackers, chat windows, ads. Often the biggest item. Measure without them once.
+- **Third parties**: trackers, chat windows, ads. They are often the biggest item. Measure the page once without them.
 - **Show at once, compute later**: first draw the feedback, then yield, then work.
 - **Split** long tasks, or move them to a worker.
 - **Virtualise** long lists. `content-visibility: auto` skips what is not visible.
@@ -48,9 +48,9 @@ You have 16.7 ms per frame, and the browser needs some of that, so about 10 ms a
 
 ## Measuring
 
-The *Performance* tab: record, act, look. Long tasks have a red corner. The **flame chart** shows from top to bottom who called whom; width is time. Switch on **CPU 4× slowdown** and *Slow 4G*.
+The *Performance* tab: record, act, look. Long tasks have a red corner. The **flame chart** shows from top to bottom who called whom; width is time. Also switch on **CPU 4× slowdown** and *Slow 4G*, to feel what your users feel.
 
-In code:
+You can also measure in code:
 
 ```js
 const slowSum = n => { let s = 0; for (let i = 0; i < n; i++) s += Math.sqrt(i); return s; };
@@ -85,7 +85,7 @@ A page that stays open all day must not grow. The usual leaks: listeners on `win
 
 ## Perceived speed
 
-- Under 100 ms: immediate. Under 1 s: the thought is not interrupted. Over 10 s: gone.
+- Under 100 ms feels immediate. Under 1 s, the thought is not interrupted. After 10 s, the user is gone.
 - **Skeletons** seem faster than a spinner. A spinner that flashes for 50 ms seems slower than none.
 - **Optimistic updates**: show the result right away and take it back on an error.
 - **Preload** when hovering: 200 ms gained as a gift.

@@ -30,13 +30,13 @@ Two ideas:
 - **Term frequency** (TF): a document in which "rust" appears often is more about Rust.
 - **Inverse document frequency** (IDF): rare words say more than common ones. In "the rust book", "the" is worth nearly nothing.
 
-Together **TF-IDF**. The better version, a standard since the 1990s, is **BM25**. It adds *saturation* (the 20th occurrence counts much less than the second) and *length* (one hit in a short text is worth more).
+Multiplied together, they are called **TF-IDF**. The better version, a standard since the 1990s, is **BM25**. It adds *saturation* (the 20th occurrence counts much less than the second) and *length* (one hit in a short text is worth more).
 
 \\[ \text{score}(d, q) = \sum_{t \in q} \log\Big(1 + \frac{N - n_t + 0.5}{n_t + 0.5}\Big) \cdot \frac{f_{t,d}\\,(k_1 + 1)}{f_{t,d} + k_1\\,(1 - b + b\\,|d| / L)} \\]
 
 \\( N \\) documents, \\( n_t \\) of them contain the term \\( t \\), \\( f_{t,d} \\) is how often it is in \\( d \\), \\( L \\) is the average length. Usual: \\( k_1 = 1.2 \\), \\( b = 0.75 \\).
 
-A complete search engine:
+Here is a complete search engine:
 
 ```python
 import math, re

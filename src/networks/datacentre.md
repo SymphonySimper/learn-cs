@@ -18,7 +18,7 @@ The old design was a tree with ever larger and more expensive switches towards t
    servers      servers      servers      servers
 ```
 
-Each server reaches every other in the same number of hops. More capacity? Add another spine. All switches are cheap and of the same kind. The idea is from the telephone network (Charles **Clos**, 1953).
+Each server reaches every other in the same number of hops. Do you need more capacity? Add another spine. All switches are cheap and of the same kind. The idea is from the telephone network (Charles **Clos**, 1953).
 
 **Bisection bandwidth**: cut the network into two halves, and count what fits through the cut. If all servers together can send at full speed, the network is **non-blocking**. If the uplinks are thinner, it is **oversubscribed**, say 3:1.
 
@@ -51,7 +51,7 @@ fn main() {
 8 large flows on 16 paths:  88% chance of a collision
 ```
 
-The birthday paradox again. Networks for training models, where a few enormous flows run at the same time, therefore spread even single *packets* over all paths, and sort them at the receiver.
+This is the birthday paradox again. Networks for training models, where a few enormous flows run at the same time, therefore spread even single *packets* over all paths, and sort them at the receiver.
 
 ## Problems of short distances
 
@@ -60,7 +60,7 @@ The RTT is 10 to 100 µs, instead of 100 ms. That turns some things around.
 - **Incast**: a server asks 500 others, and all answer at the same moment. The buffer of the last switch overflows. A timeout of 200 ms at an RTT of 50 µs is an eternity. Remedies: fine timers, ECN marks (DCTCP), a small random offset.
 - **Tail latency**: if a request asks 100 servers and waits for all, the *slowest* decides. If each has a 1% chance of being slow, then 63% of all requests are slow. Remedy: send a second request to another copy if the first is late (**hedged requests**).
 
-**RDMA**: the network card writes straight into the memory of another computer, without its CPU noticing. 1–2 µs instead of 20–50. It runs over InfiniBand or over Ethernet (**RoCE**), and is standard in supercomputers and in GPU clusters.
+**RDMA**: the network card writes straight into the memory of another computer, without its CPU noticing. This takes 1–2 µs instead of 20–50. It runs over InfiniBand or over Ethernet (**RoCE**), and is standard in supercomputers and in GPU clusters.
 
 ## Software-defined networking
 

@@ -64,7 +64,7 @@ XOR with one byte is really used by malware to hide from `strings`. With 255 att
 
 ## An unknown format
 
-Compare two files that differ in *one* known thing. Look for: a signature, lengths (does a number match the size of the rest?), counters, offsets that point to something, checksums at the end. Little-endian! Then write down your understanding as code: **ImHex** and **Kaitai Struct** turn a description into a parser.
+Compare two files that differ in *one* known thing. Look for: a signature, lengths (does a number match the size of the rest?), counters, offsets that point to something, checksums at the end. Remember that numbers are often little-endian! Then write down your understanding as code: **ImHex** and **Kaitai Struct** turn a description into a parser.
 
 ## An unknown program
 
@@ -99,9 +99,9 @@ The first rule: **don't destroy evidence.** Not even by looking at it.
 3. **Write down** who did what and when (**chain of custody**).
 4. **Timeline**: join all sources by time.
 
-What people overlook:
+People often overlook these:
 
-- **Deleted isn't gone.** Only the entry disappears, and the blocks remain until they're overwritten. **Carving** searches the raw disk for magic bytes. (With SSDs it's different: after TRIM, deleted blocks can usually no longer be read, and the controller erases them at some later time. Usually lost, but not a guarantee.)
+- **Deleted isn't gone.** Only the entry disappears, and the blocks remain until they're overwritten. **Carving** searches the raw disk for magic bytes. (With SSDs it's different: after TRIM, deleted blocks can usually no longer be read, and the controller erases them at some later time. So they are usually lost, but there is no guarantee.)
 - Traces: browser history, `~/.bash_history`, Windows Prefetch and registry, thumbnails of deleted pictures, logs on *other* machines.
 - **Metadata**: photos contain place and camera, and documents their authors.
 - **Memory images** (Volatility): processes, keys, commands that never touched the disk.

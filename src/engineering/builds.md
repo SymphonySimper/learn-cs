@@ -15,7 +15,7 @@ app: main.o util.o
 	cc -c $<
 ```
 
-Out of date = source *newer* than target. Simple, and wrong in some cases: compiler flags changed, clock changed, a forgotten dependency. (And yes, the indentation must be a tab.)
+A target is out of date if its source is *newer*. Simple, and wrong in some cases: compiler flags changed, clock changed, a forgotten dependency. (And yes, the indentation must be a tab.)
 
 Modern ones (Bazel, Buck2, Nix) compare the **hash of all inputs**: sources, flags, compiler. Same hash = same result, so fetch it from the **cache**, even if a *colleague* built it:
 
@@ -61,7 +61,7 @@ Two beautiful properties: changing back costs nothing. And if an intermediate re
 
 ## Packages and versions
 
-**SemVer**: `MAJOR.MINOR.PATCH`. Breaks something / new and compatible / repaired. A promise, not a guarantee. **Hyrum's law**: with enough users, *every* observable behaviour is relied on by somebody.
+**SemVer**: a version is `MAJOR.MINOR.PATCH`. The first number changes if something breaks, the second if something new and compatible is added, the third if something is repaired. It is a promise, not a guarantee. **Hyrum's law**: with enough users, *every* observable behaviour is relied on by somebody.
 
 `^1.4.2` means "≥ 1.4.2, < 2". The **lock file** writes down what was exactly chosen, with hashes. For applications always commit it.
 
@@ -73,7 +73,7 @@ Choosing matching versions for everyone is NP-complete (theory part): in fact, p
 
 - **Language tools**: `rust-toolchain.toml`, `uv`, `.nvmrc`.
 - **Containers**: whole userland in an image. Repeatable once built, but `apt install` in a Dockerfile gives something different next month.
-- **Nix**: every package in its own path, whose hash comes from all its inputs. Several versions side by side, going back is trivial, the same environment for everyone. Steep learning curve.
+- **Nix**: every package in its own path, whose hash comes from all its inputs. Several versions side by side, going back is trivial, the same environment for everyone. But it takes long to learn.
 
 **Cross-compiling**: build for another machine. The compiler is the easy part, and the C libraries of the target are the hard one.
 
@@ -91,11 +91,11 @@ A good order: formatting and lints (seconds) → build → fast tests → slow t
 
 **Continuous delivery**: every green state *could* go live. **Continuous deployment**: it does.
 
-**Artifacts**: build *once*, and carry the same thing through all stages. Not again for each.
+**Artifacts**: build *once*, and carry the same thing through all stages. Do not build it again for each stage.
 
 ## Releases
 
-Version, changelog for *people*, signature. **Feature flags** separate deploying (code is there) from releasing (users see it). A deploy is then something boring, as it should be. Clear away old flags.
+A release needs a version, a changelog written for *people*, and a signature. **Feature flags** separate deploying (code is there) from releasing (users see it). A deploy is then something boring, as it should be. Clear away old flags.
 
 ## Jargon you can now read
 

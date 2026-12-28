@@ -4,7 +4,7 @@ A program ends, and its data is gone. You could write files. But then: two progr
 
 ## The idea
 
-Edgar Codd, 1970. Before that, databases were made of records with pointers to each other, and each program had to know how to move along the pointers. If the structure changed, all programs broke.
+Edgar Codd described this model in 1970. Before that, databases were made of records with pointers to each other, and each program had to know how to move along the pointers. If the structure changed, all programs broke.
 
 Codd's proposal: **show data only as tables, and say *what* you want, not how to find it.** The database itself decides on the way. So indexes can be added, and storage rebuilt, without changing any program (**data independence**).
 
@@ -21,11 +21,11 @@ id | name                   id | title            | author_id | year
 
 ## Keys
 
-- **Primary key**: identifies a row. Unique, never empty.
+- **Primary key**: identifies a row. It is unique and never empty.
 - **Foreign key**: refers to the primary key of another table. `author_id` does. The database *guarantees* that this author exists (**referential integrity**).
 - **Natural key**: something from the world (ISBN, e-mail). **Surrogate key**: an artificial number. Take the artificial one: e-mail addresses change, and supposedly unique things often are not. Put a unique constraint on the natural one in addition.
 
-Relationships are values, not pointers. 1:n by a foreign key on the n side. n:m by a table between them (`book_tags(book_id, tag_id)`).
+Relationships are values, not pointers. 1:n by a foreign key on the n side. n:m needs a table between them (`book_tags(book_id, tag_id)`).
 
 ## Relational algebra
 

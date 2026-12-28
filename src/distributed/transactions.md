@@ -9,7 +9,7 @@ First the question that saves the most work: **does it have to be distributed?**
 A **coordinator** asks the participants:
 
 1. **Prepare**: "Can you?" Each writes everything to its log, holds the locks and answers "yes" (then it *must* be able to do it, even after a crash) or "no".
-2. **Commit**: if all said yes, the coordinator writes the decision into its log and tells everyone. Otherwise *abort*.
+2. **Commit**: if all said yes, the coordinator writes the decision into its log and tells everyone. Otherwise it tells them to *abort*.
 
 ```rust
 #[derive(Clone, Copy, PartialEq, Debug)]
@@ -77,7 +77,7 @@ Order the steps: first those that can fail and are easily undone, then the **poi
 Two ways to steer it:
 
 - **Choreography**: each service reacts to events of the others. No central place, but nobody sees the entire course.
-- **Orchestration**: one coordinator knows the steps. Easier to understand and to watch. **Workflow engines** (Temporal, Step Functions) store each step, and continue after a crash exactly where they were. You write it like ordinary code.
+- **Orchestration**: one coordinator knows the steps. This is easier to understand and to watch. **Workflow engines** (Temporal, Step Functions) store each step, and continue after a crash exactly where they were. You write it like ordinary code.
 
 ## The double-write problem
 
@@ -131,7 +131,7 @@ A different idea (FaunaDB): first agree on the *order* of all transactions, by c
 
 ## How to choose
 
-1. One database, one transaction.
+1. First choice: one database, one transaction.
 2. Distributed SQL, if it really does not fit.
 3. Outbox + idempotent receivers, between services.
 4. Saga with a workflow engine, for processes of several steps.

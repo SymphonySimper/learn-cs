@@ -11,9 +11,9 @@ vertices -> [vertex shader] -> assemble triangles -> clip, divide by w, cull
 
 Those in brackets are your programs, and the rest is fixed hardware.
 
-- **Vertex shader**: once per corner. Input: position, normal, UV. Output: position in clip space, and whatever is to be interpolated.
+- **Vertex shader**: runs once per corner. Its input is position, normal and UV. Output: position in clip space, and whatever is to be interpolated.
 - **Rasteriser**: which pixels? Interpolates with correct perspective.
-- **Fragment shader**: once per covered pixel. Output: colour.
+- **Fragment shader**: runs once per covered pixel. Its output is a colour.
 - **Early z**: if the depth is already worse, the fragment shader isn't run at all. So draw opaque things from *front to back*.
 - **Blending**: mix with what is already there. Order matters.
 
@@ -106,7 +106,7 @@ fn main() {
 
 ## Finding errors
 
-Black screen, no error message. Usual procedure:
+Often you see only a black screen, and no error message. This is the usual way to find the cause:
 
 1. Switch on the **validation layer**.
 2. **RenderDoc**: record a frame, look at every call, every buffer, every intermediate picture. Indispensable.

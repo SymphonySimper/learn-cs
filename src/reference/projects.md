@@ -54,16 +54,16 @@ The times are for evenings and weekends, and only rough.
 If you want *one* project that goes through the whole book, build a small **chat service like it's 1999, and grow it up**:
 
 1. TCP server in C, everyone sees everything.
-2. The same in Rust, with `epoll` or `tokio`.
+2. Write the same in Rust, with `epoll` or `tokio`.
 3. A protocol of its own, with versions.
 4. History in your own append-only file, then in SQLite, then in Postgres.
-5. Web interface with WebSocket.
+5. Add a web interface with WebSocket.
 6. Registration, sessions, passwords. Then attack it yourself.
-7. End-to-end encryption.
+7. Add end-to-end encryption.
 8. Three servers with a load balancer. What breaks now?
 9. Replicated log with Raft.
 10. Search with your own inverted index.
-11. Metrics, load test, limits. Deployment by code.
+11. Metrics, load test, limits. Deploy it by code.
 12. A bot that summarises, with RAG over the history.
 
 After that, you've touched nearly every part of this book, and you know *why* each piece exists, because you've lived without it.

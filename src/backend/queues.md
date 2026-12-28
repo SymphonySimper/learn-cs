@@ -53,15 +53,15 @@ t= 60 broken  attempt 3
 [('mail', 'done'), ('broken', 'dead'), ('crash', 'done')]
 ```
 
-Everything important is there: **lease** (`locked_until`: if a worker dies, the job becomes free again), **backoff**, a limit on attempts, and a **dead** state that somebody has to look at. In PostgreSQL: `FOR UPDATE SKIP LOCKED`.
+Everything important is there: **lease** (`locked_until`: if a worker dies, the job becomes free again), **backoff**, a limit on attempts, and a **dead** state that somebody has to look at. In PostgreSQL, a worker takes a job with `FOR UPDATE SKIP LOCKED`.
 
 The rule when you write the job: **assume that it runs twice.** The lease may expire while the first worker is still working.
 
 ## Good jobs
 
-- **Small** and restartable. "Send 100,000 mails" is not one job. It is one that creates 100,000.
+- Make jobs **small**, so that they can be restarted. "Send 100,000 mails" is not one job. It is one that creates 100,000.
 - **Pass IDs, not data**: load the current state when running. (Except when the state *of that time* matters.)
-- **Time limit** for each.
+- Give each job a **time limit**.
 - **Fairness**: one customer with a million jobs must not block all others. Queues per customer, taken in turn.
 - **Priorities**: few, in separate queues with their own workers.
 
@@ -70,7 +70,7 @@ What to watch: the **age of the oldest waiting job** (better than the number), e
 ## Commands and events
 
 - **Command**: "send mail 17". Addressed to one, may be refused.
-- **Event**: "order 17 was paid". A fact in the past. The sender does not know who is listening.
+- **Event**: "order 17 was paid". It is a fact about the past. The sender does not know who is listening.
 
 With events, you can add new receivers without touching the sender. That is their charm. And their danger: *nobody* can say any more what all happens when an order is paid. The process exists only in the heads. Follow with trace IDs, keep a catalogue of events, and use orchestration where the *process* is the matter.
 
@@ -83,7 +83,7 @@ How much goes into the event?
 
 - **Order**: "deleted" before "created". Version numbers, and ignore older ones.
 - **Loops**: A reacts to B, B reacts to A.
-- **Errors far away**: the sender believes everything is fine. Monitoring at the receiver.
+- **Errors far away**: the sender believes everything is fine. So the receiver must be monitored.
 - **Eventually consistent for the user**: "I have paid, but it says open". Show intermediate states.
 - **Replay**: if you run old events through again, no mails should be sent.
 

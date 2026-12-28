@@ -65,7 +65,7 @@ int main(void) {
 3 4 3, read 4 zero bytes, first is 0
 ```
 
-"Too many open files" means that this table is full. Usually somebody forgot to `close`.
+"Too many open files" means that this table is full. Usually the program forgot to `close` its files.
 
 Linux goes further: `/proc` and `/sys` show the kernel's own state as files. Tools such as `ps` and `top` only read `/proc`.
 

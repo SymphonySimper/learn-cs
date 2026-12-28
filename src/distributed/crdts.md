@@ -84,7 +84,7 @@ The cost was long the metadata: 16 bytes and more per character. By storing runs
 
 Cloud applications: your data is at the provider. If the network is gone, or the company, so is your work. **Local-first** (Ink & Switch, 2019) turns this around: the *local* copy is the real one, and the server is just one more participant that happens to be always on.
 
-- Immediately responsive: no waiting for the network.
+- It responds immediately, because nobody waits for the network.
 - Works offline.
 - Still there if the provider gives up.
 
@@ -94,7 +94,7 @@ A practical middle way for many applications: a **sync engine** with a server as
 
 ## Gossip
 
-How do changes spread without a centre? Like a rumour: each node regularly tells some random others what it knows. After about \\( \log n \\) rounds, everyone knows it. No single point of failure. Cassandra, Consul (**SWIM**) and others use it to keep track of who is alive.
+How do changes spread without a centre? Like a rumour: each node regularly tells some random others what it knows. After about \\( \log n \\) rounds, everyone knows it. There is no single point of failure. Cassandra, Consul (**SWIM**) and others use it to keep track of who is alive.
 
 ```rust
 fn main() {

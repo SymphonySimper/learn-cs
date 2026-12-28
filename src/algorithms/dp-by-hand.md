@@ -23,7 +23,7 @@ You stand on step 5. You came either from step 4 (one step) or from step 3 (two)
 ways(5) = ways(4) + ways(3) = 5 + 3 = 8
 ```
 
-And generally `ways(n) = ways(n-1) + ways(n-2)`. You've turned a large question into two smaller ones *of the same kind*. That's half of dynamic programming.
+And in general, `ways(n) = ways(n-1) + ways(n-2)`. You've turned a large question into two smaller ones *of the same kind*. That's half of dynamic programming.
 
 ## The trap
 
@@ -114,7 +114,7 @@ Answer: 12 (houses 1, 3, 5). Notice what `best(3)` means *in words*: "the most I
 
 A robot goes from the top left to the bottom right, only right or down. `#` is blocked. How many ways?
 
-Last move: it came from the left or from above. So each cell = left + above.
+Last move: it came from the left or from above. So each cell is the left one plus the one above.
 
 ```c
 #include <stdio.h>
@@ -194,7 +194,7 @@ For every DP problem, on paper, in this order:
 2. **What does `f(…)` mean, as a sentence?** The parameters are everything the answer depends on.
 3. **How does it follow from smaller ones?** Usually `max`, `min` or `+` over the possible decisions.
 4. **What's the smallest case**, known without calculating?
-5. Write the recursion, *test it with small numbers*, then add the notebook. Only then, if at all, the table.
+5. Write the recursion, *test it with small numbers*, then add the notebook. Only then, and only if you need it, write the table.
 
 How do you recognise DP? "How many ways", "the largest / smallest / longest …", decisions one after another, and trying everything would be exponential.
 

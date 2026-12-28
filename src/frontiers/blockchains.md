@@ -17,8 +17,8 @@ You know every one of them:
 - **Signatures**: only the owner can spend.
 - **Hash chain**: each block contains the hash of the previous one. Anyone who changes something old must recalculate everything after it.
 - **Merkle tree**: prove that a transaction is in the block with few hashes.
-- **Peer-to-peer gossip**: spreading.
-- **Proof of work**: find a number so that the hash of the block begins with many zeros. Pure trying out. Difficult to find, trivial to check.
+- **Peer-to-peer gossip**: spreads the news from node to node.
+- **Proof of work**: find a number so that the hash of the block begins with many zeros. You can only find it by trying. Difficult to find, trivial to check.
 
 ```python
 import hashlib, json, random
@@ -69,13 +69,13 @@ attacker 45%: {1: '67.0%', 3: '44.8%', 6: '24.8%'}
 
 ## Proof of stake
 
-Instead of electricity, a deposit. To propose or confirm blocks, you deposit coins, and you lose them if it is proven that you cheated (**slashing**). Ethereum switched in 2022: energy −99.95%. Closer to classical Byzantine consensus, with real finality. Criticism: the rich get richer.
+Instead of electricity, you risk a deposit. To propose or confirm blocks, you deposit coins, and you lose them if it is proven that you cheated (**slashing**). Ethereum switched in 2022: energy −99.95%. Closer to classical Byzantine consensus, with real finality. Criticism: the rich get richer.
 
 ## Smart contracts
 
 Programs in the chain which everyone executes identically (**EVM**, language Solidity). Because everyone executes everything, every operation costs **gas**, which also solves the halting problem in practice: no gas, stop.
 
-What's special for programmers: the code is public, *unchangeable*, and directly holds money. The most expensive bug bounty in the world.
+What's special for programmers: the code is public, *unchangeable*, and directly holds money. So it is the most expensive bug bounty in the world.
 
 - **Reentrancy**: a contract pays out *before* it reduces the balance. The recipient's program calls again right away. The DAO, 2016: 60 million dollars.
 - **Oracles**: the chain knows nothing about the outside. Somebody has to tell it, and *that* one must be trusted.

@@ -99,7 +99,7 @@ It works in place and is kind to caches. Its weakness: if the pivot is always th
 
 The bound applies only to sorting by comparisons. If keys are small integers, you can count:
 
-- **Counting sort**: count how often each value occurs. O(n + range).
+- **Counting sort**: count how often each value occurs. This takes O(n + range).
 - **Radix sort**: sort by the last digit, then stably by the one before, and so on. For 32-bit numbers with a digit of 8 bits, 4 passes are enough. For large arrays of integers it is often the fastest of all. GPUs use it.
 - **Bucket sort**: distribute into ranges, and sort each.
 
@@ -113,7 +113,7 @@ The bound applies only to sorting by comparisons. If keys are small integers, yo
 
 ## Selection: the k-th smallest
 
-To find the median, you need not sort. **Quickselect**: partition as in quicksort, then continue only in the side that contains position k. n + n/2 + n/4 + … = O(n) on average. `nth_element` in C++ and `select_nth_unstable` in Rust do this.
+To find the median, you need not sort. **Quickselect**: partition as in quicksort, then continue only in the side that contains position k. This takes n + n/2 + n/4 + … = O(n) on average. `nth_element` in C++ and `select_nth_unstable` in Rust do this.
 
 For the **top k** out of a stream too large to keep, use a heap of size k ([heaps](heaps.md)).
 

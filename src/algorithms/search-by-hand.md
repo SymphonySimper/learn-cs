@@ -38,7 +38,7 @@ E      none                 F
 F      none                 empty: done
 ```
 
-Order: A B C D E F. Distances: B and C 1, D and E 2, F 3. **BFS finds the shortest way**, counted in doors, because it finishes everything near before it touches anything farther.
+The order is A B C D E F. Distances: B and C 1, D and E 2, F 3. **BFS finds the shortest way**, counted in doors, because it finishes everything near before it touches anything farther.
 
 ## Depth first: the maze
 
@@ -48,9 +48,9 @@ The other way: go on as long as you can. In a dead end, go back to the last room
 A → B → D → F → E → C    (from C: A and E are seen, dead end, all the way back)
 ```
 
-Order: A B D F E C. There's no shortest way here. C is right beside A, and we reached it last. In return, DFS needs only a few lines, since the *call stack* remembers the way back.
+The order is A B D F E C. There's no shortest way here. C is right beside A, and we reached it last. In return, DFS needs only a few lines, since the *call stack* remembers the way back.
 
-Both in one program:
+Here are both in one program:
 
 ```c
 #include <stdio.h>
@@ -116,7 +116,7 @@ Compare them: the only real difference is *which waiting room comes next*. The o
 
 ## A classic: counting islands
 
-A map of water `.` and land `#`. How many islands are there? Land that touches up, down, left or right belongs together.
+Here is a map of water `.` and land `#`. How many islands are there? Land that touches up, down, left or right belongs together.
 
 Where's the graph? *Each piece of land is a node, and neighbours are connected.* You needn't build it; you can calculate the neighbours.
 

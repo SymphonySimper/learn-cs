@@ -88,7 +88,7 @@ Caller and callee must agree on where arguments go. That agreement is a **callin
 
 - integer and pointer arguments: `rdi`, `rsi`, `rdx`, `rcx`, `r8`, `r9`, then the stack;
 - floating point arguments: `xmm0` to `xmm7`;
-- return value: `rax`, or `xmm0`;
+- the return value is in `rax`, or in `xmm0`;
 - a function must restore `rbx`, `rbp` and `r12`–`r15` if it uses them (**callee-saved**). All others may be destroyed by a call (**caller-saved**).
 
 An **API** is an agreement in source code. An **ABI** is an agreement between compiled code. If a library adds a field in the middle of a struct, old source still compiles, but old *binaries* read the wrong offsets: "this breaks the ABI".

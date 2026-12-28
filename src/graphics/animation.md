@@ -83,7 +83,7 @@ Weakness: when twisting, the wrist collapses like a sweet wrapper, since matrice
 - **Crossfade**: from walking to running, in 0.2 s. Interpolate positions linearly, and rotations with quaternions.
 - **Blend tree**: walk and run mixed by speed. The feet must be in step.
 - **Layers**: legs run while the upper body waves.
-- **Additive**: breathing on top of everything.
+- **Additive**: a movement such as breathing is added on top of everything else.
 - **State machine**: standing → jumping → falling → landing, with conditions.
 - **Root motion**: the movement in the animation moves the character, so the feet do not slide.
 - **Motion matching**: no state machine, but at each moment search a large database of recordings for the piece that best fits pose and desired direction.
@@ -132,7 +132,7 @@ fn main() {
 - **Procedural**: calculated legs of a spider, hair, cloth, ragdoll. The physics part.
 - **Learned**: networks that generate movement from a few inputs, or controllers for simulated bodies trained by reinforcement learning.
 
-**Particles**: thousands of points with position, velocity, age, on the GPU. Fire, sparks, rain. Each one simple, together convincing.
+**Particles**: thousands of points on the GPU, each with a position, a velocity and an age. They are used for fire, sparks and rain. Each one is simple, but together they look convincing.
 
 **Compression**: a character with 100 bones at 30 pictures/s × hours. Leave out keys that the curve hits anyway, quantise rotations to 48 bits.
 

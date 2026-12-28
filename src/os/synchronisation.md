@@ -114,7 +114,7 @@ This is the **bounded buffer**, or producer–consumer queue, the most useful st
 
 ## Other tools
 
-**Semaphore**: a counter. `wait` takes one away and blocks at zero, `post` adds one. It limits how many may do something at the same time, for example "at most 10 downloads".
+A **semaphore** is a counter. `wait` takes one away and blocks at zero, `post` adds one. It limits how many may do something at the same time, for example "at most 10 downloads".
 
 **Read–write lock**: many readers *or* one writer. It helps only if reads are frequent *and* long. For short ones, updating the reader count is itself the bottleneck.
 
@@ -128,7 +128,7 @@ This is the **bounded buffer**, or producer–consumer queue, the most useful st
 
 ## The best synchronisation is none
 
-In order of preference:
+Choose in this order, with the best first:
 
 1. **Do not share.** Give each thread its own part, and combine at the end.
 2. **Share only what never changes.** Immutable data needs no lock.

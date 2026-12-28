@@ -24,7 +24,7 @@ A database gets a bit slower. Each request occupies a thread for longer. Threads
 
 Against this:
 
-**Timeouts, everywhere.** No limit means "for ever". Good value: a little above the 99.9th percentile. Pass on **deadlines**.
+**Timeouts, everywhere.** No limit means "for ever". A good value is a little above the 99.9th percentile. Pass on **deadlines**.
 
 **Retries, limited.** Exponential, with jitter, a budget (10%), at only *one* layer, only for idempotent requests.
 
@@ -86,7 +86,7 @@ t=13 ok               Closed
 
 **Backpressure.** Limit each queue. An unlimited queue is a memory leak with a delay.
 
-**LIFO under overload**: who has been waiting longest has probably already left. Serve the newest first.
+**LIFO under overload**: the client who has been waiting longest has probably already left. So serve the newest first.
 
 ## Degrade instead of failing
 
@@ -109,7 +109,7 @@ One region of a cloud provider has several data centres (**zones**). Spread acro
 | **Warm standby** (active–passive) | small copy runs, is enlarged | seconds | minutes | 1.3–2× |
 | **Active–active** | all regions serve users | none to seconds | almost none | 2× and much complexity |
 
-Why is active–active so hard? Because of *writing*. Between Europe and America lie 80–100 ms. If you wait for the other side with each write, everything gets slow. If you don't wait, the two can contradict each other. The usual way out is a **home region**: each customer belongs to exactly one, where all of their writing happens. Reading is allowed everywhere, slightly behind. It's sharding by place, and at the same time fulfils **data residency** (European data stay in Europe).
+Why is active–active so hard? The problem is *writing*. A message between Europe and America takes 80–100 ms there and back. If you wait for the other side with each write, everything gets slow. If you don't wait, the two can contradict each other. The usual way out is a **home region**: each customer belongs to exactly one, where all of their writing happens. Reading is allowed everywhere, slightly behind. It's sharding by place, and at the same time fulfils **data residency** (European data stay in Europe).
 
 Getting users to the right place: DNS by location (slow to change, because of caches) or **anycast** (one address, many places).
 

@@ -16,7 +16,7 @@ MUL         stack: 1 6
 ADD         stack: 7
 ```
 
-This is a post-order walk through the tree: operands first, then the operator. Easy to generate. The JVM, Python and WebAssembly work this way.
+This is a post-order walk through the tree: operands first, then the operator. This code is easy to generate. The JVM, Python and WebAssembly work this way.
 
 **Register machines** name the slots: `ADD r1, r2, r3`. Fewer but larger instructions, and usually somewhat faster. Lua and Android's old Dalvik work this way.
 

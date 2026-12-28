@@ -18,24 +18,24 @@ Three **anomalies**:
 - **Insert**: a new item without an order cannot be stored.
 - **Delete**: if Bob's only order is deleted, we no longer know that he exists.
 
-The cause is always the same: a fact is stored in more than one place. The cure: **every fact in exactly one place.**
+The cause is always the same: a fact is stored in more than one place. The cure is **every fact in exactly one place.**
 
 ## Functional dependencies
 
-\\( A \to B \\): if you know A, you know B. Here: customer → city, item → price, order → customer, item.
+\\( A \to B \\): if you know A, you know B. Here we have: customer → city, item → price, order → customer, item.
 
 A **key** determines all columns. Now the rule is short:
 
 > Every column depends on **the key, the whole key, and nothing but the key.**
 
-- **1NF**: one value per field. No `"tea,cup"`, no columns `phone1, phone2, phone3`.
-- **2NF**: on the *whole* key. In `(order, item) → quantity, item_name`, the name depends only on the item.
-- **3NF**: on *nothing but* the key. `order → customer → city`: the city depends on the customer.
+- **1NF**: there is one value per field. So no `"tea,cup"`, and no columns `phone1, phone2, phone3`.
+- **2NF**: each column depends on the *whole* key. In `(order, item) → quantity, item_name`, the name depends only on the item.
+- **3NF**: each column depends on *nothing but* the key. `order → customer → city`: the city depends on the customer.
 - **BCNF**: the strict version: the left side of each dependency is a key.
 
 (4NF and 5NF concern independent lists in one table. They come rarely.)
 
-The result here: `customers(id, name, city)`, `items(id, name, price)`, `orders(id, customer_id, item_id)`.
+The result here is `customers(id, name, city)`, `items(id, name, price)`, `orders(id, customer_id, item_id)`.
 
 The program finds the closure: what follows from a set of columns?
 
@@ -89,7 +89,7 @@ In this order: normalise, measure, add indexes, and only then denormalise in sin
 
 ## Migrations
 
-The schema changes, while the old and the new version of the program run at the same time. So never in one step. **Expand and contract**:
+The schema changes, while the old and the new version of the program run at the same time. So never change it in one step. The method is called **expand and contract**:
 
 1. Add a new column (may be NULL).
 2. Program writes to both, reads the old.

@@ -13,7 +13,7 @@ Shops, music, videos, news, adverts, "people you may know". Economically, it's o
 
 ### Matrix factorisation
 
-A table of users × items, 99% empty. Assume that a few hidden properties explain everything. Give each user \\( u \\) and each item \\( i \\) a short vector, so that their dot product gives the known values. Learn by gradient descent:
+A table of users × items, 99% empty. Assume that a few hidden properties explain everything. Give each user \\( u \\) and each item \\( i \\) a short vector, so that their dot product gives the known values. These vectors are learned by gradient descent:
 
 ```python
 import random
@@ -53,7 +53,7 @@ Stars are rare. Clicks, viewing time and purchases (**implicit feedback**) are p
 
 ### How large ones do it
 
-100 million items, 100 ms. So a **funnel**:
+100 million items, 100 ms. So the work is done in a **funnel**:
 
 ```text
 100,000,000 ──retrieval──→ 1000 ──ranking──→ 100 ──rules──→ 10
@@ -68,7 +68,7 @@ Stars are rare. Clicks, viewing time and purchases (**implicit feedback**) are p
 ### What it does to people
 
 - **Feedback loop**: you train on what you've shown. Popular things get more popular. So always mix in something random.
-- **What's optimised is what you get.** Clicks → clickbait. Viewing time → outrage. Better: ask afterwards whether it was worth it; count "saved" and "came back".
+- **What's optimised is what you get.** If you optimise clicks, you get clickbait. If you optimise viewing time, you get outrage. It is better to ask people afterwards whether it was worth it, and to count "saved" and "came back".
 - Explain ("because you …"), and let people correct it.
 
 ## Graphs
@@ -83,7 +83,7 @@ Degree, PageRank, number of common neighbours, triangles, communities (**Louvain
 
 ### Graph neural networks
 
-One idea: **message passing**. Every node collects its neighbours' vectors, combines them with its own, and passes them through a small network. After k rounds, it knows its surroundings up to distance k.
+There is one main idea: **message passing**. Every node collects its neighbours' vectors, combines them with its own, and passes them through a small network. After k rounds, it knows its surroundings up to distance k.
 
 \\[ h_v' = g\Big( W_1 h_v + W_2 \\, \text{mean}\_{u \in N(v)} \\, h_u \Big) \\]
 

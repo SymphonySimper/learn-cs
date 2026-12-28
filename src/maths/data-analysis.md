@@ -4,7 +4,7 @@
 
 ## A table with a rule
 
-A **data frame** is a table in memory: named columns, each with one type. In Python: pandas, Polars. In R: built in. It's SQL with other clothes on ([a later chapter](../databases/sql.md)), and you may use whichever you prefer. DuckDB runs SQL directly on CSV files.
+A **data frame** is a table in memory: named columns, each with one type. In Python, pandas and Polars provide it. In R, it is built in. It's SQL with other clothes on ([a later chapter](../databases/sql.md)), and you may use whichever you prefer. DuckDB runs SQL directly on CSV files.
 
 Most trouble disappears if the table is **tidy**: *one row per observation, one column per variable.*
 
@@ -22,7 +22,7 @@ Five operations carry almost everything: **filter** rows, **choose/calculate** c
 
 With every new data set, before any question:
 
-1. *What is one row?* An order? An order line? A day? If you can't say it in one sentence, stop.
+1. *What is one row?* Is it an order, an order line, or a day? If you can't say it in one sentence, stop.
 2. How many rows? How many should there be?
 3. For each column: type, smallest, largest, how many empty, how many different.
 4. Twenty random rows, read with your own eyes. (Not the first twenty, which are often special.)
@@ -87,8 +87,8 @@ This gives the method for "why did the number move?":
 1. **Is it real?** Did the measuring change, are data missing, is it a public holiday? (Very often, that's it.)
 2. **Is it unusual?** Compare with the same weekday in the last eight weeks, not with yesterday.
 3. **Take it apart**: number = visitors × rate × value. Which factor moved?
-4. **Cut** by country, device, version, source, new/old. Is it everywhere, or in one place?
-5. **When exactly?** What happened at that hour? Deployment, campaign, outage?
+4. **Cut** the data by country, device, version, source, and new or old users. Is it everywhere, or in one place?
+5. **When exactly?** What happened at that hour? Was there a deployment, a campaign or an outage?
 
 ## Drawing
 
@@ -131,13 +131,13 @@ Mar         100%   52%               ← each cohort better than the one before
 ```
 
 - **Retention**: who's still there after n days. The total number of users can grow while everyone leaves, as long as advertising brings in new ones.
-- **DAU/MAU**: active daily / monthly. Define "active" honestly.
+- **DAU/MAU**: the number of active users per day or month. Define "active" honestly.
 
 **Vanity metrics** can only rise (registrations ever). Ask of each number: *what would we do differently if it were half as large?* Nothing? Then leave it out.
 
 ## Being repeatable
 
-**Notebooks** mix code, results and text. Good for exploring. The trap: cells run in any order, and the state is what you clicked together. Before showing anybody: *restart and run all*.
+**Notebooks** mix code, results and text. They are good for exploring. The trap: cells run in any order, and the state is what you clicked together. Before showing anybody: *restart and run all*.
 
 Never change the raw data. The path from raw data to chart is a script in Git. Write down the assumptions next to the result: "without test accounts, UTC, until 27 December".
 

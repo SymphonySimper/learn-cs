@@ -74,7 +74,7 @@ store total    plates: empty
 
 Do you see how this comes from the tree? *First the left side, then the right side, then the operation itself.* For each node. This is **bytecode**, and the program that runs it is a **virtual machine**. When Python makes `.pyc` files or Java makes `.class` files, this is what's in them.
 
-Everything so far in one program:
+Here is everything so far in one program:
 
 ```c
 #include <ctype.h>

@@ -47,7 +47,7 @@ int main(void) {
 
 ## Arrays and pointer arithmetic
 
-An array is a run of equal items in memory without gaps. Adding 1 to a pointer moves it by one *item*, not by one byte. By definition:
+An array is a run of equal items in memory without gaps. Adding 1 to a pointer moves it by one *item*, not by one byte. This holds by definition:
 
 ```text
 a[i]  ==  *(a + i)
@@ -140,7 +140,7 @@ len 10, cap 16, last 81
 
 This is the growing array that other languages call `vector`, `Vec`, `ArrayList` or `list`. Doubling the capacity makes each append cheap on average.
 
-The contract of the heap:
+This is the contract of the heap:
 
 - Check `malloc` for `NULL`.
 - Call `free` exactly once for each block, and never use it again afterwards.

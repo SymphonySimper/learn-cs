@@ -16,8 +16,8 @@ Unity and Godot do it like this, with objects as containers.
 
 **Entity–component–system** goes further:
 
-- **Entity**: an ID.
-- **Component**: pure data.
+- **Entity**: only an ID.
+- **Component**: only data, no behaviour.
 - **System**: a function over *all* entities that have certain components.
 
 ```rust
@@ -127,11 +127,11 @@ An entity dies, and its number is given out again. An old reference suddenly poi
 
 ## Other patterns
 
-- **Command**: an action as an object. Gives undo, replay, networking.
+- **Command**: an action is stored as an object. Gives undo, replay, networking.
 - **Event queue**: "enemy died" → sound, points, achievement, without the parts knowing each other.
 - **State machine** for behaviour and menus; **pushdown** (a stack) for "pause over inventory over game".
 - **Object pool**: reuse bullets instead of allocating.
-- **Spatial partition**, from the geometry chapter.
+- **Spatial partition**: described in the geometry chapter.
 - **Data-driven**: values in files, not in code. Designers change them while the game is running (**hot reload**).
 
 **Scripting** (Lua, C#, GDScript, Wasm) for rules, a fast language for the engine.

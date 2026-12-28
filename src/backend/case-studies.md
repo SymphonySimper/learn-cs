@@ -6,7 +6,7 @@ Eight systems you use every day. For each, the *one* difficult point and how it 
 
 **Task.** Show the newest posts of everyone I follow.
 
-*When reading* (pull): fetch the newest from each of 500 followed accounts and merge. Writing cheap, reading expensive.
+*When reading* (pull): fetch the newest from each of 500 followed accounts and merge. Writing is cheap then, but reading is expensive.
 
 *When writing* (push, fan-out): put each post into the list of every follower. Reading is one access. But one post by a star with 100 million followers makes 100 million writes.
 
@@ -71,7 +71,7 @@ The lesson: **work at writing or at reading** can be chosen, for each case.
 
 ## 3. Video streaming
 
-**Task.** Upload one file, a billion people watch.
+**Task.** One person uploads a file, and a billion people watch it.
 
 - Uploading: in pieces, resumable, directly to the object store.
 - **Transcoding**: cut into segments, convert each into 10 qualities × codecs, in parallel. A graph of jobs.
@@ -96,19 +96,19 @@ The lesson: **the difficult part is money**. Bandwidth and storage determine the
 **Task.** 50,000 seats, 2 million people, 10:00 sharp.
 
 - **Waiting room**: a queue in front of everything, at the CDN. It lets in only as many as the shop can stand. That solves 90%.
-- Seat: `available → held (10 min) → sold`, by a conditional `UPDATE ... WHERE state = 'available'`. One transaction in *one* database.
+- A seat goes through these states: `available → held (10 min) → sold`. It changes by a conditional `UPDATE ... WHERE state = 'available'`, in one transaction in *one* database.
 - The seat map may be outdated by seconds; the reservation may not.
 - Payment with an idempotency key; if it comes after the time limit, refund.
 
 ## 6. Payments
 
-**Task.** Never lose money, never book twice.
+**Task.** Never lose money, and never book anything twice.
 
 - **Double-entry bookkeeping**: each movement is two entries whose sum is 0. Entries are *never changed*, only corrected by further ones. The balance is the sum.
-- Everything idempotent.
+- Make everything idempotent.
 - State machine: `created → authorised → captured → settled`, with permitted transitions only.
 - **Reconciliation** each day: compare your own books with the bank's files. Differences *will* occur. The system must find them.
-- Consistency before availability.
+- Choose consistency before availability.
 
 ## 7. Collaborative editor
 

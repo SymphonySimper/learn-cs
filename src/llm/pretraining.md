@@ -74,13 +74,13 @@ You cannot try things out at full size. So everything is tested in small, and ex
 
 ## What comes out
 
-A **base model**. It *continues* text, and doesn't answer questions. "What is the capital of France?" may be followed by "What is the capital of Germany?", since it looks like a quiz sheet. It can do a great deal, but you have to phrase the question as the beginning of a text whose continuation is the answer. The next chapter makes an assistant out of it.
+What you have now is a **base model**. It *continues* text, and doesn't answer questions. "What is the capital of France?" may be followed by "What is the capital of Germany?", since it looks like a quiz sheet. It can do a great deal, but you have to phrase the question as the beginning of a text whose continuation is the answer. The next chapter makes an assistant out of it.
 
-**In-context learning**: give it three examples in the prompt, and it does the fourth. Without any weight changing. That was the surprise about GPT-3.
+**In-context learning**: give it three examples in the prompt, and it does the fourth. No weight changes while it does this. That was the surprise about GPT-3.
 
 ## The other sort of scaling
 
-Since about 2024: instead of a larger model, let it *think longer* when answering. More in the next chapter.
+Since about 2024: instead of a larger model, let it *think longer* when answering. There is more about this in the next chapter.
 
 ## Jargon you can now read
 

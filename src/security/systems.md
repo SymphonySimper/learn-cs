@@ -12,20 +12,20 @@ Somewhere, someday, an attacker gets in. This chapter is about the layer that th
 
 ## Sandboxes
 
-Take away rights from a program *before* it touches untrusted data. On Linux:
+Take away rights from a program *before* it touches untrusted data. On Linux, there are these tools:
 
 - **seccomp**: only certain system calls allowed.
 - **Namespaces**: own view of processes, network, files (containers).
 - **Landlock**: a process restricts its own file access.
 - **Separate user** without rights.
 
-**Privilege separation**: split the program. OpenSSH has a small part with rights and a large one without them that talks to the network. The browser runs each site in its own process, which is not allowed to open any file but must ask the main process.
+**Privilege separation** means to split the program. OpenSSH has a small part with rights and a large one without them that talks to the network. The browser runs each site in its own process, which is not allowed to open any file but must ask the main process.
 
-How strong is the wall? Process < container < gVisor < virtual machine < separate computer. Containers share the kernel, so a hole in the kernel breaks through all of them. For foreign code, use a (micro) VM.
+How strong is the wall? From weak to strong: process < container < gVisor < virtual machine < separate computer. Containers share the kernel, so a hole in the kernel breaks through all of them. For foreign code, use a (micro) VM.
 
 ## From power button to login
 
-What if the attacker changes the operating system itself? A **chain of trust** from the hardware up:
+What if the attacker changes the operating system itself? The answer is a **chain of trust** from the hardware up:
 
 1. **Secure Boot**: the firmware starts only signed boot loaders, these only signed kernels.
 2. **Measured boot**: the **TPM** chip records hashes of everything that was started.
@@ -53,9 +53,9 @@ The theory part gives a limit: whether a program is malicious cannot be decided 
 
 The most frequent serious incident. What decides the outcome:
 
-- **Backups by the 3-2-1 rule**: 3 copies, 2 kinds of media, 1 elsewhere. And one of them **unchangeable**, or offline. Attackers delete backups first.
+- **Backups by the 3-2-1 rule**: 3 copies, 2 kinds of media, 1 elsewhere. One of them should be **unchangeable**, or offline. Attackers delete backups first.
 - **Restoring must be rehearsed.** A backup that has never been restored is a hope.
-- MFA on every remote access.
+- Require MFA on every remote access.
 - Updates for everything that can be reached from the internet, within days.
 
 ## Seeing it
@@ -97,11 +97,11 @@ Ada mistyped once: no alarm. The other address deserves a call at night.
 ## When it happens
 
 1. **Preparation**: who decides, who is called, where is the plan (on paper too).
-2. **Detect** and judge.
+2. **Detect** the attack, and judge how bad it is.
 3. **Contain**: isolate from the network, but do not switch off, since traces are in memory.
 4. **Eradicate**: close the entrance, change *all* keys, set up machines anew instead of "cleaning" them.
 5. **Recover** from clean backups, watch closely.
-6. **Learn**: a written report without blame.
+6. **Learn** from it: write a report without blame.
 
 Be aware of duties to report. In the EU, 72 hours after becoming aware for personal data.
 

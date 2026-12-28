@@ -91,7 +91,7 @@ console.log(await pool([1, 2, 3, 4, 5, 6, 7], 3, async n => { await new Promise(
 
 **Forgotten `await`**: you hold a promise instead of the value, and an error disappears. The linter rule `no-floating-promises` finds it.
 
-**`forEach` with `async`** does not wait. Take `for ... of`, or `Promise.all(list.map(...))`.
+**`forEach` with `async`** does not wait. Use `for ... of` or `Promise.all(list.map(...))` instead.
 
 **Races** do exist, namely *between* two `await`s. The user types "a", then "ab". The answer for "a" comes *after* the one for "ab" and overwrites it:
 
@@ -130,7 +130,7 @@ careful shows: results for ab
 More than 50 ms on the main thread counts as a **long task**. What to do:
 
 1. Do less.
-2. **Split up** and yield in between: `await scheduler.yield()`, or `setTimeout`.
+2. **Split up** the work, and let the browser do other things in between: `await scheduler.yield()`, or `setTimeout`.
 3. A **web worker**: a real second thread, without DOM and without shared memory. Data are copied, or handed over (*transferable*).
 
 `requestAnimationFrame(f)`: call before the next frame. For animations, instead of `setTimeout`. `requestIdleCallback`: if there is nothing else to do.

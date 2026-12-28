@@ -37,7 +37,7 @@ The idea of **microfacets**: a rough surface consists of tiny mirrors. Roughness
 \\[ f_{\text{spec}} = \frac{D \\, G \\, F}{4 (n \cdot l)(n \cdot v)} \\]
 
 - **D**: how many of the tiny mirrors point along \\( h \\)? (GGX)
-- **G**: how many hide each other?
+- **G**: how many of the tiny mirrors hide each other?
 - **F**, **Fresnel**: at a flat angle, *everything* mirrors. Look at a lake: transparent below you, a mirror in the distance.
 
 ```rust
@@ -99,8 +99,8 @@ fn main() {
 
 Artists need only a few knobs:
 
-- **Base colour**.
-- **Metallic**: 0 or 1. *Metals* have no diffuse part, and mirror in colour (gold!). *Non-metals* mirror about 4% without colour.
+- **Base colour**: the colour of the material itself.
+- **Metallic**: is it a metal? The value is 0 or 1. *Metals* have no diffuse part, and mirror in colour (gold!). *Non-metals* mirror about 4% without colour.
 - **Roughness**.
 - **Normal map**: a texture of normals that feigns small bumps without triangles.
 
@@ -108,10 +108,10 @@ Whatever you build with them looks right *in every light*. That is the gain comp
 
 ## Kinds of light
 
-- **Directional**: the sun. Parallel.
+- **Directional**: light such as the sun's. All rays are parallel.
 - **Point**: decreases with \\( 1/r^2 \\).
-- **Spot**: with a cone.
-- **Area**: a window. Soft shadows. Expensive.
+- **Spot**: light in the shape of a cone.
+- **Area**: light from a surface, such as a window. It gives soft shadows, and is expensive.
 - **Image-based** (IBL): a panorama as a light source, prepared by blurring for each roughness. It is what makes metal look real, since metal shows nothing but its surroundings.
 - **Emissive**: glows by itself.
 
@@ -121,16 +121,16 @@ Red wall, and the white floor beside it gets reddish. Without **global illuminat
 
 ## More materials
 
-- **Subsurface scattering**: skin, wax, milk. Light goes in and comes out somewhere else.
+- **Subsurface scattering**: in skin, wax and milk, light goes in and comes out somewhere else.
 - **Transmission**: glass; refraction by Snell's law.
 - **Anisotropic**: brushed metal, hair.
-- **Clear coat**: car paint. **Sheen**: velvet.
+- **Clear coat**: a thin shiny layer, as on car paint. **Sheen**: a soft glow at the edges, as on velvet.
 - **Volumes**: fog, clouds, smoke. Along the ray, light gets swallowed (\\( e^{-\sigma t} \\), Beer–Lambert) and scattered.
 - **Toon**: divide \\( n \cdot l \\) into steps. Not everything has to be realistic.
 
 ## The camera
 
-Calculate in HDR. Then exposure, **tone mapping** (ACES, AgX), gamma. **Bloom**: very bright things shine over their edges, since real lenses do that too.
+Calculate in HDR. Then apply the exposure, **tone mapping** (ACES, AgX) and gamma, in this order. **Bloom** makes very bright things shine over their edges, since real lenses do that too.
 
 ## Jargon you can now read
 

@@ -50,9 +50,9 @@ A **nondeterministic** automaton (NFA) may have several next states for a symbol
 A **regular expression** in the theoretical sense is built from:
 
 - single symbols, `a`;
-- one after another, `ab`;
+- one after another, as in `ab`;
 - either, `a|b`;
-- repetition, zero or more, `a*`.
+- repetition, zero or more times, as in `a*`.
 
 All else (`+`, `?`, `[a-z]`, `{3}`) is shorthand.
 
@@ -115,7 +115,7 @@ Regular languages are as well-behaved as anything in computing:
 ## Where you meet them
 
 - The first step of every compiler, which splits text into words (lexer).
-- `grep`, search and validation.
+- `grep`, and other tools for search and validation.
 - Protocols: TCP is specified as a state machine.
 - User interfaces, game characters, order processing. If your code has several boolean flags that must agree, draw the automaton.
 - Hardware controllers.

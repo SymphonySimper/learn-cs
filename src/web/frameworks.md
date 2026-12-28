@@ -1,6 +1,6 @@
 # Front-end frameworks from the inside
 
-React, Vue, Svelte, Solid, Angular. They all solve the same problem, and there are only about three solutions. If you know those, you can learn each framework in a weekend.
+There are many frameworks: React, Vue, Svelte, Solid, Angular. They all solve the same problem, and there are only about three solutions. If you know those, you can learn each framework in a weekend.
 
 ## The problem
 
@@ -54,13 +54,13 @@ console.log(diff(view({ count: 2, items: ["a", "b"] }), view({ count: 2, items: 
 ]
 ```
 
-Look at the second result. One entry was inserted at the front, and *all* rows are changed, since position is compared with position. If there are input fields inside, the text ends up in the wrong row. That is why lists need a **`key`**: a stable identity from the data. Never the index!
+Look at the second result. One entry was inserted at the front, and *all* rows are changed, since position is compared with position. If there are input fields inside, the text ends up in the wrong row. That is why lists need a **`key`**: a stable identity from the data. Never use the index as the key!
 
 Trade-off: easy to understand, but it computes a lot that did not change. That is why there are `memo` and `useMemo`, which skip work, and the React compiler, which adds them for you.
 
 ## Solution 2: signals (Solid, Vue, Svelte 5, Angular)
 
-State knows who reads it. If it changes, exactly those are updated. No comparison.
+State knows who reads it. If it changes, exactly those are updated. Nothing has to be compared.
 
 ```js
 let running = null;
@@ -129,7 +129,7 @@ And: **compute what can be computed.** `fullName` in its own state besides `firs
 
 ## Effects
 
-An effect connects to the world *outside*: subscribe, set the title, start a timer. It has a cleanup. It is **not** for deriving state from state. "If `a` changes, set `b`" as an effect is nearly always a mistake. Compute `b`, or change both in the event handler.
+An effect connects to the world *outside*: subscribe, set the title, start a timer. It has a cleanup. It is **not** for deriving state from state. "If `a` changes, set `b`" as an effect is nearly always a mistake. Compute `b` directly, or change both in the event handler.
 
 React's rules of hooks (not in conditions, always in the same order) come from its implementation: the state is in a list and is found by *number*.
 

@@ -6,7 +6,7 @@ A picture on the screen is a table of numbers. This chapter is about what the nu
 
 A **pixel** has three values: red, green, blue. A picture of 1920×1080 with 4 bytes per pixel (the fourth is alpha, or unused) is 8 MB. At 60 frames per second that is half a gigabyte per second, just for showing it.
 
-In memory, row after row: `index = y * width + x`. Usually y points *downwards*. Often there is a **stride**: rows are padded to a round length.
+In memory, the picture is stored row after row: `index = y * width + x`. Usually y points *downwards*. Often there is a **stride**: rows are padded to a round length.
 
 ```rust
 struct Image { w: usize, h: usize, data: Vec<[f32; 3]> }
@@ -66,7 +66,7 @@ If you forget it: edges between red and green become dark and muddy, blurs too d
 
 ## Alpha
 
-**Alpha** is coverage: how much of the pixel is covered? "A over B" (Porter and Duff, 1984):
+**Alpha** is coverage: how much of the pixel is covered? This is the formula for "A over B" (Porter and Duff, 1984):
 
 \\[ C = \alpha_A C_A + (1 - \alpha_A)\\, C_B \\]
 
@@ -80,10 +80,10 @@ Order matters: transparent things have to be drawn from back to front.
 
 ## Colour spaces
 
-- **sRGB**: the usual. **Display P3**: a quarter more, on newer screens. **Rec. 2020**: for HDR.
+- **sRGB** is the usual one. **Display P3** has about a quarter more colours, on newer screens. **Rec. 2020** is for HDR.
 - **HSV/HSL**: convenient for colour pickers, but "lightness" there has nothing to do with vision: yellow and blue with the same L look entirely different.
 - **OKLab / OKLCH**: equal distances look equal. For gradients and palettes.
-- **YCbCr**: brightness separate from colour. The eye sees colour details badly, so video stores them at half resolution.
+- **YCbCr** keeps brightness separate from colour. The eye sees colour details badly, so video stores them at half resolution.
 
 **HDR**: values above 1. The sun is a million times brighter than a shadow. Calculate with real values, and compress to the screen at the end (**tone mapping**).
 

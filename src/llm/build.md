@@ -1,6 +1,6 @@
 # Build your own GPT
 
-A complete GPT: automatic differentiation, attention, training, writing. No library. It learns to invent names. The large models work in the same way. They have more layers, longer vectors, more data and a great deal of engineering for speed.
+Here is a complete GPT, with automatic differentiation, attention, training and writing. It uses no library. It learns to invent names. The large models work in the same way. They have more layers, longer vectors, more data and a great deal of engineering for speed.
 
 Read it slowly from top to bottom. Each part comes from an earlier chapter.
 

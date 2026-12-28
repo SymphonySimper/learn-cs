@@ -6,7 +6,7 @@ There is no right answer, only **trade-offs**. A good design is one whose reason
 
 ## The steps
 
-**1. Understand the task.** What must it do (3–5 functions)? What expressly *not*? Who uses it, how many? Reading or writing? How current, how available, how fast? What must *never* happen?
+**1. Understand the task.** What must it do (3–5 functions)? What should it expressly *not* do? Who uses it, and how many are they? Do they mostly read or write? How current must the data be, how available the system, and how fast? What must *never* happen?
 
 **2. Estimate.** Requests per second, storage per year, bandwidth. Is it one machine or a thousand? This decides everything that follows.
 
@@ -76,9 +76,9 @@ fn main() {
 a random code is taken with probability 0.034%
 ```
 
-0.03%: with random codes, just try again if the primary key refuses. Simple, no coordination, not guessable. **Decided.**
+0.03%: with random codes, just try again if the primary key refuses. This is simple, needs no coordination, and cannot be guessed. **Decided.**
 
-**Data.** `links(code PRIMARY KEY, url, created_at)`. The only question: `code → url`. Key–value, so anything would do. PostgreSQL, because we know it.
+**Data.** `links(code PRIMARY KEY, url, created_at)`. There is only one question to answer: `code → url`. That is a key–value lookup, so any database would do. We take PostgreSQL, because we know it.
 
 **Design.**
 
@@ -111,10 +111,10 @@ That is a complete design. Note what is *not* in it: Kafka, microservices, Cassa
 
 ## Mistakes
 
-- Starting with technology instead of with the question.
-- Not calculating. "Millions of users" may mean 5 requests per second.
-- Everything for a scale that never comes.
-- Only the good case. Ask at every arrow: what if this fails or gets slow?
+- They start with a technology instead of with the question.
+- They do not calculate. "Millions of users" may mean 5 requests per second.
+- They build everything for a scale that never comes.
+- They look only at the good case. Ask at every arrow: what if this fails or gets slow?
 - Naming a box ("then Kafka") without being able to say why.
 
 ## Jargon you can now read

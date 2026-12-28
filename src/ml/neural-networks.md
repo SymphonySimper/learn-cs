@@ -24,9 +24,9 @@ The **chain rule**, applied from back to front, gives all of them in *one* pass,
 
 Each operation only needs to know: "if my output counts so much, how much do my inputs count?"
 
-- `c = a + b`: pass on the same to both.
+- `c = a + b`: passes the same value on to both.
 - `c = a * b`: to `a` goes × b, to `b` goes × a.
-- `c = relu(a)`: pass on if a > 0, otherwise 0.
+- `c = relu(a)`: passes the value on if a > 0, otherwise 0.
 
 ```python
 import math, random
@@ -98,7 +98,7 @@ PyTorch, JAX and the others do exactly this, only with whole matrices rather tha
 
 ## In matrices
 
-A layer: \\( a = g(Wx + b) \\). A whole batch: \\( A = g(XW + b) \\). So training is above all **matrix multiplication**, which is precisely what GPUs can do.
+A layer calculates \\( a = g(Wx + b) \\). For a whole batch, it is \\( A = g(XW + b) \\). So training is above all **matrix multiplication**, which is precisely what GPUs can do.
 
 ## In PyTorch
 

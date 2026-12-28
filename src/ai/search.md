@@ -8,7 +8,7 @@ State, possible actions, goal, cost. That's a graph which you don't store but ge
 
 A good **heuristic** often comes from a *simplified problem*: leave out a rule. For the sliding puzzle: if tiles could move through one another, each would need its distance. That never overestimates, so A* finds the optimum.
 
-**Iterative deepening**: depth-first with limit 1, then 2, 3 … It sounds wasteful, but the last level is larger than all the earlier ones together. Memory: next to nothing.
+**Iterative deepening**: depth-first with limit 1, then 2, 3 … It sounds wasteful, but the last level is larger than all the earlier ones together. It needs next to no memory.
 
 ## Constraints
 
@@ -18,7 +18,7 @@ Trying everything is hopeless. Three ideas make it quick:
 
 1. **Propagate**: after every decision, cross out everywhere what is no longer possible.
 2. **Most constrained first** (MRV): take the variable with the fewest options left. If it fails, you want to know *early*.
-3. **Backtrack** at a contradiction.
+3. **Backtrack** when there is a contradiction.
 
 ```python
 puzzle = "8..........36......7..9.2...5...7.......457.....1...3...1....68..85...1..9....4.."
@@ -75,7 +75,7 @@ In practice, you describe the problem and leave the solving to **OR-Tools CP-SAT
 
 ## Optimising
 
-Not just some solution, but the best.
+Now we want not just some solution, but the best.
 
 - **Linear programming**: linear goal, linear conditions. The solution is in a corner of a polyhedron (**simplex**). Millions of variables are possible. Mixtures, transport, networks.
 - **Integer** (MIP): NP-complete, but solvers with **branch and bound** are astonishing: solve it with fractions, which gives a *bound*, divide, and discard branches whose bound is worse than what's already found.

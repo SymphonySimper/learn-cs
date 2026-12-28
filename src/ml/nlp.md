@@ -25,7 +25,7 @@
 
 ## Text as numbers: TF-IDF
 
-The simplest useful representation: a **bag of words**. Count, forget the order. But "the" is everywhere and says nothing. So weight: frequent *in this text* (**TF**), rare *in the others* (**IDF**):
+The simplest useful representation: a **bag of words**. You count the words, and forget their order. But "the" is everywhere and says nothing. So weight: frequent *in this text* (**TF**), rare *in the others* (**IDF**):
 
 \\[ \text{tfidf}(w, d) = \text{tf}(w, d) \cdot \log \frac{N}{\text{df}(w)} \\]
 
@@ -73,7 +73,7 @@ Ada    Lovelace  lived in London
 B-PER  I-PER     O     O  B-LOC
 ```
 
-The classic: a **hidden Markov model** (or CRF). Two questions: how well does the word fit the label, and how well does the label follow the one before? The best *entire sequence* is found by **Viterbi**, dynamic programming:
+The classic method is a **hidden Markov model** (or CRF). It asks two questions: how well does the word fit the label, and how well does the label follow the one before? The best *entire sequence* is found by **Viterbi**, dynamic programming:
 
 ```python
 import math
@@ -113,7 +113,7 @@ a/D man/N saw/V the/D saw/N
 
 ## Judging texts
 
-**Sentiment**: positive or negative? Lists of words ("great" +1) fail at "not great" and "great, broken again". Trained models handle the first, and the second remains difficult.
+**Sentiment**: is a text positive or negative? Lists of words ("great" +1) fail at "not great" and "great, broken again". Trained models handle the first, and the second remains difficult.
 
 **Topic modelling** (LDA): find topics without labels. Today more often: embeddings + clustering + have a language model name the groups.
 
@@ -123,7 +123,7 @@ Rules (1950s) → statistics on parallel texts (1990s) → encoder–decoder wit
 
 ## Speech
 
-**Recognition** (ASR): sound → spectrogram → transformer → text (Whisper). Measured with **word error rate** = edit distance / number of words. Difficult: noise, dialects, several at once (**diarisation**: who speaks when?), proper names. **Synthesis** (TTS): text → spectrogram or audio tokens → waveform.
+**Recognition** (ASR) goes from sound to spectrogram to transformer to text (Whisper). Measured with **word error rate** = edit distance / number of words. Difficult: noise, dialects, several at once (**diarisation**: who speaks when?), proper names. **Synthesis** (TTS): text → spectrogram or audio tokens → waveform.
 
 A voice assistant is a chain: wake word → end of speech → ASR → model → TTS. Answering within 500 ms is only possible by overlapping the steps.
 

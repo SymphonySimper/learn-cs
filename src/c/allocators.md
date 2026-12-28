@@ -128,7 +128,7 @@ The fastest allocation is none. Techniques, in order of usefulness:
 
 **Reuse a buffer.** Clear it and fill it again, instead of making a new one in each round of a loop.
 
-**Arena** (region, bump allocator). Take a large block. Allocating moves a pointer forward. You never free single items. You throw away everything at once:
+An **arena** is also called a region or a bump allocator. Take a large block. Allocating moves a pointer forward. You never free single items. You throw away everything at once:
 
 ```c
 #include <stdio.h>

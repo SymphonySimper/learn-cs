@@ -4,13 +4,13 @@ Two players see the same world, 80 ms apart. By the time you hear of something, 
 
 ## Who is in charge?
 
-**Peer-to-peer**: all talk with all. No server costs, but everybody can cheat, and the slowest brakes.
+**Peer-to-peer**: every player's computer talks to every other. There are no server costs. But everybody can cheat, and the slowest connection holds up the rest.
 
 **Authoritative server**: clients send only *inputs*. The server calculates the world and sends results. "Never trust the client" from the security part applies here in full.
 
 Two basic models of *what* is sent:
 
-**Lockstep**: only inputs. All simulate the same thing **deterministically**. Tiny amounts of data, even with 10,000 units: strategy games. The price: everyone waits for everyone's input, and one difference in a floating-point bit makes the worlds drift apart (**desync**).
+**Lockstep**: only the inputs are sent, and every computer simulates the same thing **deterministically**. This needs tiny amounts of data, even with 10,000 units, so it suits strategy games. The price is that everyone waits for everyone's input. And one difference in a floating-point bit makes the worlds drift apart (**desync**).
 
 **State synchronisation**: the server sends positions. For shooters, role-playing games.
 
@@ -143,7 +143,7 @@ fn main() {
 
 ## Around it
 
-**Matchmaking** by ability (Elo, Glicko, TrueSkill) *and* latency. **Relays** hide IP addresses and get through NATs. A server for each match: one process, started when needed, thrown away afterwards.
+**Matchmaking** chooses opponents by ability (Elo, Glicko, TrueSkill) *and* by latency. **Relays** hide IP addresses and get through NATs. A server for each match: one process, started when needed, thrown away afterwards.
 
 ## Which one?
 

@@ -17,7 +17,7 @@ Half an hour a day beats five hours on Sunday. Choose problems you solve about h
 
 ### 1. Look it up: hash table
 
-*"Are there two numbers that add up to 10?"* Slow: all pairs. Better: walk through once, and for each x ask "have I seen 10 − x?" → O(n). Signal: "seen before", "how often", "a pair that …".
+*"Are there two numbers that add up to 10?"* Slow: all pairs. Better: walk through once, and for each x ask "have I seen 10 − x?" → O(n). You recognise it by words like "seen before", "how often", or "a pair that …".
 
 ### 2. Two pointers
 
@@ -37,11 +37,11 @@ In a *sorted* array: one at the left, one at the right. Sum too small → left o
 
 ### 6. Monotonic stack
 
-*"For each day: how long until it's warmer?"* On the stack lie the days still waiting for an answer. A warm day answers all the colder ones on top. Signal: "the next larger/smaller one".
+*"For each day: how long until it's warmer?"* On the stack lie the days still waiting for an answer. A warm day answers all the colder ones on top. You recognise it by the words "the next larger" or "the next smaller".
 
 ### 7. Binary search on the answer
 
-*"What's the smallest speed at which we finish in time?"* Can you *check* a given speed easily? And if it's enough, is every greater one enough too? Then halve.
+*"What's the smallest speed at which we finish in time?"* Can you *check* a given speed easily? And if it's enough, is every greater one enough too? Then keep halving the range.
 
 ### 8. BFS and DFS
 

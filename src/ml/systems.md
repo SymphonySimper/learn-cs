@@ -29,7 +29,7 @@ Most of the time goes here.
 
 ## Delivery
 
-- **Batch**: calculate everything overnight, and store it in a table. Simplest. Enough surprisingly often.
+- **Batch**: calculate everything overnight, and store it in a table. This is the simplest way, and it is enough surprisingly often.
 - **Online**: per request, in milliseconds.
 - **On the device**: private, offline, no server costs. Small models.
 
@@ -37,7 +37,7 @@ Introduce it as in the back-end part: **shadow** (runs along, nobody sees it) â†
 
 ## Monitoring
 
-The truth often comes late (was the loan repaid? in two years). So watch in the meantime:
+The truth often comes late (was the loan repaid? in two years). So watch other things in the meantime:
 
 - inputs: has the distribution changed (**data drift**)?
 - outputs: does it suddenly say "yes" twice as often?
@@ -70,7 +70,7 @@ week 3: PSI 0.16 watch
 week 4: PSI 1.03 ALARM
 ```
 
-**Retraining**: on a schedule, or on drift. Automated, but with a gate: the new one must be better on fixed tests.
+**Retraining** happens on a schedule, or when drift is found. Automated, but with a gate: the new one must be better on fixed tests.
 
 Beware of **feedback loops**: the model determines which data come into being. If you only grant loans to those whom the model considers good, you'll never learn whether the others would have paid.
 
@@ -97,7 +97,7 @@ The most frequent waste: the GPU waits for data. Look at the utilisation first.
 
 ## Tools
 
-Experiments: MLflow, Weights & Biases. Pipelines: Airflow, Dagster. Models: Hugging Face. Framework: PyTorch, JAX. Begin with a script, a table of results and a cron job. Everything else when it hurts.
+There are tools for each part. Experiments: MLflow, Weights & Biases. Pipelines: Airflow, Dagster. Models: Hugging Face. Frameworks: PyTorch, JAX. Begin with a script, a table of results and a cron job. Add everything else when it hurts.
 
 **Notebooks** are excellent for exploring and bad for production: cells run in any order, so the state is not repeatable. Move finished parts into modules with tests.
 

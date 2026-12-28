@@ -5,8 +5,8 @@ Video is pictures in sequence, and between two pictures hardly anything changes.
 ## Three kinds of picture
 
 - **I** (intra, keyframe): on its own, like a JPEG. Large.
-- **P** (predicted): "like the previous one, except …". About a tenth.
-- **B** (bidirectional): refers to earlier *and later* ones. Smaller still. For this, pictures are stored in a different order from how they are shown.
+- **P** (predicted): "like the previous one, except …". It needs about a tenth of the space.
+- **B** (bidirectional): refers to earlier *and later* ones. It is smaller still. For this, pictures are stored in a different order from how they are shown.
 
 A **GOP** (group of pictures) goes from one I to the next. You can only jump to an I-frame. That is why seeking in a video sometimes lands beside the place. If a packet is lost, the picture smears until the next I.
 
@@ -82,8 +82,8 @@ For each block, the encoder tries several possibilities. It can predict the bloc
 ffmpeg -i in.mov -c:v libx264 -crf 20 -preset slow -c:a aac -b:a 160k -movflags +faststart out.mp4
 ```
 
-- **CRF**: constant *quality* (lower = better; 18–23). Better than a fixed bit rate for files.
-- **Preset**: how long to search. Slow = smaller at the same quality.
+- **CRF** asks for a constant *quality*. A lower number is better, and 18–23 is usual. Better than a fixed bit rate for files.
+- **Preset**: says how long the encoder may search. A slow preset gives a smaller file at the same quality.
 - `faststart` puts the index at the beginning, so that playing begins immediately in the browser.
 - `-c copy` repacks without encoding again: without loss, in seconds.
 

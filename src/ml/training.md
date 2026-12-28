@@ -39,14 +39,14 @@ with residual paths        1.2       1.9       2.9
 
 Four answers, used together today:
 
-1. **Activation**: ReLU rather than sigmoid. Its derivative is 1, not at most 0.25.
+1. **Activation**: use ReLU rather than sigmoid. Its derivative is 1, not at most 0.25.
 2. **Initialisation**: random weights whose spread is exactly such that the signal keeps its strength. For ReLU: \\( \sqrt{2/n} \\) (He). *All zeros* would be fatal: all neurons would then learn the same thing for ever.
 3. **Normalisation**: bring the values back to mean 0 and spread 1 between the layers. **BatchNorm** across the batch (pictures), **LayerNorm** within an example (transformers).
 4. **Residual connections**: \\( y = x + f(x) \\) instead of \\( y = f(x) \\). The layer only needs to learn the *change*, and the gradient has a motorway past everything. ResNet (2015) went from 20 to 152 layers with it. Every large network has it.
 
 ## Optimisers
 
-- **Momentum**: like a ball rolling downhill. Averages the direction over the last steps, damps zigzagging.
+- **Momentum**: the step behaves like a ball rolling downhill. Averages the direction over the last steps, damps zigzagging.
 - **Adam**: additionally its own step size for each weight, according to how large its gradients usually are. Works almost everywhere without tuning. **AdamW** (with correct weight decay) is the standard.
 
 ```python
@@ -81,15 +81,15 @@ for steps in (20, 100):
 
 ## The learning rate
 
-The most important number. Too large: explodes. Too small: takes for ever. Usual: **warm-up** (rise from 0 during the first few percent) and then fall along a cosine. Finding it: raise it from tiny to large over a few hundred steps, and take a bit less than where the loss is falling fastest.
+This is the most important number. If it is too large, the loss explodes. If it is too small, training takes for ever. The usual way is a **warm-up** (rise from 0 during the first few percent) and then a fall along a cosine. To find a good value, raise it from tiny to large over a few hundred steps, and take a bit less than where the loss is falling fastest.
 
 **Batch size**: larger = calmer gradients and better utilisation of the GPU. If you double it, the learning rate can grow too (rule of thumb: linear for SGD, by the root for Adam).
 
 ## Against overfitting
 
-In order of effectiveness:
+These help, with the most effective first:
 
-1. **More data.**
+1. **Get more data.**
 2. **Augmentation**: mirror, crop, recolour pictures. The cat remains a cat.
 3. **Transfer**: start with a *pretrained* network.
 4. **Weight decay.**
@@ -104,11 +104,11 @@ Hardly anybody trains from scratch. Take a network that has seen millions of pic
 
 Karpathy's recipe, shortened:
 
-1. **Look at the data.** With your own eyes, hundreds of examples. Including after the preprocessing.
+1. **Look at the data.** With your own eyes, hundreds of examples. Look at them after the preprocessing too.
 2. **Overfit one single batch.** If the loss doesn't go to 0 on 10 examples, there's a *bug*, and no setting will help.
 3. Check the **initial loss**: with 10 classes, it should be \\( -\ln(1/10) = 2.3 \\).
-4. One change at a time. Fixed random seeds.
-5. Only then regularise.
+4. Change one thing at a time. Fixed random seeds.
+5. Only then add regularisation.
 
 | Symptom | Suspect |
 |---|---|

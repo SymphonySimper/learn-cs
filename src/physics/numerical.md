@@ -41,7 +41,7 @@ fn main() {
 1e-13   1.8e-4
 ```
 
-First better, then worse. The best \\( h \\) lies near \\( \sqrt[3]{\varepsilon} \\). (**Automatic differentiation** from the machine learning part avoids the problem altogether.)
+The result first gets better, and then worse. The best \\( h \\) lies near \\( \sqrt[3]{\varepsilon} \\). (**Automatic differentiation** from the machine learning part avoids the problem altogether.)
 
 ## Three kinds of equation
 
@@ -102,7 +102,7 @@ One million unknowns, but only 5 or 7 entries per row (**sparse**). Gauss elimin
 
 - **Jacobi, Gauss–Seidel**: each cell = mean of its neighbours, repeat. Simple and slow, since information moves only one cell per round.
 - **Conjugate gradients** (CG): much faster, for symmetric positive matrices. Requires only matrix × vector.
-- **Multigrid**: fine errors on the fine grid, coarse ones on a coarse grid. \\( O(n) \\)! The most beautiful idea of the field.
+- **Multigrid**: fine errors on the fine grid, coarse ones on a coarse grid. \\( O(n) \\)! This is the most beautiful idea of the field.
 - **Preconditioning**: reshape the problem first, so that it converges faster.
 
 The **condition number** says how much a small error in the input gets amplified. At \\( 10^{12} \\), of 16 digits only 4 are left, whatever the algorithm.
@@ -124,7 +124,7 @@ What does work: an **ensemble**. Run 50 forecasts with slightly changed starts. 
 ## Trust, but how?
 
 1. A **known solution**: does it come out? (*Manufactured solutions*: choose a solution, and compute the matching right-hand side.)
-2. **Order of convergence**: halve h. Does the error fall by the expected factor? The best test there is.
+2. **Order of convergence**: halve h, and calculate again. Does the error fall by the expected factor? The best test there is.
 3. **Conserved quantities**: mass, energy.
 4. **Symmetry**, limiting cases, units.
 5. Compare with **measurement**, and with data that were *not* used for tuning.

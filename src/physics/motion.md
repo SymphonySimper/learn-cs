@@ -71,7 +71,7 @@ The right energy is 0.5, for ever. The explicit method creates energy out of not
 
 ## Stability
 
-Even the good method fails if the step is too large. For a spring with frequency \\( \omega = \sqrt{k/m} \\), \\( \Delta t < 2/\omega \\) must hold. The **stiffer** the spring, the smaller the step. That is why "a very hard spring" is a bad way of keeping things together. **Implicit** methods (compute with the force at the *end* of the step, which requires solving an equation) are always stable, but swallow energy.
+Even the good method fails if the step is too large. For a spring with frequency \\( \omega = \sqrt{k/m} \\), \\( \Delta t < 2/\omega \\) must hold. The **stiffer** the spring is, the smaller the step must be. That is why "a very hard spring" is a bad way of keeping things together. **Implicit** methods (compute with the force at the *end* of the step, which requires solving an equation) are always stable, but swallow energy.
 
 ## Fixed steps
 
@@ -111,16 +111,16 @@ Without the upper limit of 0.1, you get the **spiral of death**: physics takes t
 
 ## Usual forces
 
-- **Gravity**: \\( F = mg \\). Mass cancels out: everything falls equally fast. On a large scale, \\( G m_1 m_2 / r^2 \\).
+- **Gravity**: \\( F = mg \\). Mass cancels out: everything falls equally fast. On a large scale, the formula is \\( G m_1 m_2 / r^2 \\).
 - **Spring** (Hooke): \\( F = -k(x - x_0) \\). **Damper**: \\( F = -c\\,v \\).
 - **Air resistance**: grows with \\( v^2 \\), so there is a terminal velocity. Simple version: `v *= exp(-c * dt)`, and not `v *= 0.99`, as that depends on the step.
 - **Friction**: static and sliding, at most \\( \mu \\) × the normal force.
 
-**Impulse**: a sudden change of velocity, \\( J = m \Delta v \\). Impacts are treated like that, since the forces would be huge and tiny in time.
+An **impulse** is a sudden change of velocity, \\( J = m \Delta v \\). Impacts are treated like that, since the forces would be huge and tiny in time.
 
 ## What is conserved
 
-**Momentum** \\( \sum m v \\), always, if nothing acts from outside. **Energy**, if nothing rubs. **Angular momentum** as well. These three are your best tests: print them each second, and you find errors that you do not see.
+**Momentum** \\( \sum m v \\) stays the same if nothing acts from outside. So does **angular momentum**. **Energy** stays the same if nothing rubs. These three are your best tests: print them each second, and you find errors that you do not see.
 
 ## Jumping in games
 

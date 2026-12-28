@@ -111,17 +111,17 @@ fn main() {
   |@#+:..   .:++#@@@##+:.    .:+##@|
 ```
 
-Step by step:
+Here it is step by step:
 
-1. **The position as brightness.** Pixels on the left have u near 0 (dark), and those on the right near 1 (bright). A gradient, without anyone having "drawn" one.
+1. **The position as brightness.** Pixels on the left have u near 0 (dark), and those on the right near 1 (bright). You get a gradient, and nobody had to "draw" one.
 2. **Distance decides.** `length` is Pythagoras. The 1.6 makes up for the picture being wider than it's high.
 3. **`smoothstep`** gives a soft transition instead of yes/no. With a *narrow* transition, that's a smooth edge without stairs.
-4. **`fract`** cuts off what's before the decimal point. `u * 4` runs from 0 to 4, `fract` makes of it four times 0 to 1. Every pixel believes that it's in a small picture of its own. Repetition for nothing.
+4. **`fract`** cuts off what's before the decimal point. `u * 4` runs from 0 to 4, `fract` makes of it four times 0 to 1. Every pixel believes that it's in a small picture of its own. So you get the repetition for free.
 5. **Time.** The program outside passes in the time, a different one in each frame. The same formula, and the picture moves.
 
 ## The same in real
 
-In GLSL, the language of OpenGL, no. 2 looks like this. Paste it into shadertoy.com, and it runs on your card:
+In GLSL, the language of OpenGL, number 2 looks like this. Paste it into shadertoy.com, and it runs on your card:
 
 ```glsl
 void mainImage(out vec4 colour, in vec2 pixel) {
@@ -162,7 +162,7 @@ The third kind, the **compute shader**, has nothing to do with pixels. It calcul
 
 ## Why shader code looks so strange
 
-- **Everything between 0 and 1**, or −1 and 1. Then things can be multiplied and mixed without converting.
+- **Keep everything between 0 and 1**, or between −1 and 1. Then things can be multiplied and mixed without converting.
 - **Hardly any `if`.** Pixels are processed in groups that carry out the same instruction. If they go different ways, both ways cost time. So shaders use `step`, `mix` and `clamp` instead.
 - **No `print`.** To see a value, *make it a colour*: `colour = vec4(vec3(d), 1.0)`. This is how professionals debug too.
 - **Short names**: `p` point, `uv` place, `d` distance, `n` normal, `t` time or way along the ray.

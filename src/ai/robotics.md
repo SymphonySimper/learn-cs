@@ -55,11 +55,11 @@ for target in [(1.2, 1.0), (-0.5, 1.5), (3.0, 0.0)]:
 
 ## Control: PID
 
-The most frequently used piece of control engineering in the world. Error \\( e \\) = target − actual:
+The most frequently used piece of control engineering in the world. The error is \\( e \\) = target − actual, and three parts react to it:
 
 \\[ u = K_p\\, e + K_i \int e \\, dt + K_d \frac{de}{dt} \\]
 
-- **P**: the larger the error, the harder. Alone: oscillates, or stops just before the target.
+- **P**: the larger the error is, the harder it pushes. If it is alone, it oscillates, or stops just before the target.
 - **I**: a remaining error adds up until it's gone.
 - **D**: brakes when the target approaches quickly.
 
@@ -93,14 +93,14 @@ PID ___..----=========================================  end 5.01 m, highest 5.1 
 
 P swings for ever. PD settles, but too low: it never overcomes gravity entirely. PID finds the height.
 
-Pitfall: **integral windup**. If the drone is held, I grows to a gigantic value, and when it's released, it shoots off. Limit I.
+There is a pitfall, called **integral windup**. If the drone is held, I grows to a gigantic value, and when it's released, it shoots off. So limit I.
 
 Beyond that: **LQR** (optimal for linear systems), **MPC**: at each moment, calculate the best path for the next second, carry out only the first step, calculate anew. In walking robots and cars.
 
 ## Where am I?
 
 - **Odometry**: count wheel turns. Drifts.
-- **IMU**: acceleration and rotation. Fast, drifts even more.
+- **IMU**: measures acceleration and rotation. It is fast, but drifts even more.
 - **GPS**: absolute, but metres off, and not indoors.
 - **Lidar, camera**: compare with the map.
 
@@ -124,9 +124,9 @@ Perceive → predict (what will the pedestrian do?) → plan → control. 99% is
 
 ## Safety
 
-A program that crashes is annoying. A 100 kg arm that crashes is something else. Emergency stop in *hardware*. Limits on force and speed below the clever part. Watchdog. First simulation, then slow, then with a fence.
+A program that crashes is annoying. A 100 kg arm that crashes is something else. So the emergency stop must be in *hardware*. Limits on force and speed belong below the clever part. Add a watchdog. Test first in simulation, then slowly, then behind a fence.
 
-**ROS 2** is the usual framework: processes (*nodes*) that exchange messages (*topics*), plus ready-made parts for everything mentioned. **Gazebo**, **MuJoCo**, **Isaac** to simulate.
+**ROS 2** is the usual framework: processes (*nodes*) that exchange messages (*topics*), plus ready-made parts for everything mentioned. **Gazebo**, **MuJoCo** and **Isaac** are used to simulate.
 
 ## Jargon you can now read
 

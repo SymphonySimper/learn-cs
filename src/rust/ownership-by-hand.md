@@ -110,7 +110,7 @@ Compare it with a book:
 | `&mut book` | you may write in it | one, and nobody reads meanwhile |
 | `book` | it's yours now | one |
 
-**Many readers or one writer, never both.** That's the whole rule. And for how long? *From the borrowing to the last use* of the arrow. This is what the compiler works out.
+**Many readers or one writer, never both.** That's the whole rule. And how long does this last? *From the borrowing to the last use* of the arrow. This is what the compiler works out.
 
 ## Why one writer only
 
@@ -205,7 +205,7 @@ error[E0106]: missing lifetime specifier
           whether it is borrowed from `a` or `b`
 ```
 
-A fair question: the result is an arrow. To what? If the caller throws `a` away, is the result still good? You answer with a label:
+A fair question: the result is an arrow. What does it point to? If the caller throws `a` away, is the result still good? You answer with a label:
 
 ```rust
 fn longer<'a>(a: &'a str, b: &'a str) -> &'a str {      // the result comes from a or from b
@@ -236,16 +236,16 @@ If you find yourself writing `'a` everywhere, you probably want to *own* the dat
 
 ## When the compiler refuses: the plan
 
-1. **Read the message as a story.** Where was it created? Where lent or given away? Where is it used *later*?
+1. **Read the message as a story.** Where was it created? Where was it lent or given away? Where is it used *later*?
 2. **"moved"?** Does the function really have to own it? If not: `&` in the parameter and in the call.
 3. **"also borrowed"?** Can the *last use* of the arrow come earlier? Can you copy the small value out?
 4. **"does not live long enough"?** Create the owner further out, or return an owned value.
 5. **In a loop over `v`, you want to change `v`?** First collect the positions or new items, then change it afterwards. Or `retain`, `iter_mut`.
-6. **Two `&mut` into the same struct?** Borrow the *fields* one by one, not the whole of it. For a slice: `split_at_mut`, `swap`.
-7. **Still stuck? `.clone()`.** Yes, really. It costs a copy, usually microseconds, and it's correct. Mark it with a comment, and come back when you know more. A clone that works beats an evening of despair.
+6. **Two `&mut` into the same struct?** Borrow the *fields* one by one, not the whole of it. For a slice, use `split_at_mut` or `swap`.
+7. **Are you still stuck? Use `.clone()`.** Yes, really. It costs a copy, usually microseconds, and it's correct. Mark it with a comment, and come back when you know more. A clone that works beats an evening of despair.
 8. **Do several really have to own it?** `Rc` (one thread), `Arc` (several). But first ask whether positions in a `Vec` will do.
 
-Point 5 as an example:
+Here is point 5 as an example:
 
 ```rust
 fn main() {

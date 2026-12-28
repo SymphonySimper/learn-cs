@@ -41,7 +41,7 @@ Well-behaved programs check with `isatty`, as here. That is why `ls` prints colu
 2. **Expand**: variables (`$name`), commands (`$(date)`), patterns (`*.txt` becomes a list of files, which is **globbing**).
 3. **Build** the pipeline and the redirections.
 4. **Find** each program in the directories listed in `PATH`.
-5. **Fork and exec** each one.
+5. **Fork and exec** each command.
 6. **Wait**, and store the exit code of the last in `$?`.
 
 The program never sees the star. It receives finished file names.
@@ -97,7 +97,7 @@ tr -cs 'A-Za-z' '\n' < book.txt | tr 'A-Z' 'a-z' | sort | uniq -c | sort -rn | h
 
 Its weakness is that text has no types. Each program parses again what the last one printed. `jq` for JSON, PowerShell and Nushell pass structured data instead.
 
-Worth knowing well: `grep` (or `rg`), `find` (or `fd`), `sort`, `uniq`, `cut`, `awk`, `sed`, `xargs`, `jq`, `less`, `curl`.
+These tools are worth knowing well: `grep` (or `rg`), `find` (or `fd`), `sort`, `uniq`, `cut`, `awk`, `sed`, `xargs`, `jq`, `less`, `curl`.
 
 ### Regular expressions in practice
 

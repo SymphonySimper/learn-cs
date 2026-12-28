@@ -2,7 +2,7 @@
 
 With locks you can prevent races and create new problems. This chapter covers those, the attempts to do without locks, and the larger question: how should concurrent programs be organised?
 
-First, a distinction. **Concurrency** means *dealing* with many things at once: tasks overlap in time, perhaps on one core. **Parallelism** means *doing* many things at once, on several cores. A single cook with three pans is concurrent. Three cooks are parallel.
+First we need a distinction. **Concurrency** means *dealing* with many things at once: tasks overlap in time, perhaps on one core. **Parallelism** means *doing* many things at once, on several cores. A single cook with three pans is concurrent. Three cooks are parallel.
 
 ## Deadlock
 
@@ -123,7 +123,7 @@ Lock-free does not mean faster. Under contention it retries, and an ordinary loc
 **Message passing.** "Do not communicate by sharing memory; share memory by communicating" is the motto of Go. Each piece of state belongs to one thread, and the others send it messages.
 
 - **CSP** (communicating sequential processes): anonymous processes and named **channels**. Go, Rust channels, Clojure's core.async.
-- **Actors**: each actor has a mailbox and private state, and handles one message at a time. Erlang, Elixir, Akka. Erlang adds supervisors that restart crashed actors: "let it crash".
+- **Actors**: each actor has a mailbox and private state, and handles one message at a time. Erlang, Elixir and Akka work like this. Erlang adds supervisors that restart crashed actors: "let it crash".
 
 Deadlocks are still possible (two actors waiting for each other), but data races are not.
 
@@ -140,7 +140,7 @@ Deadlocks are still possible (two actors waiting for each other), but data races
 | Number | thousands | millions | millions |
 | Downside | weight | **coloured functions**: async ones can only be awaited from async ones | needs a runtime |
 
-**Fork–join and data parallelism.** Split, work, join. `par_iter` in Rayon, OpenMP, GPUs. The right choice for pure computation.
+**Fork–join and data parallelism.** Split the work, let many threads do their part, and join the results. `par_iter` in Rayon, OpenMP and GPUs do this. It is the right choice for pure computation.
 
 **Software transactional memory.** Mark a block as atomic, as in a database. The runtime notices conflicts and retries. Haskell and Clojure have it.
 

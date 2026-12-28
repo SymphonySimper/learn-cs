@@ -91,7 +91,7 @@ If an input changes exactly at the tick, a flip-flop can hang between 0 and 1 fo
 
 ## Memory arrays
 
-Flip-flops are fast and large. For more storage:
+Flip-flops are fast and large. When you need more storage, there are two other kinds:
 
 | Type | One bit is | Speed | Used for |
 |---|---|---|---|

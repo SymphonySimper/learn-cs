@@ -21,7 +21,7 @@ PCIe consists of **lanes**. x4 means four of them, and each generation doubles t
 
 **Polling or interrupts.** How does the CPU learn that something is finished? It can keep asking (**polling**): quick to react, but the CPU is busy. Or the device can send an **interrupt**.
 
-**DMA** (direct memory access). If the CPU had to copy each byte itself, it would do nothing else. Instead, it tells the device "put the data at this address, and call me when you are done". The device writes to memory on its own.
+**DMA** means direct memory access. If the CPU had to copy each byte itself, it would do nothing else. Instead, it tells the device "put the data at this address, and call me when you are done". The device writes to memory on its own.
 
 Since a device with DMA could write anywhere, an **IOMMU** gives devices virtual addresses too. This protects the system against broken or malicious hardware.
 
@@ -101,7 +101,7 @@ Three ideas from earlier chapters are at work here: acquire and release to publi
 
 At ten million packets per second, one interrupt for each would leave no time for work (**interrupt storm**, or livelock). Solutions:
 
-- **Coalescing**: the device collects events and interrupts once for many. More throughput, a little more latency.
+- **Coalescing**: the device collects events and interrupts once for many. This gives more throughput, but a little more latency.
 - **Hybrid** (NAPI in Linux): the first packet interrupts, and then the kernel polls until the ring is empty.
 - **Kernel bypass** (DPDK, SPDK): a program polls the device directly and never enters the kernel. This is for the most extreme needs.
 

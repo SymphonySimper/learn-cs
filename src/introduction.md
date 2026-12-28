@@ -23,7 +23,7 @@ This book builds the model from the bottom up:
 ## What it assumes
 
 - You can already program a little in some language: variables, loops, functions.
-- Nothing else. The maths starts at algebra. The hardware starts at a switch that is on or off.
+- You need to know nothing else. The maths starts at algebra. The hardware starts at a switch that is on or off.
 
 ## What it promises, and what it does not
 

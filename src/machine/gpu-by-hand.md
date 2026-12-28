@@ -14,7 +14,7 @@ fetch the instruction "add" → fetch number 2 → add → store
 
 But the instruction is *the same* each time. And the numbers have nothing to do with one another: whether number 7 is finished before number 3 doesn't matter. Such work is called **data-parallel**. There are two answers to it:
 
-- **SIMD**: the cook gets a wider knife, and cuts eight carrots with one stroke. Still *one* cook.
+- **SIMD**: the cook gets a wider knife, and cuts eight carrots with one stroke. But it is still *one* cook.
 - **GPU**: a thousand helpers, each of whom can do only simple things, and all follow the same recipe.
 
 ## SIMD: the wide knife
@@ -201,7 +201,7 @@ A surprise for beginners is that most GPU programs aren't limited by calculating
 
 ## What people say in forums
 
-- "**It doesn't fit into VRAM**": the model or scene is larger than the card's memory. The commonest limit for AI at home.
+- "**It doesn't fit into VRAM**": the model or scene is larger than the card's memory. This is the commonest limit for AI at home.
 - "**CUDA out of memory**": the same, as an error message.
 - "**CUDA version mismatch**": driver, libraries and program must fit together. The driver has to be at least as new as the program requires.
 - "**GPU utilisation is 30%**": the card is waiting, usually for data from the CPU or disk.

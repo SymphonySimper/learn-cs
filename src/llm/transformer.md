@@ -59,14 +59,14 @@ for i, t in enumerate(tokens):
 
 An ordinary network of two layers for each token separately: go to four times the width, bend, back. Two thirds of the weights are here. It's thought that much of the factual knowledge sits in this place.
 
-**Mixture of experts** (MoE): instead of one such network, for example 64, of which a small **router** chooses 2–8 for each token. Much knowledge, little computation per token. Many of today's large models are built this way.
+**Mixture of experts** (MoE): instead of one such network, for example 64, of which a small **router** chooses 2–8 for each token. So the model knows much, but needs little computation per token. Many of today's large models are built this way.
 
 ## The small parts
 
 - **Norm** (RMSNorm) *before* each part: keeps the values stable.
 - **Residual connections**: the motorway for the gradient.
-- **Activation**: GELU, SwiGLU.
-- **RoPE** for the position.
+- **Activation**: GELU or SwiGLU is used.
+- **RoPE** gives the position.
 
 ## Three families
 
@@ -78,7 +78,7 @@ An ordinary network of two layers for each token separately: go to four times th
 
 Each token with each: doubling the length gives four times the attention. Moreover, for each token keys and values have to be kept in memory. Remedies:
 
-- **Grouped-query attention**: several heads share keys and values. Less memory.
+- **Grouped-query attention**: several heads share keys and values. This needs less memory.
 - **Sliding window, sparse attention**: not all look at all.
 - **FlashAttention**: mathematically the same, but arranged in a way that suits the memory hierarchy.
 

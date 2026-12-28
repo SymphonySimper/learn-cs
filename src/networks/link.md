@@ -14,7 +14,7 @@ To carry several bits at once, change the strength and phase of a wave (**modula
 
 ## Ethernet
 
-An Ethernet **frame**:
+An Ethernet **frame** looks like this:
 
 ```text
 [ destination MAC | source MAC | type | payload 46-1500 bytes | CRC ]

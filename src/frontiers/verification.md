@@ -9,13 +9,13 @@ Tests try out some inputs. A **proof** covers all of them. For most software, th
 3. **SMT-supported**: annotate code with conditions, and a solver proves them.
 4. **Proof assistants**: prove anything, by hand, checked by machine.
 
-Further up: more certainty, more work.
+The further up you go, the more certainty you get, and the more work it is.
 
 ## SAT and SMT
 
 **SAT** (theory part) is NP-complete, and yet modern solvers manage millions of variables. They learn from each dead end (**CDCL**). **SMT** solvers (Z3, cvc5) add numbers, arrays, bit vectors.
 
-The trick for proving "P always holds": ask for an example of **not P**. None? Proven. One found? Your counter-example.
+The trick for proving "P always holds": ask for an example of **not P**. If there is none, P is proven. If one is found, it is your counter-example.
 
 ```python
 def solve(clauses, value=()):
@@ -109,7 +109,7 @@ You get not only "wrong", but the *shortest sequence* leading to it.
 
 ## Proving code
 
-**Hoare logic**: {precondition} program {postcondition}. For loops you need an **invariant**: holds before, is preserved by each pass, and at the end gives what you want. You already know this from the proofs chapter.
+**Hoare logic** writes {precondition} program {postcondition}. For loops you need an **invariant**: holds before, is preserved by each pass, and at the end gives what you want. You already know this from the proofs chapter.
 
 **Dafny, Verus** (for Rust), **Frama-C**: you write the conditions, and an SMT solver does the rest.
 
@@ -124,8 +124,8 @@ fn binary_search(a: &[u64], x: u64) -> (r: Option<usize>)
 ## What has been achieved
 
 - **seL4**: operating system kernel, proven down to the machine code.
-- **CompCert**: C compiler. When researchers fuzzed all compilers, its proven parts were the only ones without wrong-code errors.
-- **HACL\***, **Fiat Crypto**: cryptography in Firefox, Chrome, Linux.
+- **CompCert** is a C compiler. When researchers fuzzed all compilers, its proven parts were the only ones without wrong-code errors.
+- **HACL\*** and **Fiat Crypto** provide cryptography in Firefox, Chrome and Linux.
 - Intel has verified floating-point arithmetic since the Pentium bug (1994, 475 million dollars).
 
 ## What it doesn't do

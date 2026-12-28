@@ -52,10 +52,10 @@ Honest advice, especially for someone who is learning from this book:
 ## Risks
 
 - **Prejudices** from the data, now in application letters and loans.
-- **Fraud and disinformation** at almost no cost.
+- **Fraud and disinformation** cost almost nothing now.
 - **Privacy**: what do you type in, and where does it go? Read the terms.
 - **Copyright**: training and output, unsettled in many countries.
-- **Work**: tasks shift. Which, and how quickly? Honest answer: nobody knows.
+- **Work**: tasks shift. Which ones, and how quickly? Honest answer: nobody knows.
 - **Misuse** for cyberattacks or worse. That is why models are tested before they are published.
 - **Energy**: a query costs little, billions of them a lot; data centres are straining electricity grids.
 - **Concentration**: few companies, few countries.

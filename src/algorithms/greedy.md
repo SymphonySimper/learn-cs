@@ -13,8 +13,8 @@ So a greedy algorithm needs a proof. Tests on a few examples will fool you.
 You have one room and many requests, each with a start and an end. Fit in as many as possible. Which rule is right?
 
 - Earliest start first? One long early meeting blocks everything. Wrong.
-- Shortest first? A short one can overlap two longer ones that would fit together. Wrong.
-- **Earliest end first.** Right.
+- Should the shortest come first? A short one can overlap two longer ones that would fit together. Wrong.
+- **The earliest end first.** This is right.
 
 ```c
 #include <stdio.h>
@@ -43,7 +43,7 @@ int main(void) {
 1-4  5-7  8-11  12-16  (4 meetings)
 ```
 
-**The proof** shows a pattern you can reuse, the **exchange argument**. Take any best solution. Replace its first meeting by the one that ends earliest. That one ends no later, so nothing after it is disturbed, and the count is the same. Repeat for the second, and so on. So the greedy solution is as good as the best.
+**The proof** shows a pattern you can reuse, the **exchange argument**. Take any best solution. Replace its first meeting by the one that ends earliest. That one ends no later, so nothing after it is disturbed, and the count is the same. Repeat this for the second meeting, and so on. So the greedy solution is as good as the best.
 
 ## The two properties
 

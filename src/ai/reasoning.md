@@ -73,7 +73,7 @@ Datalog always terminates and is of great use: analysing programs (CodeQL finds 
 
 ## Kinds of logic
 
-- **Propositional**: only true/false. Decidable, SAT.
+- **Propositional**: knows only true and false. It is decidable, by SAT.
 - **First-order**: "for all", "there exists". Expressive enough for mathematics. Not decidable: a proof is found if there is one, otherwise the search may run for ever.
 - **Description logics**: a decidable middle. Basis for ontologies.
 - **Temporal** (always, eventually) for verification. **Fuzzy**: degrees of truth.
@@ -101,9 +101,9 @@ Together with language models: the graph supplies verifiable facts, and the mode
 
 ## Uncertain knowledge: Bayesian networks
 
-Logic knows only true and false. **Bayesian networks**: a graph of causes with probabilities. "Burglary → alarm ← earthquake". If the alarm sounds, both become more probable. If you hear of the earthquake, the burglary becomes less probable again (**explaining away**).
+Logic knows only true and false. **Bayesian networks**: a graph of causes with probabilities. An example is "burglary → alarm ← earthquake". If the alarm sounds, both become more probable. If you hear of the earthquake, the burglary becomes less probable again (**explaining away**).
 
-And **causality** (Judea Pearl): *seeing* isn't the same as *doing*. Barometer falls → rain. Pushing the needle by hand → no rain. From data alone, you can't get from one to the other; you need an experiment or assumptions in the form of a causal graph.
+And **causality** (Judea Pearl): *seeing* isn't the same as *doing*. If the barometer falls, it will rain. If you push the needle down by hand, it won't. From data alone, you can't get from one to the other; you need an experiment or assumptions in the form of a causal graph.
 
 ```python
 import random

@@ -69,11 +69,11 @@ k-means assumes round groups of similar size. Others:
 
 - **DBSCAN**: groups are dense regions. Any shape, finds outliers, no \\( k \\).
 - **Hierarchical**: always merge the two nearest ones, giving a tree (dendrogram).
-- **Gaussian mixture**: soft membership ("70% A, 30% B"). Trained with **EM**: alternately estimate membership and parameters.
+- **Gaussian mixture**: a point can belong to several groups ("70% A, 30% B"). Trained with **EM**: alternately estimate membership and parameters.
 
 ## Fewer dimensions: PCA
 
-1000 columns, many of which say nearly the same. **Principal component analysis** looks for the directions in which the data vary most, i.e. the eigenvectors of the covariance matrix (linear algebra part). The first 10 often contain 95%.
+1000 columns, many of which say nearly the same. **Principal component analysis** looks for the directions in which the data vary most, i.e. the eigenvectors of the covariance matrix (linear algebra part). The first 10 directions often contain 95% of the variation.
 
 ```python
 import random

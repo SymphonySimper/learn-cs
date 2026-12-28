@@ -62,9 +62,9 @@ fn main() {
 A* visited 24, Dijkstra 80
 ```
 
-In practice:
+In practice, games add a few things:
 
-- **Navmesh** instead of a grid: walkable area as convex polygons. Fewer nodes, free movement within. Then pull the path tight (**funnel algorithm**).
+- **Navmesh** instead of a grid: walkable area as convex polygons. Fewer nodes, free movement within. Then the path is pulled tight like a string (**funnel algorithm**).
 - **Hierarchical**: first rooms, then within the room.
 - **Flow field**: if 1000 units have the *same* goal, run Dijkstra once *from the goal*, and store the direction for each cell.
 - **Jump point search** on even grids: skip symmetrical paths.
@@ -78,7 +78,7 @@ A path is not a movement. **Steering behaviours** (Craig Reynolds): desired velo
 
 ## Deciding
 
-**State machine**: patrol → chase → attack → flee. Clear and good, up to about ten states. Then the arrows get out of control.
+**State machine**: patrol → chase → attack → flee. This is clear and works well, up to about ten states. Then there are too many arrows to follow.
 
 **Behaviour tree**: a tree that is walked through at each decision. **Sequence**: all in order, until one fails. **Selector**: try them in order until one succeeds. Standard in large games, since designers can plug it together.
 
@@ -152,7 +152,7 @@ Rarely for opponents: difficult to steer, expensive to train, and the designer c
 
 - **Tokens**: only two of ten enemies may attack at the same time. The others circle and threaten.
 - The first shot misses on purpose.
-- **Rubber band** in racing. Use it carefully: players notice.
+- **Rubber band** in racing games: drivers who are behind get faster. Use it carefully: players notice.
 
 ## Jargon you can now read
 

@@ -9,7 +9,7 @@ At the entrance to the underground stands a turnstile. It's locked. Put in a coi
 That's a state machine. Complete. It consists of:
 
 - **States**: what it can *be*. Here: *locked*, *unlocked*. It's always in **exactly one** of them.
-- **Events**: what can *happen*. Here: *coin*, *push*.
+- **Events**: what can *happen*. Here there are two: *coin* and *push*.
 - **Transitions**: the rules. "If you're *locked* and a *coin* comes, become *unlocked*."
 - A **start state**: *locked*.
 
@@ -76,7 +76,7 @@ The whole "machine" is the line `next[now][event]`: *where am I, what's happenin
 
 ## What exactly is a state?
 
-A state is **everything you need to know about the past to decide what happens next**. And no more.
+A state is **everything you need to know about the past to decide what happens next**. It holds no more than that.
 
 The turnstile doesn't need to know how many people went through today, or who. Only: *has somebody paid and not yet gone through?* Yes or no, so two states.
 
@@ -118,7 +118,7 @@ Real ones also *do* something at a transition (**action**), and some transitions
  ( cancelled ) ←───────┘
 ```
 
-You can see at a glance: once shipped, it can't be cancelled. No arrow, so not possible.
+You can see at a glance: once shipped, it can't be cancelled. There is no arrow, so it is not possible.
 
 ```c
 #include <stdio.h>
@@ -184,13 +184,13 @@ too late
 
 Notice "pay" a second time in the last case. A double click, or a message that was delivered twice. The machine refuses it without anyone having thought of double clicks: from *paid*, there's no arrow "pay".
 
-A table or a `switch`? They're the same. A table is shorter if there are only transitions, and a `switch` is more pleasant if actions and conditions are involved.
+Should you use a table or a `switch`? They're the same. A table is shorter if there are only transitions, and a `switch` is more pleasant if actions and conditions are involved.
 
 ## Machines that read
 
 Now comes the step to *automata*. So far events were coins and clicks. What if the events are **letters**? Then the machine reads a text, letter by letter, and at the end is in some state. And if we mark some states as "good", it answers a question: **does this text have the right form?**
 
-Question: is this a valid number, such as `42`, `-7` or `3.14`? But not `.5`, `3.` or `4-2`.
+Question: is this a valid number, such as `42`, `-7` or `3.14`? Texts such as `.5`, `3.` or `4-2` should be refused.
 
 What must it remember? Not the digits, but only *what it's in the middle of*:
 
@@ -261,7 +261,7 @@ And you know something from everyday life that's the same again: **regular expre
 
 ## Several arrows at the same time
 
-Does a text end in `ab`? The simplest drawing:
+Does a text end in `ab`? This is the simplest drawing:
 
 ```text
    ↺ a, b
@@ -306,8 +306,8 @@ Are the brackets balanced in `((()))`? Try to draw it. After one opening bracket
 
 **A finite automaton can't count without limit.** It has no paper to write on, only the state it's in. Therefore:
 
-- "Valid number": possible.
-- "Correctly nested brackets", HTML, the source text of a program: *not* possible. And so not with a regular expression either.
+- "Valid number": this is possible.
+- "Correctly nested brackets", HTML, the source text of a program: *not* possible. So a regular expression can't do it either.
 
 Give the machine a stack in addition, and it can do brackets ([grammars](grammars.md)). Give it an endless tape to write on, and it can do *everything* a computer can: a **Turing machine** ([here](computability.md)). So this is a ladder:
 

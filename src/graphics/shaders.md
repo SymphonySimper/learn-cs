@@ -21,8 +21,8 @@ void mainImage(out vec4 colour, in vec2 pixel) {
 
 ## The tools
 
-- `mix(a, b, t)`: linear blending.
-- `smoothstep(a, b, x)`: soft step. `step(a, x)`: hard.
+- `mix(a, b, t)` blends linearly from a to b.
+- `smoothstep(a, b, x)` makes a soft step. `step(a, x)` makes a hard one.
 - `fract(x)`: what is behind the decimal point. Makes *repetition*.
 - `length, dot, normalize, reflect`.
 - `sin`, for everything that swings.
@@ -144,7 +144,7 @@ Free computing on the GPU: `workgroup_size(8, 8)`, reading and writing of buffer
 
 ## Languages
 
-**GLSL** (OpenGL, Shadertoy), **HLSL** (Direct3D), **WGSL** (WebGPU), **MSL** (Metal). Nearly the same with different spelling. **SPIR-V** is the common intermediate form. **Slang** translates into all of them.
+**GLSL** (OpenGL, Shadertoy), **HLSL** (Direct3D), **WGSL** (WebGPU), **MSL** (Metal). They are nearly the same, with different spelling. **SPIR-V** is the common intermediate form. **Slang** translates into all of them.
 
 ## Jargon you can now read
 

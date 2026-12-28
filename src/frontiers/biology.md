@@ -32,7 +32,7 @@ one missing:    MVI  <- everything after it is shifted
 
 ## Comparing: alignment
 
-Which places in two sequences correspond? Letters can be swapped, inserted, lost. That's **edit distance**, i.e. dynamic programming (algorithms part), with biologically sensible costs. *Global*: **Needleman–Wunsch**. *Local* (best matching section): **Smith–Waterman**.
+Which places in two sequences correspond? Letters can be swapped, inserted, lost. That's **edit distance**, i.e. dynamic programming (algorithms part), with biologically sensible costs. **Needleman–Wunsch** compares the sequences as a whole (*global*). **Smith–Waterman** finds the best matching section (*local*).
 
 ```python
 def align(a, b, same=1, other=-1, gap=-2):
@@ -80,7 +80,7 @@ The other way round, too: **design proteins** with diffusion models that never e
 - **Single cells**: which genes are active in each of a million cells? Tables 1,000,000 × 20,000, PCA and UMAP.
 - **Genome-wide studies**: a million tests at the same time. With p < 0.05, you get 50,000 false hits, so the threshold is 5·10⁻⁸.
 - **Medicines**: search billions of molecules on the computer before anything goes to the laboratory.
-- **CRISPR**: *editing* DNA. Search for places with similar text is a string-matching problem with consequences.
+- **CRISPR** is a tool for *editing* DNA. Search for places with similar text is a string-matching problem with consequences.
 - **Neuroscience**: maps of all connections (*connectome*): the fruit fly brain, 140,000 neurons, was completed in 2024.
 - **DNA as storage**: 200 petabytes per gram, thousands of years durable, slow to read and write. With Reed–Solomon against errors.
 

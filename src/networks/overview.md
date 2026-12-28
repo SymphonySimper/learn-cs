@@ -46,7 +46,7 @@ IP is the **narrow waist** of the hourglass: many applications above, many techn
 When a packet travels:
 
 - **Propagation**: distance / speed. In glass, light covers about 200,000 km per second. London to New York and back takes at least 56 ms, and nothing you program can change that.
-- **Transmission**: size / bandwidth. Pushing 1500 bytes onto a line of 100 Mbit/s takes 0.12 ms.
+- **Transmission**: the time is size / bandwidth. Pushing 1500 bytes onto a line of 100 Mbit/s takes 0.12 ms.
 - **Queueing**: waiting in routers behind other packets. This is the part that varies.
 - **Processing**: microseconds.
 
@@ -78,7 +78,7 @@ fn main() {
 
 For small things, ten times the bandwidth helps nearly nothing, and being closer helps a lot. That is why **CDNs** put copies of websites near the users, and why protocols fight to save **round trips** (RTT, round-trip time).
 
-How much data is on its way at any moment? Bandwidth × delay, the **bandwidth-delay product**. At 1 Gbit/s and 100 ms, that is 12.5 MB in flight. It will be important for TCP.
+How much data is on its way at any moment? It is bandwidth × delay, and is called the **bandwidth-delay product**. At 1 Gbit/s and 100 ms, that is 12.5 MB in flight. It will be important for TCP.
 
 ## Who runs the internet?
 

@@ -4,13 +4,13 @@ Where does HTML arise: beforehand, on the server, or in the browser? It is a que
 
 ## Four pure forms
 
-**SSG**, static site generation: once, when building. Files on a CDN. As fast and robust as possible. For everything that is the same for everyone and changes rarely: this book, documentation, blogs.
+**SSG**, static site generation: the pages are made once, when building. They are files on a CDN, which is as fast and robust as possible. Use it for everything that is the same for everyone and changes rarely: this book, documentation, blogs.
 
-**SSR**, server-side rendering: at each request. Always current, can be personal. The server has work each time.
+**SSR**, server-side rendering: the page is made at each request. So it is always current, and can be personal. But the server has work each time.
 
 **CSR / SPA**, client-side rendering, single-page application: the server sends an empty page and a program. This fetches data and builds everything. Feels like an app afterwards, but the beginning is slow: HTML → JS → run → data → *then* something to see. For applications behind a login: drawing programs, mail.
 
-**MPA**, multi-page application: classic. Every click loads a page. With fast servers and view transitions, today better than its reputation.
+**MPA**, multi-page application: this is the classic way, where every click loads a page. With fast servers and view transitions, it is better today than its reputation.
 
 ```js
 // Time until the main content can be seen, in ms.
@@ -86,7 +86,7 @@ Google runs JavaScript, but later and not always completely. Many others (and pr
 
 ## Build tools
 
-**Bundler** (Vite, Rolldown, esbuild, Webpack): follow the imports, put many files into few, remove what is unused (**tree shaking**), shorten names (**minify**), split by page (**code splitting**), put hashes in the names. **Transpile**: new syntax to old. **Source maps** lead from the result back to your code. **HMR** swaps modules during development without a reload.
+**Bundler** (Vite, Rolldown, esbuild, Webpack): follow the imports, put many files into few, remove what is unused (**tree shaking**), shorten names (**minify**), split by page (**code splitting**), put hashes in the names. **Transpile** means to turn new syntax into old. **Source maps** lead from the result back to your code. **HMR** swaps modules during development without a reload.
 
 ## Jargon you can now read
 

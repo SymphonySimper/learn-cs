@@ -53,7 +53,7 @@ The weak link is then the *recovery*. An account is only as safe as "I have forg
 
 HTTP has no memory. There are two approaches:
 
-**Session**: the server stores "session 8f3a… = Ada" and gives the browser only the random number as a cookie. To log out: delete the entry.
+**Session**: the server stores "session 8f3a… = Ada" and gives the browser only the random number as a cookie. To log out, the server deletes the entry.
 
 **Token**, usually a **JWT**: the server signs the data itself and hands it over:
 
@@ -94,7 +94,7 @@ forged
 | Revoke at once | easy | hard: valid until it expires |
 | Contents | hidden | readable by everyone (only signed!) |
 
-For an ordinary web application, take **sessions**. JWTs are for communication between services, with short lifetimes (minutes) and a **refresh token** to get new ones. A well-known hole: libraries that let the *token* dictate the algorithm, and accept `"alg": "none"`. Fix the algorithm on the server.
+For an ordinary web application, take **sessions**. JWTs are for communication between services, with short lifetimes (minutes) and a **refresh token** to get new ones. A well-known hole: libraries that let the *token* dictate the algorithm, and accept `"alg": "none"`. So fix the algorithm on the server.
 
 **Cookie attributes** for a session: `HttpOnly` (JavaScript cannot read it), `Secure` (only over HTTPS), `SameSite=Lax` (not sent along with requests from other sites). And after logging in, always issue a **new** session number (**session fixation**).
 
@@ -110,10 +110,10 @@ For an ordinary web application, take **sessions**. JWTs are for communication b
 5. App    -> calendar API: Authorization: Bearer <access token>
 ```
 
-- Why the detour through the *code*? It passes through the browser's address bar, where others could see it. The token goes directly between servers.
+- Why does it take the detour through the *code*? It passes through the browser's address bar, where others could see it. The token goes directly between servers.
 - **PKCE**: the app sends the hash of a random value in step 1, and the value itself in step 4. A stolen code is useless without it.
 - **OAuth** says what the app may do. **OIDC** adds the **ID token**, which says who you are.
-- **SAML** is the older, XML-based counterpart in companies. **SSO**: one login for everything.
+- **SAML** is the older, XML-based counterpart in companies. **SSO** (single sign-on) means one login for everything.
 
 Check the `redirect_uri` exactly against a list. Most OAuth holes are there.
 
@@ -132,7 +132,7 @@ Models:
 
 Rules: deny by default. Check on the server, at each access. Keep the rules in one place. Write tests with *two* users, in which B tries to reach the data of A.
 
-**Confused deputy**: a program with many rights is made to use them for somebody with few. Example: your server fetches a URL given by the user, and the user gives an internal address. (**SSRF**, in the web chapter.)
+**Confused deputy**: a program with many rights is made to use them for somebody with few. Example: your server fetches a URL given by the user, and the user gives an internal address. (This is **SSRF**, explained in the web chapter.)
 
 Two chapters go deeper: [tokens](tokens.md) (JWT, refreshing, revoking) and [access control at work](access.md) (companies, directories, policies).
 

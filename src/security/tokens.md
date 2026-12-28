@@ -11,8 +11,8 @@ A token can carry both, and that's where misunderstandings begin. A valid token 
 
 ## Opaque or self-contained
 
-- **Opaque**: a random string. The server looks up what it means. Withdrawn by deleting it.
-- **Self-contained** (JWT): the meaning is inside, signed. No lookup, but no withdrawing either.
+- **Opaque**: the token is a random string, and the server looks up what it means. To withdraw it, the server deletes the entry.
+- **Self-contained** (JWT): the meaning is inside, signed. Nothing has to be looked up, but you cannot withdraw it either.
 
 Rule of thumb: opaque towards the outside, self-contained between your own services.
 
@@ -98,7 +98,7 @@ The best for web applications: *no* token in the browser at all. Your own server
 
 ## Withdrawing
 
-"Log out everywhere", dismissal, stolen device. With JWTs:
+A user clicks "log out everywhere", an employee is dismissed, or a device is stolen. With JWTs:
 
 1. Give tokens a short lifetime, and block the refresh. A stolen token then works for only a few minutes. This is enough for most applications.
 2. Blocklist of `jti`s until they expire. Then you have a lookup again, but a small one.
@@ -111,7 +111,7 @@ If you need immediate effect everywhere, you've rebuilt sessions. Then take sess
 For machines. They're passwords that nobody has to remember:
 
 - Generate at least 128 random bits. Never let anyone choose them.
-- A **prefix**: `shop_live_9f3k…`. Then people recognise it, and scanners find it in public code.
+- Give keys a **prefix**: `shop_live_9f3k…`. Then people recognise it, and scanners find it in public code.
 - Show it *once*, store only a hash. (A fast hash like SHA-256 is enough here, since a random key can't be guessed. For *passwords* you need a slow one.)
 - Rights only as needed, an expiry date, "last used on".
 - Allow *two* at the same time, or changing them means downtime.
@@ -152,7 +152,7 @@ lookup: report job | wrong key: None
 
 ## If one has leaked
 
-Withdraw *first*, then clean up. Deleting it from the Git history is no solution, because bots read public commits within seconds. Then: what could it do, and what has it done since? If you don't log which key did what, you'll never know.
+Withdraw the key *first*, and then clean up. Deleting it from the Git history is no solution, because bots read public commits within seconds. Then: what could it do, and what has it done since? If you don't log which key did what, you'll never know.
 
 ## Jargon you can now read
 

@@ -88,7 +88,7 @@ thread 1:   x = 1;  a = y;
 thread 2:   y = 1;  b = x;
 ```
 
-Can both a and b end up 0? Go through any interleaving, and you find that at least one write comes before both reads. So no. But on real machines, x86 included: **yes**.
+Can both a and b end up 0? Go through any interleaving, and you find that at least one write comes before both reads. So the answer should be no. But on real machines, x86 included: **yes**.
 
 The reason is the **store buffer**. A core puts its writes into a private queue and goes on, without waiting for the cache. Its own reads see the queue, and other cores do not, for a moment. Compilers also reorder memory accesses, for the same reason: with one thread, nobody can tell.
 

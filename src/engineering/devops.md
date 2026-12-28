@@ -20,10 +20,10 @@ The surprise: speed and stability do *not* contradict each other. Teams that del
 ## One change, from beginning to end
 
 1. **Branch**, a few hours old. Tests run locally.
-2. **Pull request**. CI: lint, build, test, security scan. Under 10 minutes. A person reads it.
+2. **Pull request**. The CI runs lint, build, tests and a security scan, in under 10 minutes. A person reads it.
 3. **Merge.** *One* artefact is built (container image), named after the commit, and signed. This exact one goes through all environments.
-4. **Staging**: automatically. A few smoke tests.
-5. **Production, 1%** (canary). Compare the error rate and latency with the old version, automatically.
+4. **Staging**: it is deployed there automatically, and a few smoke tests run.
+5. **Production, 1%** (canary): a few users get the new version. Compare the error rate and latency with the old version, automatically.
 6. 10%, 50%, 100%. Or back, in seconds.
 7. The feature is still off (**feature flag**). It's switched on for staff, then for everybody. The flag is deleted after two weeks.
 8. **Watch** for a while. The person who wrote it does this.
@@ -135,13 +135,13 @@ You see it at once: three queries *one after another*, an N+1. No log would have
 Somebody is **on call**. The pager rings at 3 a.m.:
 
 1. **Acknowledge.** Somebody is looking after it.
-2. **How bad?** Severity: SEV1 (everything down) … SEV4.
-3. **Stop the damage, don't look for the cause.** What was changed last? Take it back. Flag off. Redirect. Understand *later*.
+2. **How bad is it?** The severity goes from SEV1 (everything down) to SEV4.
+3. **Stop the damage, don't look for the cause.** What was changed last? Take it back. Or switch off the feature flag, or send the traffic elsewhere. You can understand it *later*.
 4. With a large one, distribute roles: **incident commander** (leads, doesn't type), technician, communication. One channel, with times.
 5. **Status page**: honest, early, regular. "We're looking into it" is better than silence.
 6. Afterwards the **postmortem**, blameless: timeline, effects, causes (plural), what went *well*, measures with a name and date.
 
-**Five whys**: The site was down. Why? Disk full. Why? Logs weren't rotated. Why? New server without the standard setup. Why? Created by hand. → *There* is something to improve. Don't stop at "Tim made a mistake": human error is where the question begins. Why was that mistake so easy to make?
+**Five whys**: The site was down. Why? The disk was full. Why? Logs weren't rotated. Why? It was a new server without the standard setup. Why? It had been created by hand. → *There* is something to improve. Don't stop at "Tim made a mistake": human error is where the question begins. Why was that mistake so easy to make?
 
 A **runbook** per alarm: what does it mean, what do I look at, what do I do? If the steps are always the same, make a program out of it.
 

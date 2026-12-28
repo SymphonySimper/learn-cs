@@ -56,8 +56,8 @@ Range, rate, battery life: choose two.
 
 HTTP asks: "Anything new?" With 100,000 devices, mostly asleep, that's a waste. **MQTT** (1999, for oil pipelines over satellite) is publish/subscribe with a **broker** in the middle, and headers of two bytes.
 
-- **Topics** as paths: `house/kitchen/temp`. Subscribe with `+` (one level) or `#` (everything below).
-- **QoS 0**: at most once. **1**: at least once. **2**: exactly once between client and broker.
+- **Topics** as paths: `house/kitchen/temp`. You subscribe with `+` (one level) or `#` (everything below).
+- **QoS 0**: a message arrives at most once. **1**: it arrives at least once. **2**: it arrives exactly once between client and broker.
 - **Retained**: the broker keeps the last value, and a new subscriber gets it immediately.
 - **Last will**: "if I disappear, announce this". How else do you notice that a device has died?
 
@@ -110,11 +110,11 @@ b.lost("sensor")
 
 This is where projects fail, not at the prototype:
 
-- **Identity**: each device has its own key, from the factory, in a secure chip. *Never* one for all.
+- **Identity**: each device has its own key, from the factory, in a secure chip. *Never* use one key for all.
 - **Updates** in waves, signed, with A/B storage and automatic return. Without this, a security hole is for ever.
 - **Digital twin / device shadow**: the last known and the desired state in the cloud. The device sleeps; when it wakes up, it compares. (The Kubernetes idea again.)
 - **Store and forward**: collect while offline, deliver later. So every value needs its *own* time, and the server has to cope with old and duplicate ones.
-- **The herd**: after a power cut, 100,000 devices sign in at the same second. Random delay!
+- **The herd**: after a power cut, 100,000 devices sign in at the same second. So let each device wait for a random time first!
 - **End of life**: how long do you supply updates? When the provider switches off its servers, the lamp is junk. In the EU, the Cyber Resilience Act makes security updates a duty.
 
 ## Computing on site

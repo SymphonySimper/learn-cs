@@ -39,7 +39,7 @@ It is a *partial* order, as in the maths part.
 
 ## Lamport clocks
 
-Each node has a counter. Add one for each event. Send the counter along with each message. On receipt: `max(own, received) + 1`.
+Each node has a counter. Add one for each event. Send the counter along with each message. On receipt, set it to `max(own, received) + 1`.
 
 Then: \\( a \to b \\) implies \\( L(a) < L(b) \\). Not the reverse: a smaller number does not say that there is a connection. With the node number as a tie-breaker, this gives a *total* order on which everyone agrees, even if it is arbitrary for concurrent events.
 

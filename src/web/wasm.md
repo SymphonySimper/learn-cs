@@ -34,7 +34,7 @@ true
 
 41 bytes, and the second result shows real 32-bit arithmetic with overflow.
 
-The same in text form (**WAT**):
+Here is the same in text form (**WAT**):
 
 ```text
 (module
@@ -68,7 +68,7 @@ pub fn count_words(text: &str) -> usize { text.split_whitespace().count() }
 Each call across costs little, but *copying* costs. So:
 
 - Few large calls instead of many small ones.
-- Leave data on one side. JavaScript can look into the linear memory directly (`new Float32Array(memory.buffer, ptr, len)`), without copying.
+- Leave the data on one side, and do not copy them back and forth. JavaScript can look into the linear memory directly (`new Float32Array(memory.buffer, ptr, len)`), without copying.
 - The DOM can only be reached through JavaScript. Changing a page with Wasm is not faster.
 
 ## When is it worth it?
@@ -91,7 +91,7 @@ Well-known users: Figma, Google Earth, Photoshop on the web, AutoCAD.
 Wasm is a small, fast, safe sandbox that starts in microseconds. That is attractive elsewhere:
 
 - **Plugins**: a program runs extensions of strangers without danger (Envoy, Zed, Figma, databases).
-- **Serverless at the edge**: Cloudflare, Fastly. Instead of starting a container (100 ms and more), an instance in under 1 ms.
+- **Serverless at the edge**: Cloudflare and Fastly do this. Starting a container takes 100 ms and more. A WebAssembly instance starts in under 1 ms.
 - **WASI**: standardised interface to files, network, clock. *Capability-based*: a module may open only the folder it was handed.
 - **Component model**: modules in different languages exchange real types (strings, lists, records) through an interface description (WIT).
 

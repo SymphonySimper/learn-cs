@@ -9,7 +9,7 @@ A–F on node 1, G–M on node 2, … Like an encyclopedia.
 - Good: range queries touch few nodes.
 - Bad: **hot spots**. If the key is a time, *everything* new goes to the last node.
 
-Partitions that get too large are split, as in a B-tree. (Bigtable, HBase, CockroachDB, TiKV.)
+Partitions that get too large are split, as in a B-tree. (Bigtable, HBase, CockroachDB and TiKV do this.)
 
 ## By hash
 
@@ -91,12 +91,12 @@ Hashing distributes *keys*, not *load*. One celebrity with 100 million followers
 
 ## Choosing the key
 
-The most important decision, and hard to change afterwards. A good partition key:
+This is the most important decision, and it is hard to change afterwards. A good partition key has these properties:
 
-1. occurs in almost **every query**, so that only one node is asked,
-2. has **many different** values,
-3. distributes the **load** evenly,
-4. keeps together what belongs together in a transaction.
+1. It occurs in almost **every query**, so that only one node is asked.
+2. It has **many different** values.
+3. It distributes the **load** evenly.
+4. It keeps together what belongs together in a transaction.
 
 For a business application, `customer_id` is usually right (**tenant**). `created_at` nearly never is.
 
@@ -113,7 +113,7 @@ What does not follow the key becomes expensive:
 
 ## When?
 
-As late as possible. Before that: better indexes, a larger machine (128 cores and 4 TB of memory can be rented), read replicas, archiving old data, moving one table to its own database. Many well-known companies ran on one PostgreSQL machine for years.
+Do it as late as possible. There is much to try before that: better indexes, a larger machine (128 cores and 4 TB of memory can be rented), read replicas, archiving old data, or moving one table to its own database. Many well-known companies ran on one PostgreSQL machine for years.
 
 But think early about *which* key it would be, and carry `customer_id` in every table.
 

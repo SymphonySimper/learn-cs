@@ -48,9 +48,9 @@ Any recursion can become a loop with its own stack, on the heap.
 
 Split into independent parts, solve them, combine. The gain comes from the combination being cheaper than solving everything together.
 
-**Fast powers** from the number theory chapter: halve the exponent. **Binary search**: halve the range and throw one half away. **Merge sort** and **quicksort**: next chapter.
+**Fast powers** from the number theory chapter: halve the exponent. **Binary search**: halve the range and throw one half away. **Merge sort** and **quicksort** come in the next chapter.
 
-**Closest pair of points.** Checking all pairs is O(n²). Split by a vertical line, solve both sides, and then look at pairs across the line. Only points within distance d of the line matter, and each has to be compared with a handful of neighbours. O(n log n).
+**Closest pair of points.** Checking all pairs is O(n²). Split by a vertical line, solve both sides, and then look at pairs across the line. Only points within distance d of the line matter, and each has to be compared with a handful of neighbours. This takes O(n log n).
 
 **Karatsuba multiplication.** Multiplying two numbers of n digits takes n² steps at school. Split each number in two halves:
 

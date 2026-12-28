@@ -8,7 +8,7 @@ The internet connects everyone. An **intranet** is the opposite: a network only 
 2. **VLAN 20**: one physical network divided into several logical ones. Guests, printers, office and telephones don't see each other.
 3. **DHCP** gives an address, plus the *internal* DNS server.
 4. **Internal DNS** knows names such as `wiki.corp.example`. Outside they don't exist, or lead elsewhere (**split-horizon DNS**).
-5. **Login** at the directory. You now have a ticket, and mail, wiki and file shares let you in without asking again.
+5. **Login** happens at the directory. You now have a ticket, and mail, wiki and file shares let you in without asking again.
 6. Towards the internet: through **NAT** and a **firewall**, often also a proxy.
 
 If "the network is broken", go through these steps in order. Most cases are 3 or 4.
@@ -79,9 +79,9 @@ Its flaw: once you are in, you are *in*. One stolen laptop, and the attacker see
 
 The answer (Google's BeyondCorp, after being attacked in 2009): *the network position proves nothing.* Each request is checked, whether from the office or a café:
 
-- **Who** is it? Login with a hardware key.
-- **What device**? Managed, encrypted, up to date?
-- **May** this person reach *this* application? Not "the network", but one application.
+- **Who** is it? The person logs in with a hardware key.
+- **Which device** is it? Is it managed, encrypted and up to date?
+- **May** this person reach *this* application? The question is not about "the network", but about one application.
 
 Technically: a proxy in front of each application that asks the identity provider. No VPN needed. Between servers: mTLS and **microsegmentation** (each service may only talk to those it needs).
 

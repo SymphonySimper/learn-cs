@@ -9,7 +9,7 @@ If several rules set the same property on the same element, it is decided in thi
 1. **Origin and importance**: `!important`, then author's styles, then the browser's own.
 2. **Layers** (`@layer`): later ones win. Everything outside of layers beats them.
 3. **Specificity**: how precise is the selector?
-4. **Order**: the later one.
+4. **Order**: if all else is equal, the later rule wins.
 
 Specificity is three numbers, compared from left to right: IDs, then classes (and attributes, `:hover`), then elements.
 
@@ -58,7 +58,7 @@ Vertical margins of neighbours **collapse**: 20 and 30 give 30. Not in flex or g
 
 **Normal flow**: blocks beneath each other, text in lines. Surprisingly much is already right without anything.
 
-**Flexbox**: *one* direction. A bar, a row of buttons.
+**Flexbox** arranges things in *one* direction. Use it for a toolbar or a row of buttons.
 
 ```css
 .bar { display: flex; gap: 1rem; align-items: center; }
@@ -83,16 +83,16 @@ Centring, for decades a joke: `display: grid; place-items: center;`.
 
 - `relative`: shifted, but its place remains.
 - `absolute`: out of the flow, relative to the next *positioned* ancestor.
-- `fixed`: relative to the window.
+- `fixed`: placed relative to the window.
 - `sticky`: normal, until it hits the edge. (Doesn't work if an ancestor has `overflow: hidden`.)
 
 **`z-index: 9999` does not help**? Then the element is in another **stacking context**. `transform`, `opacity < 1`, `filter` and others open a new one. Within it, everything stays together. Like folders: a sheet in the lower folder never gets above the upper folder. For dialogs and menus, use `<dialog>` and `popover`; they are drawn in the *top layer*, above everything.
 
 ## Units
 
-- `rem`: relative to the basic font size. For almost everything, since it respects the user's settings.
-- `em`: relative to the own font size. For the padding of a button.
-- `%`, `fr`: share of the parent. `ch`: width of a "0"; `max-width: 65ch` for readable text.
+- `rem`: relative to the basic font size. Use it for almost everything, since it respects the user's settings.
+- `em`: relative to the element's own font size. Use it, for example, for the padding of a button.
+- `%`, `fr`: a share of the parent. `ch`: the width of a "0". `max-width: 65ch` gives readable lines of text.
 - `dvh`: height of the window, right on phones as well, where bars slide in and out.
 - `clamp(1rem, 2vw + .5rem, 1.5rem)`: fluid between limits.
 

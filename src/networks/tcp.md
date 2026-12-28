@@ -12,7 +12,7 @@ Ports below 1024 are for well-known services: 22 SSH, 53 DNS, 80 HTTP, 443 HTTPS
 
 ## UDP
 
-**UDP** adds ports and a checksum to IP, and nothing else. No connection, no guarantee, no order. 8 bytes of header.
+**UDP** adds ports and a checksum to IP, and nothing else. There is no connection, no guarantee and no order. The header has only 8 bytes.
 
 It fits if old data is worthless (voice, games: better the next position than the previous one again), for single questions (DNS), and as a base for building your own protocol (QUIC).
 

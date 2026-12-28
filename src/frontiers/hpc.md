@@ -97,7 +97,7 @@ Matrix multiplication does O(n³) calculations on O(n²) data: ideal. That's why
 
 - **Embarrassingly parallel**: 10,000 independent simulations. Rent cheap computers, done.
 - **MapReduce / Spark**: for data rather than calculations.
-- **N-body**: every one with every one, O(n²) → **Barnes–Hut** and FMM: treat distant groups as one point. O(n log n), O(n).
+- **N-body**: every one with every one, O(n²) → **Barnes–Hut** and FMM: treat distant groups as one point. This takes O(n log n) or even O(n).
 - **Monte Carlo**: random paths, simple to parallelise, error falls with \\( 1/\sqrt n \\).
 
 ## Other kinds of hardware
@@ -106,7 +106,7 @@ Moving data costs more energy than calculating. Several attempts begin there:
 
 - **Computing in memory**: the weights of a network are conductances in a grid. Apply voltages, and the currents add up by themselves: a matrix product in one step, by Ohm's and Kirchhoff's laws. Analogue, so inexact, and the converters eat much of the saving.
 - **Neuromorphic** (Intel Loihi, SpiNNaker): neurons send short pulses only if something happens (**spikes**). Very economical for sparse signals. So far there's no training method as good as the usual one.
-- **Photonic**: light instead of current. Already standard for *transmitting* between chips and racks. For calculating, still research.
+- **Photonic**: uses light instead of current. It is already standard for *transmitting* between chips and racks. For calculating, it is still research.
 - **Wafer scale** (Cerebras): one chip as large as a plate, so that data never leave it.
 
 Be careful with announcements: "1000 times more efficient" often refers to the calculation alone, without converters, memory and software.
@@ -116,7 +116,7 @@ Be careful with announcements: "1000 times more efficient" often refers to the c
 - **Use libraries**: BLAS, LAPACK, FFTW, PETSc. Hundreds of person-years are in them. NumPy uses them too.
 - **Checkpoints**, since with 10,000 nodes something breaks every few hours.
 - **Reproducibility**: floating-point addition isn't associative, so different numbers of nodes give slightly different sums.
-- **Fortran** is alive: arrays without aliasing are easy to optimise. **Julia**, **Chapel**, Python as glue.
+- **Fortran** is alive: arrays without aliasing are easy to optimise. **Julia** and **Chapel** are newer languages, and Python is used to connect programs.
 - Energy: 20–30 megawatts, a small town.
 
 ## Jargon you can now read

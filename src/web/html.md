@@ -82,11 +82,11 @@ Browsers build a second tree beside the DOM, the **accessibility tree**, with *r
 
 What you should check every time:
 
-1. **Keyboard**: put the mouse away. Can you reach everything with Tab, and always *see* where you are? (Never `outline: none` without a replacement.)
-2. **Contrast** of at least 4.5:1 for text.
+1. **Keyboard**: put the mouse away. Can you reach everything with Tab, and always *see* where you are? (Never write `outline: none` without a replacement.)
+2. **Contrast** must be at least 4.5:1 for text.
 3. **Alternative text** for images. For purely decorative ones `alt=""`.
 4. **Not by colour alone**: red/green says nothing to every twelfth man.
-5. **Zoom** to 200%.
+5. **Zoom** to 200%: is everything still readable?
 6. **Headings** in a sensible order.
 7. `prefers-reduced-motion`: animations make some people ill.
 8. Changes without a page load: `aria-live` announces them; move the focus sensibly.

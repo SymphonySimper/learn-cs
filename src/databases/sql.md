@@ -118,9 +118,9 @@ Without `ORDER BY` there is **no** order. It often looks like it, until the day 
 
 - `INNER JOIN`: only rows with a partner on both sides.
 - `LEFT JOIN`: all from the left, with NULLs on the right where there is no partner.
-- `FULL JOIN`: all from both.
+- `FULL JOIN`: keeps all rows from both sides.
 
-Two traps. A condition on the right table in `WHERE` turns a `LEFT JOIN` back into an inner one, since `NULL` does not fulfil it. It belongs in `ON`. And: joining *two* n-sides to the same row multiplies them. A customer with 3 orders and 2 addresses gives 6 rows, and the sum is wrong. Group before joining.
+Two traps. A condition on the right table in `WHERE` turns a `LEFT JOIN` back into an inner one, since `NULL` does not fulfil it. It belongs in `ON`. And: joining *two* n-sides to the same row multiplies them. A customer with 3 orders and 2 addresses gives 6 rows, and the sum is wrong. So group before you join.
 
 ## Window functions
 
@@ -145,7 +145,7 @@ DELETE FROM orders WHERE id = 6 RETURNING amount;
 
 - **N+1 queries**: a loop fetches the customer for each of 100 orders. 101 round trips instead of one join. ORMs do this unnoticed. Watch the number of queries per page.
 - **`SELECT *`** in programs: more data than needed, and it breaks if a column is added.
-- **`OFFSET 100000`** for paging: the database reads 100,000 rows and throws them away. Better: `WHERE id > last_seen ORDER BY id LIMIT 50` (**keyset pagination**).
+- **`OFFSET 100000`** for paging: the database reads 100,000 rows and throws them away. It is better to write `WHERE id > last_seen ORDER BY id LIMIT 50` (**keyset pagination**).
 - **Money as a floating-point number.** Take whole cents, or `NUMERIC`.
 - **Time without a zone.** In PostgreSQL, take `timestamptz`.
 

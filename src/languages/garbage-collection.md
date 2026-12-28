@@ -84,7 +84,7 @@ The cycle c–d is freed without any special effort. The cost of marking depends
 
 Divide memory in two halves. Allocate in one by moving a pointer. When it is full, copy the *living* objects to the other half, adjust all pointers, and swap roles. The dead are not even looked at.
 
-- Allocation costs a few instructions, as with an arena. No fragmentation. Neighbours end up together.
+- Allocation costs a few instructions, as with an arena. There is no fragmentation. Neighbours end up together.
 - It needs twice the memory, and must know and update every pointer. So no raw addresses may be held outside (an object can move!).
 
 **Mark–compact** pushes the living together in place: slower, without the doubling.
@@ -107,11 +107,11 @@ The simplest way is to **stop the world**: all threads halt during the collectio
 - **Incremental**: in small steps.
 - **Concurrent**: while the program runs. The difficulty is that the program changes pointers behind the collector's back.
 
-The **tricolour** scheme describes it. White: not seen. Grey: seen, children not yet. Black: finished. The danger is a black object that gets a pointer to a white one, which would then be freed although it is used. Barriers prevent this.
+The **tricolour** scheme describes it. White objects have not been seen. Grey ones have been seen, but their children have not. Black ones are finished. The danger is a black object that gets a pointer to a white one, which would then be freed although it is used. Barriers prevent this.
 
 Go has pauses well under a millisecond and pays with throughput. Java offers a choice: Parallel (throughput), G1 (balance), ZGC and Shenandoah (pauses below a millisecond even with terabytes).
 
-**The triangle**: throughput, pause time, memory. You get two. A GC is usually comfortable with 2 to 3 times the memory that is alive. If it is tight, it collects constantly.
+**The triangle** is throughput, pause time and memory. You get two. A GC is usually comfortable with 2 to 3 times the memory that is alive. If it is tight, it collects constantly.
 
 ## The alternative: ownership
 
