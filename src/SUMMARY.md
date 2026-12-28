@@ -85,11 +85,11 @@
 
 # Theory of computation
 
-- [Automata and regular languages]() <!-- theory/automata.md -->
-- [Grammars and context-free languages]() <!-- theory/grammars.md -->
-- [Turing machines and computability]() <!-- theory/computability.md -->
-- [Complexity: P, NP and beyond]() <!-- theory/complexity.md -->
-- [Lambda calculus]() <!-- theory/lambda-calculus.md -->
+- [Automata and regular languages](theory/automata.md) <!-- theory/automata.md -->
+- [Grammars and context-free languages](theory/grammars.md) <!-- theory/grammars.md -->
+- [Turing machines and computability](theory/computability.md) <!-- theory/computability.md -->
+- [Complexity: P, NP and beyond](theory/complexity.md) <!-- theory/complexity.md -->
+- [Lambda calculus](theory/lambda-calculus.md) <!-- theory/lambda-calculus.md -->
 
 # Programming languages and compilers
 
