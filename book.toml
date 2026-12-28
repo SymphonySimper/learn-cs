@@ -1,0 +1,25 @@
+[book]
+title = "Computer Science, From Zero"
+description = "One path through all of computer science, from bits to distributed systems and language models."
+authors = ["SymphonySimper"]
+language = "en"
+src = "src"
+
+[build]
+create-missing = false
+
+[output.html]
+default-theme = "light"
+preferred-dark-theme = "navy"
+mathjax-support = true
+site-url = "/learn-cs/"
+git-repository-url = "https://github.com/SymphonySimper/learn-cs"
+edit-url-template = "https://github.com/SymphonySimper/learn-cs/edit/main/{path}"
+
+[output.html.fold]
+enable = true
+level = 0
+
+[output.html.search]
+limit-results = 30
+use-boolean-and = true
