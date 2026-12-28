@@ -114,18 +114,18 @@
 
 # Networks
 
-- [How networks work: layers and packets]() <!-- networks/overview.md -->
-- [Signals, Ethernet and Wi-Fi]() <!-- networks/link.md -->
-- [IP, addressing and routing]() <!-- networks/ip.md -->
-- [UDP and TCP]() <!-- networks/tcp.md -->
-- [Congestion control and performance]() <!-- networks/congestion.md -->
-- [DNS]() <!-- networks/dns.md -->
-- [HTTP from 1.1 to 3]() <!-- networks/http.md -->
-- [TLS]() <!-- networks/tls.md -->
-- [Sockets: write a server]() <!-- networks/sockets.md -->
-- [Firewalls, NAT, VPNs and proxies]() <!-- networks/middleboxes.md -->
-- [Realtime: WebSocket, WebRTC and streaming]() <!-- networks/realtime.md -->
-- [Data centre and cloud networking]() <!-- networks/datacentre.md -->
+- [How networks work: layers and packets](networks/overview.md) <!-- networks/overview.md -->
+- [Signals, Ethernet and Wi-Fi](networks/link.md) <!-- networks/link.md -->
+- [IP, addressing and routing](networks/ip.md) <!-- networks/ip.md -->
+- [UDP and TCP](networks/tcp.md) <!-- networks/tcp.md -->
+- [Congestion control and performance](networks/congestion.md) <!-- networks/congestion.md -->
+- [DNS](networks/dns.md) <!-- networks/dns.md -->
+- [HTTP from 1.1 to 3](networks/http.md) <!-- networks/http.md -->
+- [TLS](networks/tls.md) <!-- networks/tls.md -->
+- [Sockets: write a server](networks/sockets.md) <!-- networks/sockets.md -->
+- [Firewalls, NAT, VPNs and proxies](networks/middleboxes.md) <!-- networks/middleboxes.md -->
+- [Realtime: WebSocket, WebRTC and streaming](networks/realtime.md) <!-- networks/realtime.md -->
+- [Data centre and cloud networking](networks/datacentre.md) <!-- networks/datacentre.md -->
 
 # Security and cryptography
 
