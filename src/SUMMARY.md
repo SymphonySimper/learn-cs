@@ -195,18 +195,18 @@
 
 # Graphics
 
-- [Pixels, colour and images]() <!-- graphics/pixels.md -->
-- [Drawing in two dimensions]() <!-- graphics/raster-2d.md -->
-- [Transforms and cameras]() <!-- graphics/transforms.md -->
-- [Write a software rasteriser]() <!-- graphics/rasteriser.md -->
-- [The GPU pipeline and graphics APIs]() <!-- graphics/gpu-pipeline.md -->
-- [Shaders]() <!-- graphics/shaders.md -->
-- [Lighting and physically based rendering]() <!-- graphics/lighting.md -->
-- [Shadows, reflections and real-time techniques]() <!-- graphics/realtime.md -->
-- [Ray tracing and path tracing]() <!-- graphics/ray-tracing.md -->
-- [Curves, surfaces and meshes]() <!-- graphics/geometry.md -->
-- [Animation]() <!-- graphics/animation.md -->
-- [Text rendering and user interfaces]() <!-- graphics/text-ui.md -->
+- [Pixels, colour and images](graphics/pixels.md) <!-- graphics/pixels.md -->
+- [Drawing in two dimensions](graphics/raster-2d.md) <!-- graphics/raster-2d.md -->
+- [Transforms and cameras](graphics/transforms.md) <!-- graphics/transforms.md -->
+- [Write a software rasteriser](graphics/rasteriser.md) <!-- graphics/rasteriser.md -->
+- [The GPU pipeline and graphics APIs](graphics/gpu-pipeline.md) <!-- graphics/gpu-pipeline.md -->
+- [Shaders](graphics/shaders.md) <!-- graphics/shaders.md -->
+- [Lighting and physically based rendering](graphics/lighting.md) <!-- graphics/lighting.md -->
+- [Shadows, reflections and real-time techniques](graphics/realtime.md) <!-- graphics/realtime.md -->
+- [Ray tracing and path tracing](graphics/ray-tracing.md) <!-- graphics/ray-tracing.md -->
+- [Curves, surfaces and meshes](graphics/geometry.md) <!-- graphics/geometry.md -->
+- [Animation](graphics/animation.md) <!-- graphics/animation.md -->
+- [Text rendering and user interfaces](graphics/text-ui.md) <!-- graphics/text-ui.md -->
 
 # Physics and simulation
 
