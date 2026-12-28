@@ -149,7 +149,7 @@ A comparison function must be consistent: if a < b and b < c, then a < c. The po
 1. With equal items, `<` takes the one from the left half first, which keeps the order.
 2. Read 16 GB at a time, sort, and write out about 64 runs. Then merge them all in one pass, with a heap over the 64 fronts and a buffer of some MB for each.
 3. Make events (+1 at the start, −1 at the end), sort them by time, and keep a running total. The maximum is the answer. This is a **sweep line**.
-4. Compare the middle with the ends: at least one half is properly sorted. Check whether the value lies in it. Otherwise it is in the other half.
+4. Compare the middle with the ends: at least one half is properly sorted. Check whether the value is in it. Otherwise it is in the other half.
 
 </details>
 

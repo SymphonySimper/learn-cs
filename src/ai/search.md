@@ -71,13 +71,13 @@ print(guesses, "guesses, instead of up to 9^60 combinations")
 
 (After Peter Norvig's famous essay.) This puzzle was published as one of the most difficult in the world.
 
-In practice, you describe the problem and leave the solving to **OR-Tools CP-SAT**, MiniZinc or Z3. They're the most underestimated tools there are: whoever writes a nested loop for a shift plan should have tried these first.
+In practice, you describe the problem and leave the solving to **OR-Tools CP-SAT**, MiniZinc or Z3. They're the most underestimated tools there are: before you write a nested loop for a shift plan, try these.
 
 ## Optimising
 
 Not just some solution, but the best.
 
-- **Linear programming**: linear goal, linear conditions. The solution lies in a corner of a polyhedron (**simplex**). Millions of variables are possible. Mixtures, transport, networks.
+- **Linear programming**: linear goal, linear conditions. The solution is in a corner of a polyhedron (**simplex**). Millions of variables are possible. Mixtures, transport, networks.
 - **Integer** (MIP): NP-complete, but solvers with **branch and bound** are astonishing: solve it with fractions, which gives a *bound*, divide, and discard branches whose bound is worse than what's already found.
 - **Local search**: begin with *some* solution, and improve it in small steps. **Simulated annealing** also accepts deteriorations, with falling probability, so that it gets out of dead ends. **Genetic algorithms**: population, crossing, mutation. Good if you have nothing better.
 

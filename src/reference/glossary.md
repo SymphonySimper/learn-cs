@@ -252,8 +252,8 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **Baumgarte, slop**: Correcting positions softly; tolerance ([Solving contacts and constraints](../physics/constraints.md))
 - **Bayes filter, Kalman, particle**: Predict and correct; normally distributed; with points ([Planning and acting under uncertainty](../ai/planning.md))
 - **BBR**: see *CUBIC*
-- **Bearer token**: Whoever has it may use it, as with cash ([Tokens in practice: JWT, refresh and API keys](../security/tokens.md))
-- **Bearer token**: Whoever holds it is let in, like cash ([Authentication and authorisation](../security/auth.md))
+- **Bearer token**: Anyone who has it may use it, as with cash ([Tokens in practice: JWT, refresh and API keys](../security/tokens.md))
+- **Bearer token**: Anyone who holds it is let in, like cash ([Authentication and authorisation](../security/auth.md))
 - **Belief state**: Distribution over states ([Planning and acting under uncertainty](../ai/planning.md))
 - **Bellman equation**: The recurrence of optimal decisions ([Dynamic programming](../algorithms/dynamic-programming.md))
 - **Benchmark, leaderboard**: Standard test; ranking ([Limits, risks and good use](../llm/limits.md))
@@ -585,7 +585,7 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **Congruent**: Same remainder ([Number theory and modular arithmetic](../maths/number-theory.md))
 - **Connected component**: A group that hangs together ([BFS and DFS, step by step](../algorithms/search-by-hand.md))
 - **Connected component**: An island of nodes that reach each other ([Graphs and trees as mathematics](../maths/graphs.md))
-- **Consensus**: Agreement in spite of failures ([Consensus: Paxos and Raft](../distributed/consensus.md))
+- **Consensus**: Agreement despite failures ([Consensus: Paxos and Raft](../distributed/consensus.md))
 - **consistency**: see *Stability*
 - **Consistent cut**: A contradiction-free snapshot ([Time and ordering](../distributed/time.md))
 - **Consistent hashing, vnode**: The ring; virtual nodes on it ([Partitioning and consistent hashing](../distributed/partitioning.md))
@@ -1064,7 +1064,7 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **exploit**: see *Vulnerability*
 - **Exploration, exploitation**: Trying; using ([Reinforcement learning](../ml/reinforcement.md))
 - **Exponential backoff**: Double the waiting time after each failure ([Signals, Ethernet and Wi-Fi](../networks/link.md))
-- **Exponential growth**: Multiplying by a fixed factor each step (not merely "fast") ([Functions, exponents and logarithms](../maths/functions.md))
+- **Exponential growth**: Multiplying by a fixed factor each step (not just "fast") ([Functions, exponents and logarithms](../maths/functions.md))
 - **export**: see *Import*
 - **Expression, `()`**: Something with a value; the empty value ([Rust, step by step](../rust/by-hand.md))
 - **expression index**: see *Partial*
@@ -1443,7 +1443,7 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **Hyperparameter**: What *you* set ([What learning means](../ml/foundations.md))
 - **Hypervisor**: The program that runs virtual machines ([Containers and virtual machines](../os/containers.md))
 - **Hypotenuse**: The longest side of a right-angled triangle ([Trigonometry and complex numbers](../maths/trigonometry.md))
-- **Hyrum's law**: Everything visible is relied upon ([Designing APIs](../backend/apis.md))
+- **Hyrum's law**: Everything visible is relied on ([Designing APIs](../backend/apis.md))
 
 ## I
 
@@ -2127,7 +2127,7 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **OLTP, OLAP**: Daily business; analysis ([Column stores and data warehouses](../databases/analytics.md))
 - **Omics**: Measuring all of something at once ([Computational biology](../frontiers/biology.md))
 - **On call, pager, SEV1**: On duty; alarm; highest level ([DevOps in practice](../engineering/devops.md))
-- **On-call, pager**: Whoever is on duty; what wakes them ([Observability and operations](../backend/observability.md))
+- **On-call, pager**: The person on duty; what wakes them ([Observability and operations](../backend/observability.md))
 - **On-policy, off-policy**: Learns from its own / also from others' experience ([Reinforcement learning](../ml/reinforcement.md))
 - **on-prem**: see *B2B*
 - **Onboarding**: Getting started ([Reading and working in large codebases](../engineering/codebases.md))
@@ -2360,7 +2360,7 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **Precision, recall, NDCG**: Measures of quality ([Search engines and information retrieval](../databases/search.md))
 - **precision@k**: see *NDCG*
 - **Precondition, effect**: What must hold; what changes ([Planning and acting under uncertainty](../ai/planning.md))
-- **Predicate, robust**: Yes/no test; reliable in spite of rounding ([Geometry, curves and computational geometry](../graphics/geometry.md))
+- **Predicate, robust**: Yes/no test; reliable despite rounding ([Geometry, curves and computational geometry](../graphics/geometry.md))
 - **Predicate pushdown**: Filtering as early as possible ([How a query runs](../databases/queries.md))
 - **predicate pushdown**: see *Partition pruning*
 - **Preemption**: Taking the CPU away from a running thread ([Scheduling](../os/scheduling.md))
@@ -2618,7 +2618,7 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **RLHF, PPO, DPO, GRPO**: Ways of learning from judgements ([From text predictor to assistant](../llm/alignment.md))
 - **RLS**: Row-level security: the database filters ([Access control and multi-tenancy](../security/access.md))
 - **robust**: see *Predicate*
-- **Robustness**: Being correct in spite of rounding ([Geometry and spatial indexes](../algorithms/geometry.md))
+- **Robustness**: Being correct despite rounding ([Geometry and spatial indexes](../algorithms/geometry.md))
 - **ROC, AUC**: Curve over all thresholds; area below it ([Evaluating honestly](../ml/evaluation.md))
 - **RoCE**: see *RDMA*
 - **ROCm**: see *CUDA*
@@ -2999,7 +2999,7 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **Stop words**: Frequent words with little content ([Natural language processing](../ml/nlp.md))
 - **storage buffer**: see *Uniform*
 - **Store, action, reducer, selector**: Place; event; pure function; excerpt ([Large front ends: state, search engines, micro-frontends and extensions](../web/large.md))
-- **Stored procedure, trigger**: Code in the database; runs upon changes ([SQL from the basics to window functions](../databases/sql.md))
+- **Stored procedure, trigger**: Code in the database; runs on changes ([SQL from the basics to window functions](../databases/sql.md))
 - **Straggler**: Straggling task that holds up everything ([Batch processing: from MapReduce on](../distributed/batch.md))
 - **strain**: see *FEM*
 - **Strangler fig**: Replacing piece by piece ([Monoliths, services and boundaries](../backend/architecture.md))
@@ -3210,7 +3210,7 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **Translation unit**: One .c file with everything it includes ([C in one long sitting](../c/c-basics.md))
 - **Transparent**: Can't be distinguished from the original ([Compression](../media/compression.md))
 - **Transpiler**: From one language into another of the same level ([How a language works, step by step](../languages/by-hand.md))
-- **Trap**: Abort upon an error ([WebAssembly](../web/wasm.md))
+- **Trap**: Abort on an error ([WebAssembly](../web/wasm.md))
 - **Traversal**: Visiting all nodes ([Graph algorithms](../algorithms/graphs.md))
 - **treap**: see *Red–black*
 - **tree**: see *Blob*

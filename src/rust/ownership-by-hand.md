@@ -185,7 +185,7 @@ error[E0597]: `x` does not live long enough
   |                - borrow later used here
 ```
 
-It's the C mistake "return the address of a local variable". Remedy: create `x` further out, or hand over the *value* rather than a reference. Hence the rule of thumb: **functions return what they've created as an owned value** (`String`, `Vec`), not as a reference.
+It's the C mistake "return the address of a local variable". Remedy: create `x` further out, or hand over the *value* rather than a reference. This gives a rule of thumb: **functions return what they've created as an owned value** (`String`, `Vec`), not as a reference.
 
 ## Lifetimes: only labels
 
@@ -301,7 +301,7 @@ First say what the compiler will object to, then try it.
 
 1. The third: `a` has already been moved to `b`. `a.clone()` or `&a`.
 2. Refused: `s` is used while `r` is still alive. Swapped, it's fine: the last use of `r` then comes before `s.push`.
-3. You can't take a `String` out of the list by simply assigning. `&v[0]` (lend), `v[0].clone()` (copy), or `v.into_iter().next()` / `v.remove(0)` (really take it out; the latter needs `mut`).
+3. You can't take a `String` out of the list by simply assigning. `&v[0]` (lend), `v[0].clone()` (copy), or `v.into_iter().next()` / `v.remove(0)` (really take it out; `remove` needs `mut`).
 4. `words.iter().max_by_key(|w| w.len())`. There's only one reference as input, so the result can only come from there.
 
 </details>

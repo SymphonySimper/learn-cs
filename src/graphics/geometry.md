@@ -89,13 +89,13 @@ fn main() {
 
 ## Robustness
 
-With floating-point numbers, `turn` can give the wrong *sign* for nearly straight points. Then A is left of B, B left of C, and C left of A, and the algorithm crashes or loops for ever. Solutions: whole numbers (snap to a grid), or **exact predicates** (Shewchuk: calculate fast, and only recompute precisely if the result is close to 0). "Just add an epsilon" merely moves the problem.
+With floating-point numbers, `turn` can give the wrong *sign* for nearly straight points. Then A is left of B, B left of C, and C left of A, and the algorithm crashes or loops for ever. Solutions: whole numbers (snap to a grid), or **exact predicates** (Shewchuk: calculate fast, and only recompute precisely if the result is close to 0). "Just add an epsilon" only moves the problem.
 
 ## Triangulating
 
 **Ear clipping** for a simple polygon: find a corner whose triangle contains no other point, cut it off, repeat.
 
-**Delaunay triangulation** for points: no other point lies in the circumcircle of any triangle. This avoids thin splinters. For terrain and simulation.
+**Delaunay triangulation** for points: no other point is in the circumcircle of any triangle. This avoids thin splinters. For terrain and simulation.
 
 **Voronoi diagram**: for each point, the area that is closest to it. It is the *dual* of Delaunay: connect the points of neighbouring cells. "Which shop is closest?", mobile phone cells, giraffe patterns.
 
@@ -128,7 +128,7 @@ With floating-point numbers, `turn` can give the wrong *sign* for nearly straigh
 | Half-edge | Structure for neighbourhood |
 | Convex | Each connecting line lies inside |
 | Delaunay, Voronoi | Good triangles; nearest areas |
-| Predicate, robust | Yes/no test; reliable in spite of rounding |
+| Predicate, robust | Yes/no test; reliable despite rounding |
 | Retopology, decimation | New, clean net; simplifying |
 | Isosurface, marching cubes | Surface of equal value; method for it |
 

@@ -1,6 +1,6 @@
 # Problem patterns and a practice path
 
-You don't get better at algorithms by reading about them, any more than at swimming. This chapter gives you the ten patterns behind most problems in interviews and **competitive programming** (contests in which you solve small, exact problems against the clock), and a path through them in small steps.
+You don't get better at algorithms by reading about them, any more than at swimming. This chapter gives you the ten patterns behind most problems in interviews and in **competitive programming**: contests in which you solve small, exact problems against the clock. It also gives you a path through them in small steps.
 
 ## How to practise
 

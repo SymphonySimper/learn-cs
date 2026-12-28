@@ -100,7 +100,7 @@ Your programs should support both. Do not store addresses in 32-bit fields or pa
 
 ## Fragmentation and MTU
 
-If a packet is too large for a link, IPv4 could cut it up. This proved troublesome, so today the sender finds the smallest MTU on the path, by means of error messages (**path MTU discovery**). If a firewall blocks these messages, you get a mysterious error: small requests work, and large ones hang. Tunnels and VPNs, which shrink the available size, are the typical place.
+If a packet is too large for a link, IPv4 could cut it up. This proved troublesome, so today the sender finds the smallest MTU on the path, with error messages (**path MTU discovery**). If a firewall blocks these messages, you get a mysterious error: small requests work, and large ones hang. Tunnels and VPNs, which shrink the available size, are the typical place.
 
 **ICMP** carries such messages, and `ping`. Do not block it completely.
 

@@ -87,13 +87,13 @@ It costs one RTT before the first byte of data can go. Then encryption comes on 
 
 ## Saying goodbye
 
-Each side closes its direction with **FIN**. Whoever closes first stays in the state **TIME_WAIT** for a minute or two, so that late packets do not disturb a new connection with the same four values. A server with very many short connections can run out of ports that way. Again, the cure is to reuse connections.
+Each side closes its direction with **FIN**. The side that closes first stays in the state **TIME_WAIT** for a minute or two, so that late packets do not disturb a new connection with the same four values. A server with very many short connections can run out of ports that way. Again, the cure is to reuse connections.
 
 **RST** cuts a connection at once: "I know nothing about this". "Connection reset by peer" is that. **"Connection refused"** means that nobody listens on the port. A **timeout** means no answer at all: a firewall drops the packets, or the machine is down. These three messages mean three different things. Read them carefully.
 
 ## A stream has no messages
 
-TCP transmits *bytes*, not messages. Two `write`s of 100 bytes may arrive as one `read` of 200, or as 150 and 50. Whoever expects "one write = one read" has a bug that shows up only under load.
+TCP transmits *bytes*, not messages. Two `write`s of 100 bytes may arrive as one `read` of 200, or as 150 and 50. If you expect "one write = one read", you have a bug that shows up only under load.
 
 So you need **framing**: a length in front of each message, or a separator.
 

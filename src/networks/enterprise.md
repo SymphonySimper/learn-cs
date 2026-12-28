@@ -64,16 +64,16 @@ The problem: you want to use 50 services without giving any of them your passwor
 3. You     -> wiki: ticket                 wiki opens it: "the KDC says that this is Ada, until 6 p.m."
 ```
 
-The wiki never talks to the KDC, and never sees your password. The cinema ticket principle: whoever checks it need not know the box office's customers.
+The wiki never talks to the KDC, and never sees your password. The cinema ticket principle: the person who checks the ticket need not know the box office's customers.
 
 - Everything depends on **clocks** (5 minutes tolerance) and on **DNS names**. These two cause most errors.
-- **Pass the ticket**: use a genuine ticket stolen from memory. **Golden ticket**: whoever steals the KDC's own key can write tickets for anybody.
+- **Pass the ticket**: use a genuine ticket stolen from memory. **Golden ticket**: anyone who steals the KDC's own key can write tickets for anybody.
 
 ## Working from outside: VPN
 
 A tunnel into the company network (WireGuard, IPsec, see [middleboxes](middleboxes.md)). **Full tunnel**: everything goes through the company. **Split tunnel**: only company addresses do.
 
-Its flaw: whoever is in, is *in*. One stolen laptop, and the attacker sees the entire internal network, in which nothing is locked because "it's internal".
+Its flaw: once you are in, you are *in*. One stolen laptop, and the attacker sees the entire internal network, in which nothing is locked because "it's internal".
 
 ## Zero trust
 

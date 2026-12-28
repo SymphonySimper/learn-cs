@@ -235,7 +235,7 @@ On paper:
 1. Height 3, perfectly balanced. Sorted, forwards or backwards, gives 7.
 2. 8: `[7 8]`. 9: `[7 8 9]` → 8 goes up, `[6 8]`. 10: `[9 10]`.
 3. Always go to the left, or to the first child.
-4. The gap has to be filled. In a BST, take the next larger key (the leftmost one in the right subtree), put it in place of the deleted one, and delete it down there, where it has at most one child.
+4. The gap has to be filled. In a BST, find the next larger key. It is the leftmost one in the right subtree. Put it in place of the deleted one. Then delete it from its old place, where it has at most one child.
 
 </details>
 

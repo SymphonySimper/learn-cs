@@ -12,11 +12,11 @@ Several nodes are to agree on *one* thing, although some fail and messages get l
 
 **Two majorities of the same group always have a common member.** With 5 nodes, any 3 and any other 3 overlap in at least one. So if a majority has confirmed something, every later majority contains someone who knows about it.
 
-Hence \\( 2f + 1 \\) nodes for \\( f \\) failures: 3 tolerate one, 5 tolerate two. In a partition, at most one side has a majority. Split brain is ruled out by arithmetic.
+So you need \\( 2f + 1 \\) nodes to survive \\( f \\) failures: 3 tolerate one, 5 tolerate two. In a partition, at most one side has a majority. Split brain is ruled out by arithmetic.
 
 ## The replicated log
 
-What is agreed upon is usually not a single value but a **sequence**: entry 1, entry 2, … If all nodes begin with the same state and carry out the same deterministic commands in the same order, all have the same state. This is called **state machine replication**. So you can make *any* deterministic program fault-tolerant.
+What is agreed on is usually not a single value but a **sequence**: entry 1, entry 2, … If all nodes begin with the same state and carry out the same deterministic commands in the same order, all have the same state. This is called **state machine replication**. So you can make *any* deterministic program fault-tolerant.
 
 ## Raft
 
@@ -117,7 +117,7 @@ If nodes may *lie*, you need \\( 3f+1 \\) nodes for \\( f \\) liars, and more me
 
 | Term | Meaning |
 |---|---|
-| Consensus | Agreement in spite of failures |
+| Consensus | Agreement despite failures |
 | Quorum | Majority |
 | Term, epoch, ballot | Rising number of a leadership |
 | Commit index | Up to here it is final |

@@ -66,7 +66,7 @@ Vertical margins of neighbours **collapse**: 20 and 30 give 30. Not in flex or g
 .bar .logout { margin-left: auto; } /* pushes itself to the right */
 ```
 
-`flex: 1` = `grow 1, shrink 1, basis 0`. The famous problem: a long text bursts the row. Cause: `min-width: auto`. Cure: `min-width: 0` on the child.
+`flex: 1` = `grow 1, shrink 1, basis 0`. There is a famous problem with it: a long text makes the row wider than its container. The cause is `min-width: auto`, which stops an item from getting smaller than its contents. To fix it, set `min-width: 0` on the child.
 
 **Grid**: *two* directions.
 

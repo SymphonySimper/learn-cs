@@ -128,7 +128,7 @@ An **ADR** (architecture decision record): one page. Context, decision, alternat
 
 <details><summary>Answers</summary>
 
-1. A modular monolith. Whoever cannot build good modules does not get better with a network in between.
+1. A modular monolith. A team that cannot build good modules does not get better with a network in between.
 2. Catalogue: texts, pictures. Warehouse: weight, shelf, number. Accounting: tax rate, account. Only the ID is shared.
 3. Nobody can change the schema any more without asking. One becomes the owner, and the other gets an API or a stream of changes. Or they belong together after all.
 

@@ -48,7 +48,7 @@ If a ritual helps nobody, drop it. The most useful is the **retrospective**: wha
 
 ## Writing
 
-The underestimated skill. Whoever writes clearly gets things done.
+The underestimated skill. People who write clearly get things done.
 
 - **Conclusion first.** Then the reasons. Many read only the first sentence.
 - **Design document** before large things: problem, goals and *non-goals*, proposal, *rejected alternatives*, risks. Two pages. Criticism on paper costs an hour, and in code a month.

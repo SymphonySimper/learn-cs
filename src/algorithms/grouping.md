@@ -98,7 +98,7 @@ More on this, including better starting points, comes in [unsupervised learning]
 
 ## k-nearest neighbours
 
-Now the points have *names*: apple or orange. A new fruit lies between them. What is it? Ask the k nearest, and let them vote.
+Now the points have *names*: apple or orange. A new fruit is between them. What is it? Ask the k nearest, and let them vote.
 
 ```c
 #include <stdio.h>

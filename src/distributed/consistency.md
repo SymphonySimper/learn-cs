@@ -66,7 +66,7 @@ From strong to weak:
 
 - **Linearisable**: like one copy, in real time.
 - **Sequential**: all see *the same* order, and each node's own is kept. But it can lag behind real time.
-- **Causal**: whoever sees an effect has seen its cause. Concurrent things may appear in different orders. Strongest model that stays available during a network partition.
+- **Causal**: if you see an effect, you have also seen its cause. Concurrent things may appear in different orders. Strongest model that stays available during a network partition.
 - **Session guarantees**: read your writes, monotonic reads.
 - **Eventual**: if nobody writes any more, all agree *sometime*. In between, anything is possible.
 
@@ -74,7 +74,7 @@ Beside this stands **serializability** from the databases part. The difference:
 
 - *Serializable*: about **transactions** over many objects; *some* order, not necessarily that of real time.
 - *Linearisable*: about **one** object; the order of real time.
-- **Strict serializable** = both. Spanner, FoundationDB. The most convenient, and the most expensive.
+- **Strict serializable** means both at once. Spanner and FoundationDB offer it. It is the most convenient to program with, and the most expensive to run.
 
 ## CAP
 
@@ -136,7 +136,7 @@ Even without failure, linearisability costs time, because somebody must be asked
 <details><summary>Answers</summary>
 
 1. No. The last read begins after the end of the write, and must return 1.
-2. (a) Weak. (b) Strong at purchase, weak in the display. (c) At least causal: whoever sees the photo must also see the removal.
+2. (a) Weak. (b) Strong at purchase, weak in the display. (c) At least causal: anyone who sees the photo must also see the removal.
 3. Light takes 28 ms from London to New York one way. Choose: outdated reads locally in 5 ms, or up-to-date ones in 80. And during a partition: answer or be right.
 
 </details>

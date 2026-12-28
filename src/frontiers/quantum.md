@@ -18,7 +18,7 @@ The art of quantum algorithms: arrange the interference so that the *wrong* answ
 
 ## Gates
 
-Operations are matrices that preserve length (**unitary**), and thus always reversible.
+Operations are matrices that preserve length (**unitary**), and so always reversible.
 
 - **X**: swaps 0 and 1.
 - **H** (Hadamard): makes an equal superposition from 0. Twice H = nothing: the paths to 1 cancel out.
@@ -76,7 +76,7 @@ Grover step 12: chance of measuring 173: 100.0%
 Grover step 24: chance of measuring 173: 0.6%
 ```
 
-12 steps rather than an average of 128. And whoever goes on for too long *loses* it again. (The simulation, of course, has to look at all 256 amplitudes at each step. That's exactly what a real quantum computer spares itself.)
+12 steps rather than an average of 128. And if you go on for too long, you *lose* it again. (The simulation, of course, has to look at all 256 amplitudes at each step. That's exactly what a real quantum computer spares itself.)
 
 ## Entanglement
 
@@ -86,7 +86,7 @@ The pairs are always 00 or 11, no matter how far apart. But you can't send anyth
 
 Factorises numbers in polynomial time. Core: finding the period of \\( a^x \bmod N \\), with a quantum Fourier transform that concentrates the amplitudes on the right frequency. That breaks RSA, Diffie–Hellman and elliptic curves.
 
-When? One needs thousands of *error-free* qubits, i.e. on today's estimates hundreds of thousands to millions of real ones. Nobody knows the year. But whoever records traffic today can decrypt it then ("harvest now, decrypt later"). Therefore, the switch to **post-quantum cryptography** (ML-KEM, ML-DSA, standardised in 2024) is already running; browsers have long been using it. AES-256 and SHA-256 remain secure: Grover halves the bits only.
+When? One needs thousands of *error-free* qubits, i.e. on today's estimates hundreds of thousands to millions of real ones. Nobody knows the year. But someone who records traffic today can decrypt it then ("harvest now, decrypt later"). Therefore, the switch to **post-quantum cryptography** (ML-KEM, ML-DSA, standardised in 2024) is already running; browsers have long been using it. AES-256 and SHA-256 remain secure: Grover halves the bits only.
 
 ## What it's good for
 

@@ -115,7 +115,7 @@ What is different? Form a hypothesis, look for a comparison: only one version, o
 | Cardinality | Number of different label combinations |
 | Sampling | Keeping only a part (best: all errors and slow ones) |
 | SLI, SLO, SLA, error budget | Measured; target; contract; tolerable errors |
-| On-call, pager | Whoever is on duty; what wakes them |
+| On-call, pager | The person on duty; what wakes them |
 | MTTD, MTTR | Mean time until detected; until repaired |
 | Runbook, postmortem | Instructions; review |
 | Toil | Manual, repetitive work that should be automated |

@@ -22,7 +22,7 @@ The cause is always the same: a fact is stored in more than one place. The cure:
 
 ## Functional dependencies
 
-\\( A \to B \\): whoever knows A knows B. Here: customer → city, item → price, order → customer, item.
+\\( A \to B \\): if you know A, you know B. Here: customer → city, item → price, order → customer, item.
 
 A **key** determines all columns. Now the rule is short:
 

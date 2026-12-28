@@ -91,7 +91,7 @@ With one queue for all cores, everybody fights for its lock. So each core has it
 
 A low-priority thread L holds a lock. High-priority H needs it and waits. Now medium-priority M, which needs no lock, wakes up and keeps L from running. So M effectively blocks H. This is **priority inversion**.
 
-It happened in 1997 on Mars. The Pathfinder lander kept resetting itself, until engineers on Earth found the cause and switched on **priority inheritance**: whoever holds a lock temporarily gets the priority of the most important waiter.
+It happened in 1997 on Mars. The Pathfinder lander kept resetting itself, until engineers on Earth found the cause and switched on **priority inheritance**: the thread that holds a lock temporarily gets the priority of the most important waiter.
 
 ## Real time
 
@@ -100,7 +100,7 @@ It happened in 1997 on Mars. The Pathfinder lander kept resetting itself, until 
 - **Hard**: a missed deadline is a failure. Airbags, motor control.
 - **Soft**: a missed deadline is a nuisance. Audio, video, games.
 
-With periodic tasks, **rate-monotonic** scheduling (shorter period, higher priority) is common, and **earliest deadline first** is optimal on a single core as long as the total load is at most 100%.
+With periodic tasks, **rate-monotonic** scheduling (shorter period, higher priority) is common. **Earliest deadline first** is optimal on a single core as long as the total load is at most 100%.
 
 ## Load average
 

@@ -16,7 +16,7 @@ item.remove();
 
 `innerHTML` interprets text as HTML. With foreign data, that is an XSS hole. `textContent` never is.
 
-**Live and dead**: `querySelectorAll` gives a snapshot. `element.children` changes along with the tree. Whoever deletes while going through it skips every second one.
+**Live and dead**: `querySelectorAll` gives a snapshot. `element.children` changes along with the tree. If you delete elements while going through it, you skip every second one.
 
 ## Events
 

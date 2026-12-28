@@ -161,7 +161,7 @@ DELETE FROM orders WHERE id = 6 RETURNING amount;
 | Upsert | Insert, or change if it exists |
 | View, materialised view | Stored query; one with a stored result |
 | Prepared statement | Query with places for parameters |
-| Stored procedure, trigger | Code in the database; runs upon changes |
+| Stored procedure, trigger | Code in the database; runs on changes |
 
 ## Exercises
 

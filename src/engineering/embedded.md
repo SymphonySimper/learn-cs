@@ -99,7 +99,7 @@ presses: naive 5, debounced 1
 **Real time ≠ fast.** It means: *on time, always*. The airbag needs to fire within 20 ms, in the worst case, not on average.
 
 - **Hard**: late = catastrophe. **Soft**: late = annoying.
-- Hence worst-case times (**WCET**), no `malloc`, no unlimited loops.
+- So people work out the worst-case time (**WCET**), and avoid `malloc` and loops without a limit.
 - **RTOS** (FreeRTOS, Zephyr): tasks with fixed priorities, the most important ready one *always* runs.
 - **Priority inversion**: an unimportant task holds a lock that an important one needs, and a middling one pushes ahead. In 1997, this kept restarting *Mars Pathfinder*, on Mars. Repaired by radio, by switching on *priority inheritance*.
 - **Rate-monotonic**: the shorter the period, the higher the priority.

@@ -30,7 +30,7 @@ If the innermost loop is no fun, the outer ones do not save it. So build *it* fi
 
 ## Flow
 
-Too hard: frustration. Too easy: boredom. In between lies a channel in which one forgets time (Csikszentmihalyi). It moves upwards, since the player gets better. The curve should be a *wave*: tension, relief, a little more tension.
+Too hard: frustration. Too easy: boredom. In between is a channel in which one forgets time (Csikszentmihalyi). It moves upwards, since the player gets better. The curve should be a *wave*: tension, relief, a little more tension.
 
 Dynamic difficulty helps, as long as nobody notices. Offering a choice is more honest. Accessibility settings (slower, larger text, fewer simultaneous buttons) make games possible for more people and take nothing away from anyone.
 
@@ -93,7 +93,7 @@ fn main() {
 
 Read each row: does somebody win against everyone? Then the others won't be played.
 
-- **Positive feedback**: whoever is ahead gets stronger (Monopoly). Ends the game, frustrates early. **Negative**: whoever is behind gets help (blue shell).
+- **Positive feedback**: the player who is ahead gets stronger (Monopoly). Ends the game, frustrates early. **Negative**: the player who is behind gets help (blue shell).
 
 ## Economy
 

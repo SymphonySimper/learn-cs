@@ -60,11 +60,11 @@ fn main() {
 difference to store: 42946 without motion, 5060 with
 ```
 
-Almost all blocks say "3 to the right". Only the blocks at the edge see something new. The encoder's search is the expensive part. The decoder merely copies. This is why encoding is often a hundred times slower than decoding.
+Almost all blocks say "3 to the right". Only the blocks at the edge see something new. The encoder's search is the expensive part. The decoder only copies. This is why encoding is often a hundred times slower than decoding.
 
 ## A codec as a whole
 
-For each block, several possibilities are tried: predict from neighbours? From which picture, with which vector? Divide it further? The cheapest wins, measured by error + λ × bits (**rate–distortion optimisation**). Then transform (DCT), quantise, code arithmetically. At the end, a **deblocking** filter smooths the block edges.
+For each block, the encoder tries several possibilities. It can predict the block from its neighbours, or from another picture with a motion vector, or divide it into smaller blocks. The cheapest one wins, measured by error + λ × bits (**rate–distortion optimisation**). What is left over is transformed (DCT), quantised and coded arithmetically. At the end, a **deblocking** filter smooths the block edges.
 
 | Codec | | |
 |---|---|---|
@@ -91,7 +91,7 @@ ffmpeg -i in.mov -c:v libx264 -crf 20 -preset slow -c:a aac -b:a 160k -movflags 
 
 **HLS** and **DASH**, from the network part: segments of 2–6 seconds, in several qualities, plus a list. The player measures and chooses (**ABR**).
 
-Simple rule: choose by *how full the buffer is*. Almost empty: smallest quality. Full: the best. It works better than guessing the bandwidth.
+Simple rule: choose by *how full the buffer is*. If it is almost empty, take the lowest quality. If it is full, take the best. This works better than guessing the bandwidth.
 
 **Latency** adds up: encoding + segment length × 3 + CDN + buffer = 10–30 s with plain HLS. **Low-latency HLS**: 2–5 s. **WebRTC**: under 0.5 s, more expensive to distribute.
 

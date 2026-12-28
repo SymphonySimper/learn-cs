@@ -55,7 +55,7 @@ t= 60 broken  attempt 3
 
 Everything important is there: **lease** (`locked_until`: if a worker dies, the job becomes free again), **backoff**, a limit on attempts, and a **dead** state that somebody has to look at. In PostgreSQL: `FOR UPDATE SKIP LOCKED`.
 
-The rule for whoever writes the job: **assume that it runs twice.** The lease may expire while the first worker is still working.
+The rule when you write the job: **assume that it runs twice.** The lease may expire while the first worker is still working.
 
 ## Good jobs
 

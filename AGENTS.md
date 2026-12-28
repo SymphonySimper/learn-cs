@@ -7,6 +7,8 @@ A book that teaches all of computer science from zero, for one reader: a working
 - Build up. A chapter may only rely on chapters before it, or must link ahead and say so. Define each technical word in bold the first time it is used, in plain words.
 - Say why something exists (the problem it solves) before how it works. Then show a small concrete case with real numbers, then the general rule, then where it breaks.
 - Plain, direct English. No hype, no filler, no "simply" or "just" for things that are not simple.
+- Simple words and whole sentences, one idea in each. Not "whoever", "hence", "thus" or "upon", but "if you", "so", "that is why" and "on". Split a sentence of more than about 25 words. A row of fragments is also hard to read: write out what follows from what.
+- Simple English does not mean less content. Keep the depth and the real terms, and make the steps smaller.
 - Say when something is a simplification, and when practitioners disagree.
 - Code is C in the early parts and Rust from the Rust part on, except where a field has its own language (SQL, JavaScript, GLSL, assembly, Python for machine learning).
 - Each chapter ends with `## Jargon you can now read` (a table), `## Exercises` (with answers in `<details>`), and `## Going deeper` (a few sources that are truly worth it).
@@ -23,6 +25,10 @@ Where a topic is hard for a beginner, a slow chapter comes directly before the d
 - Assume nothing beyond the chapters before it. Explain one idea at a time, and name the usual mistakes.
 - If the reader finds a topic too fast, add such a chapter rather than stretching the dense one.
 - `algorithms/practice.md` is the practice path. Link new algorithm chapters there.
+
+## Tutor skill
+
+`.agents/skills/tutor/SKILL.md` tests the reader on a chapter, or explains what they did not understand. Use it when they ask for either. A passage that confused them is a passage to improve.
 
 ## Adding a chapter
 

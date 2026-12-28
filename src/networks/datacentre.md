@@ -69,7 +69,7 @@ Traditionally each switch thinks for itself, and is configured on its own. **SDN
 - **Data plane**: forward packets, in hardware, in nanoseconds.
 - **Control plane**: decide which way they go, in software, in a central place that knows the entire network.
 
-Google runs its lines between data centres like that and loads them to nearly 100%, where 30–40% was usual, because a program with an overview plans the flows (max flow, from the graph chapter).
+Google runs its lines between data centres like that. It loads them to nearly 100%, where 30–40% was usual. This works because one program sees everything and plans the flows (max flow, from the graph chapter).
 
 The separation into data plane and control plane is found all over systems design: Kubernetes, service meshes, storage. The rule that goes with it: **if the control plane fails, the data plane must go on with the last known state.**
 

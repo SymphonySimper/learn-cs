@@ -109,7 +109,7 @@ So you can find the complexity of a real program: time it at several sizes, plot
 | Pure function | Same input, same output, no side effects |
 | Domain, codomain | The set of allowed inputs, the set outputs come from |
 | Inverse | The function that undoes another |
-| Exponential growth | Multiplying by a fixed factor each step (not merely "fast") |
+| Exponential growth | Multiplying by a fixed factor each step (not just "fast") |
 | Order of magnitude | A factor of ten |
 | Log-log plot | Both axes logarithmic, so powers become straight lines |
 | Monotonic | Only ever goes one way (never decreases, or never increases) |

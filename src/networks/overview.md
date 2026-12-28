@@ -125,7 +125,7 @@ traceroute example.org
 <details><summary>Answers</summary>
 
 1. 2.4 seconds. Ask in parallel, bundle the files, move the server closer, use a cache.
-2. 54 of 55 bytes. Hence small writes should be collected.
+2. 54 of 55 bytes. So small writes should be collected.
 3. Encryption starts above the transport layer. IP addresses and ports must be readable for the network to work.
 4. At the ocean cable. Names of routers often contain airport codes.
 

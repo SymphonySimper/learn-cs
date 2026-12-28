@@ -15,7 +15,7 @@ Digital money can be copied. If I send the same coin to two people, who's entitl
 You know every one of them:
 
 - **Signatures**: only the owner can spend.
-- **Hash chain**: each block contains the hash of the previous one. Whoever changes something old must recalculate everything after it.
+- **Hash chain**: each block contains the hash of the previous one. Anyone who changes something old must recalculate everything after it.
 - **Merkle tree**: prove that a transaction is in the block with few hashes.
 - **Peer-to-peer gossip**: spreading.
 - **Proof of work**: find a number so that the hash of the block begins with many zeros. Pure trying out. Difficult to find, trivial to check.
@@ -63,13 +63,13 @@ attacker 30%: {1: '18.4%', 3: '3.2%', 6: '0.3%'}
 attacker 45%: {1: '67.0%', 3: '44.8%', 6: '24.8%'}
 ```
 
-**The longest chain** (most work) counts. Two blocks at the same time? Both go on for a while, until one gets longer. So a transaction isn't *final*, only more and more *probable*: hence "wait for six confirmations". With over 50% of the computing power, an attacker always wins.
+**The longest chain** (most work) counts. Two blocks at the same time? Both go on for a while, until one gets longer. So a transaction isn't *final*, only more and more *probable*: which is why people "wait for six confirmations". With over 50% of the computing power, an attacker always wins.
 
 **Miners** are paid with new coins and fees. The difficulty adapts so that a block comes every ten minutes, however many take part. That's why more computers make the network *not faster*, only more expensive: Bitcoin consumes as much electricity as a medium-sized country, for about 7 transactions per second.
 
 ## Proof of stake
 
-Instead of electricity, a deposit. Whoever wants to propose or confirm blocks deposits coins, and loses them if they demonstrably cheat (**slashing**). Ethereum switched in 2022: energy −99.95%. Closer to classical Byzantine consensus, with real finality. Criticism: whoever has much gets more.
+Instead of electricity, a deposit. To propose or confirm blocks, you deposit coins, and you lose them if it is proven that you cheated (**slashing**). Ethereum switched in 2022: energy −99.95%. Closer to classical Byzantine consensus, with real finality. Criticism: the rich get richer.
 
 ## Smart contracts
 

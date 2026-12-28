@@ -134,7 +134,7 @@ Not many tasks? A table with `FOR UPDATE SKIP LOCKED` in PostgreSQL is a perfect
 <details><summary>Answers</summary>
 
 1. Six. Two wait as a reserve.
-2. Different keys, thus different partitions. Or two topics.
+2. Different keys, so different partitions. Or two topics.
 3. 13. For catching up, 2000/s: 25.
 
 </details>

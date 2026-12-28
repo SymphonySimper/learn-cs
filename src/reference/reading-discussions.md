@@ -1,6 +1,6 @@
 # How to read technical discussions
 
-This book began with a feeling that many people know: you open a forum, a thread with 300 comments, and understand every single word but not the sentence. Everyone seems to know what it's about. This chapter is about the skill of reading *in spite of that*, and about noticing when there's less behind the words than it seems.
+This book began with a feeling that many people know: you open a forum, a thread with 300 comments, and understand every single word but not the sentence. Everyone seems to know what it's about. This chapter is about the skill of reading *despite that*, and about noticing when there's less behind the words than it seems.
 
 ## Why it's so hard
 
@@ -70,8 +70,8 @@ Both sides are usually right, each *for their case*. A person at Google and a pe
 ## Judging claims
 
 - **Numbers without conditions** are worthless. "10 times faster": than what, with which data, on what machine, measured how?
-- **Who's talking?** Whoever sells a database finds problems that need it.
-- **Do they name disadvantages?** Whoever knows a technology well can immediately tell you three things they hate about it. If somebody only praises it, they haven't used it long enough.
+- **Who's talking?** Anyone who sells a database finds problems that need it.
+- **Do they name disadvantages?** Anyone who knows a technology well can immediately tell you three things they hate about it. If somebody only praises it, they haven't used it long enough.
 - **Anecdote or data?** Both are useful, but they aren't the same.
 - **How old?** "Java is slow" was true in 1998.
 - **Votes measure agreement**, not truth.

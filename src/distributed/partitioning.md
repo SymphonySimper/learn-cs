@@ -109,7 +109,7 @@ What does not follow the key becomes expensive:
 
 ## Moving while it is running
 
-**Resharding** in several steps: copy the snapshot, apply the changes since from the log, briefly stop writing and switch, delete the old. It is the same pattern as for schema migrations. *Not* fully automatic: a node that is merely slow gets declared dead, moving its data creates load, others get slow …
+**Resharding** in several steps: copy the snapshot, apply the changes since from the log, briefly stop writing and switch, delete the old. It is the same pattern as for schema migrations. *Not* fully automatic: a node that is only slow gets declared dead, moving its data creates load, others get slow …
 
 ## When?
 

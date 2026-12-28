@@ -115,7 +115,7 @@ The host does the organising:
 ```text
 int threads = 256, blocks = (n + threads - 1) / threads;       // rounded up
 
-cudaMalloc(&da, n * sizeof(float));                            // 1. space on the GPU (db, dc likewise)
+cudaMalloc(&da, n * sizeof(float));                            // 1. space on the GPU (the same for db, dc)
 cudaMemcpy(da, a, n * sizeof(float), cudaMemcpyHostToDevice);  // 2. bring the data there
 add<<<blocks, threads>>>(da, db, dc, n);                       // 3. start: blocks × threads copies
 cudaMemcpy(c, dc, n * sizeof(float), cudaMemcpyDeviceToHost);  // 4. fetch the result
@@ -136,7 +136,7 @@ grid                 the whole job
         └── thread   one helper, with its own number and its own registers
 ```
 
-Blocks know nothing of each other and run in any order. This is intentional: the same program thus runs on a small card (few blocks at a time) and on a large one (many).
+Blocks know nothing of each other and run in any order. This is intentional: so the same program runs on a small card (few blocks at a time) and on a large one (many).
 
 You don't need a GPU to understand the numbering. Here's a tiny imitation on the CPU. Look for `my_kernel`: it's written as in CUDA, "I am i".
 

@@ -12,7 +12,7 @@ Bayes' rule, with the bold assumption that all features are independent: \\( P(\
 
 ## Decision trees
 
-"Income over 50,000? Yes → older than 30? …" A cascade of questions. Which question first? The one that sorts best: measured by **entropy** or **Gini impurity** (how mixed are the groups afterwards?).
+"Income over 50,000? Yes → older than 30? …" A tree is a series of questions like these. Which question comes first? The one that separates the groups best. This is measured by **entropy** or **Gini impurity**, which say how mixed the groups still are afterwards.
 
 A single deep tree learns everything by heart. The solution is the most successful idea in classical ML: **many of them**.
 

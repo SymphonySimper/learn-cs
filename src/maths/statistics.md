@@ -102,7 +102,7 @@ The **power** of a test is its chance to find a real effect. Decide on the sampl
 
 The **correlation** r goes from −1 to 1 and measures how well a straight line describes the relation of two variables. Zero does not mean "no relation". It means no *linear* one.
 
-Correlation does not show causation. If A goes with B, then perhaps A causes B, or B causes A, or C causes both (a **confounder**), or it is chance, or you selected the data so that it appears. The clean way out is a **randomised experiment**: if chance decides who gets the change, nothing else can differ systematically. That is why A/B tests are worth the trouble.
+Correlation does not show causation. If A goes with B, then perhaps A causes B, or B causes A, or C causes both (a **confounder**). It may also be chance, or an effect of how you selected the data. The clean way out is a **randomised experiment**: if chance decides who gets the change, nothing else can differ systematically. That is why A/B tests are worth the trouble.
 
 ## Benchmarking honestly
 

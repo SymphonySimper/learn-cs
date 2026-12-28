@@ -103,7 +103,7 @@ then the two sets overlap, and at least one of those asked knows the newest valu
 
 How a node that was away catches up:
 
-- **Read repair**: whoever notices an old value when reading corrects it.
+- **Read repair**: a reader that notices an old value corrects it.
 - **Hinted handoff**: a neighbour keeps the messages for it.
 - **Anti-entropy**: compare in the background, with Merkle trees, so that only the differing parts are transferred.
 

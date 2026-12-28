@@ -92,7 +92,7 @@ t=13 ok               Closed
 
 If the recommendations service is down, show bestsellers. If the reviews are missing, show the page without them. Distinguish **hard** dependencies (without them nothing works) and **soft** ones, and *test* that the soft ones really are soft.
 
-Careful with fallbacks that are rarely used: a second path that runs once a year is broken when you need it. Better a path that is always in use (**static stability**): hold enough capacity beforehand, so that upon failure nothing has to be *started*.
+Careful with fallbacks that are rarely used: a second path that runs once a year is broken when you need it. Better a path that is always in use (**static stability**): hold enough capacity beforehand, so that on failure nothing has to be *started*.
 
 ## Cells
 

@@ -30,7 +30,7 @@ model space --[Model]--> world --[View]--> camera --[Projection]--> clip space
 
 ## Perspective
 
-Twice as far, half as large. So divide by the depth: \\( x' = x/z \\). A matrix cannot divide. So the projection matrix puts \\( -z \\) into \\( w \\), and afterwards the hardware divides everything by \\( w \\).
+A thing that is twice as far away looks half as large. So we divide by the depth: \\( x' = x/z \\). A matrix cannot divide. So the projection matrix puts \\( -z \\) into \\( w \\), and afterwards the hardware divides everything by \\( w \\).
 
 ```rust
 type V4 = [f32; 4];
@@ -77,7 +77,7 @@ z=   -5: pixel (1038, 540), depth 0.9914
 z=  -45: pixel (976, 540), depth 0.9990
 ```
 
-Look at the depth: 5 m away is already at 0.98. Because of the division, nearly all of the precision is right in front of the camera. Two walls far away then flicker (**z-fighting**). Remedy: the *near plane* as far away as possible, or **reversed z** (1 near, 0 far, with floating point). The latter is standard today, because floats are precise near 0, which balances it out.
+Look at the depth: 5 m away is already at 0.98. Because of the division, nearly all of the precision is right in front of the camera. Two walls far away then flicker (**z-fighting**). Remedy: the *near plane* as far away as possible, or **reversed z** (1 near, 0 far, with floating point). Reversed z is standard today, because floats are precise near 0, which balances it out.
 
 ## Hierarchies
 

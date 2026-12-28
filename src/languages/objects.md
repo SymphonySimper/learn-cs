@@ -56,7 +56,7 @@ circle 12.57
 rect 12.00
 ```
 
-A **virtual call** thus costs two loads and a jump through a pointer: some nanoseconds. Usually more important is that the compiler cannot inline it. If the class is known when compiling, the call is direct (**static dispatch**). JIT compilers guess the class from what they have seen, and inline with a check.
+So a **virtual call** costs two loads and a jump through a pointer: some nanoseconds. Usually more important is that the compiler cannot inline it. If the class is known when compiling, the call is direct (**static dispatch**). JIT compilers guess the class from what they have seen, and inline with a check.
 
 Rust's `dyn Trait` keeps the table pointer next to the *reference* instead of in the object. Go's interfaces do the same.
 
@@ -73,7 +73,7 @@ Further problems:
 - **The diamond**: if B and C inherit from A, and D from both, does D have one A or two?
 - **The world is not a tree.** A flying, swimming robot duck does not fit anywhere.
 
-Hence the advice **prefer composition over inheritance**: *have* an engine rather than *be* one. Newer languages (Go, Rust) have no inheritance of classes at all, only interfaces.
+This is the reason for the advice **prefer composition over inheritance**: *have* an engine rather than *be* one. Newer languages (Go, Rust) have no inheritance of classes at all, only interfaces.
 
 ## SOLID, with some salt
 

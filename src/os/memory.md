@@ -62,7 +62,7 @@ one hot page: 7 faults of 10
 loop over 4 pages, 3 frames: 12 faults of 12
 ```
 
-The second result is LRU's famous weakness. If you go in circles over slightly more than fits, it always evicts exactly what you need next, and *every* access misses. One big scan can likewise flush everything useful out of a cache.
+The second result is LRU's famous weakness. If you go in circles over slightly more than fits, it always evicts exactly what you need next, and *every* access misses. One big scan can also flush everything useful out of a cache.
 
 So better policies separate "seen once" from "seen often". Linux has an active and an inactive list. Databases use LRU-K or 2Q. Newer ones have names such as ARC, TinyLFU and S3-FIFO. The same problem and the same solutions turn up in CPU caches, databases, web caches and your own code.
 
@@ -85,7 +85,7 @@ In a container with a memory limit, the same happens within the group: exit code
 - `mlock` forbids swapping out. For keys, and for real-time audio.
 - `mprotect` changes permissions. JIT compilers write code and then make it executable.
 
-**mmap or read?** Mapping a file avoids a copy, and lets you treat it as an array. But errors arrive as signals (`SIGBUS`) instead of return values, you have no control over when it is read or written, and a page fault blocks the thread at an unexpected place. Database authors argue about it regularly, and most serious databases manage their own buffers.
+**mmap or read?** Mapping a file avoids a copy, and lets you treat it as an array. But errors arrive as signals (`SIGBUS`) instead of return values, you have no control over when it is read or written. And a page fault blocks the thread at an unexpected place. Database authors argue about it regularly, and most serious databases manage their own buffers.
 
 ## Jargon you can now read
 

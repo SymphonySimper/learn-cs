@@ -44,7 +44,7 @@ Better than nothing, but a false site can ask for the code too, and pass it on a
 **Passkeys** (WebAuthn, FIDO2) are the real step forward. Your device creates a key pair for each site. To log in, it signs a random number (**challenge**) from the server. Three advantages:
 
 - The server has only the public key. There is nothing worth stealing.
-- The browser binds it to the *domain*. On `bank-login.example` there simply is no key. **Phishing is impossible**, not merely harder.
+- The browser binds it to the *domain*. On `bank-login.example` there simply is no key. **Phishing is impossible**, not just harder.
 - Nothing to remember.
 
 The weak link is then the *recovery*. An account is only as safe as "I have forgotten my password".
@@ -128,7 +128,7 @@ Models:
 - **ACL**: a list for each object of who may do what.
 - **RBAC** (role-based): users have roles, and roles have rights.
 - **ABAC** (attribute-based): rules over properties, "doctors of the same ward, during their shift".
-- **ReBAC** (relationship-based): "whoever may see the folder may see its files", a search in a graph. Google Drive works like this (paper: Zanzibar).
+- **ReBAC** (relationship-based): "anyone who may see the folder may see its files", a search in a graph. Google Drive works like this (paper: Zanzibar).
 
 Rules: deny by default. Check on the server, at each access. Keep the rules in one place. Write tests with *two* users, in which B tries to reach the data of A.
 
@@ -143,7 +143,7 @@ Two chapters go deeper: [tokens](tokens.md) (JWT, refreshing, revoking) and [acc
 | AuthN, AuthZ | Who; what is allowed |
 | MFA, 2FA | Several factors |
 | Passkey, WebAuthn, FIDO2 | Login with a key pair, bound to the domain |
-| Bearer token | Whoever holds it is let in, like cash |
+| Bearer token | Anyone who holds it is let in, like cash |
 | Claim, scope | Statement in a token; range of rights |
 | OAuth, OIDC, SAML | Delegation; identity on top; the older one |
 | PKCE | Protects the code in OAuth |

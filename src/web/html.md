@@ -1,6 +1,6 @@
 # HTML and accessibility
 
-HTML says what something **means**: this is a heading, this is a button. What it looks like is the business of CSS. Whoever takes this seriously gets keyboard operation, screen readers, search engines and mobile phones nearly for free.
+HTML says what something **means**: this is a heading, this is a button. What it looks like is the business of CSS. If you take this seriously, you get keyboard operation, screen readers, search engines and mobile phones nearly for free.
 
 ## A whole page
 

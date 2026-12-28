@@ -200,7 +200,7 @@ Because `open` *consumes* the old value, nobody can go on using it. This works o
 1. If others should be able to add kinds of shapes. If you know all of them, an enum is faster and clearer. This is the expression problem.
 2. With `PartialOrd` it works for `f64`, though a NaN gives odd results. `Ord` would exclude floats.
 3. NaN ≠ NaN, so it is not `Eq`.
-4. `impl std::ops::Add for Vec2 { type Output = Vec2; fn add(self, o: Vec2) -> Vec2 { … } }`, and likewise with `Mul<f64>`.
+4. `impl std::ops::Add for Vec2 { type Output = Vec2; fn add(self, o: Vec2) -> Vec2 { … } }`, and the same with `Mul<f64>`.
 
 </details>
 

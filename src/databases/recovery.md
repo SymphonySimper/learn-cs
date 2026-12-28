@@ -83,7 +83,7 @@ The most flexible, bottom right ("steal, no-force"), is what most do. The method
 2. **Redo**: repeat *everything*, including the unfinished. Now the state is exactly that of the crash.
 3. **Undo**: undo the unfinished ones, backwards. This is logged as well, in case it crashes *again*.
 
-Each page carries the number of the last log record that changed it (**LSN**). So you can tell whether a record has already been applied. Repeating is thus idempotent.
+Each page carries the number of the last log record that changed it (**LSN**). So you can tell whether a record has already been applied. So repeating is idempotent (doing it twice changes nothing).
 
 PostgreSQL needs no undo: the old versions are still in the table (MVCC), and uncommitted ones are simply invisible.
 
@@ -104,7 +104,7 @@ To replace a file safely: write a new one, `fsync` it, `rename`, then `fsync` th
 
 ## The log is the database
 
-If the log contains everything, then the tables are merely a *cache* of its current state. This view opens up a lot:
+If the log contains everything, then the tables are only a *cache* of its current state. This view opens up a lot:
 
 - **Replication**: send the log to a second server, which applies it too.
 - **Point-in-time recovery**: old backup + log up to 14:03, just before somebody forgot the `WHERE`.

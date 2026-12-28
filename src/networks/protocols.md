@@ -68,7 +68,7 @@ The third line is the reason for DMARC: SPF and DKIM both *pass*, for the wrong 
 
 The last line is only this friendly because the mail was forwarded *unchanged*. **Mailing lists** usually add a footer or `[list]` to the subject. That breaks the DKIM signature, and with a strict DMARC rule the mail is refused. This is why many lists now write their own address into the sender line.
 
-**If your application sends mail**: use a service, unless mail is your business. The reputation of an IP address takes months to build up. Set SPF, DKIM and DMARC. Treat bounces: whoever keeps writing to dead addresses is regarded as a spammer. Separate the domain for password resets from the one for advertising.
+**If your application sends mail**: use a service, unless mail is your business. The reputation of an IP address takes months to build up. Set SPF, DKIM and DMARC. Treat bounces: anyone who keeps writing to dead addresses is regarded as a spammer. Separate the domain for password resets from the one for advertising.
 
 "250 queued" only means *accepted*. SMTP repeats for days, so a mail can arrive late, twice, or never. Never build on it arriving.
 

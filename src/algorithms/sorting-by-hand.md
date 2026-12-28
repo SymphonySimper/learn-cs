@@ -179,7 +179,7 @@ merged: 1 2 3 4 5
 
 The recursion looks like magic the first time. Don't follow it down. Say: "*if* both halves come back sorted, then my merging makes the whole sorted." That's all you have to check ([recursion](recursion.md)).
 
-**How fast?** Each level merges all n cards once: n steps. How many levels? As often as you can halve n: for 1000 about 10, for a million about 20. So n × log n. For 10 million items that's about 230 million steps instead of 50 trillion: *two seconds instead of six days*.
+**How fast?** Each level merges all n cards once, which takes n steps. There are as many levels as you can halve n: about 10 for 1000 cards, and about 20 for a million. So the total is n × log n. For 10 million items that's about 230 million steps instead of 50 trillion: *two seconds instead of six days*.
 
 ## Quicksort: sort by "smaller" and "larger"
 

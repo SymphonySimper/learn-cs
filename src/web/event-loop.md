@@ -123,7 +123,7 @@ naive shows: results for a
 careful shows: results for ab
 ```
 
-`fetch` accepts the same `signal`. `AbortSignal.timeout(5000)` gives a time limit; `fetch` has none by itself. And `fetch` does *not* reject upon a 404 or 500: check `response.ok`.
+`fetch` accepts the same `signal`. `AbortSignal.timeout(5000)` gives a time limit; `fetch` has none by itself. And `fetch` does *not* reject on a 404 or 500: check `response.ok`.
 
 ## Long work
 

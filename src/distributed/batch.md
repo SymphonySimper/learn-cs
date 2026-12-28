@@ -82,7 +82,7 @@ Today one rarely writes this by hand, but rather SQL or data frames, and an opti
 
 - **Broadcast join**: the small table is sent to all. No shuffle of the large one.
 - **Shuffle join**: both are distributed by key.
-- **Skew**: one key has 30% of all rows (`country = 'US'`, or `NULL`!). One worker toils while 999 wait. Remedy: **salting**, i.e. splitting the key into `US_0` … `US_9`, and copying the other side ten times.
+- **Skew**: one key has 30% of all rows (`country = 'US'`, or `NULL`!). One worker is still busy while 999 wait. Remedy: **salting**, i.e. splitting the key into `US_0` … `US_9`, and copying the other side ten times.
 
 ## Graphs
 

@@ -12,7 +12,7 @@ The **edge function** from the maths part (the 2D cross product):
 
 \\[ E(a, b, p) = (b_x - a_x)(p_y - a_y) - (b_y - a_y)(p_x - a_x) \\]
 
-It is positive on one side of the edge and negative on the other, and its size is twice the area of the triangle \\( a, b, p \\). If a point lies on the same side of all three edges, it is inside.
+It is positive on one side of the edge and negative on the other, and its size is twice the area of the triangle \\( a, b, p \\). If a point is on the same side of all three edges, it is inside.
 
 And as a gift: the three areas divided by the total are the **barycentric coordinates**, the weights for interpolating between the corners.
 

@@ -80,7 +80,7 @@ IP addresses, amount and timing of data, and the site's name in the ClientHello 
 | hostname mismatch | The name is missing in the certificate (`www`!) |
 | self-signed certificate | Nobody known vouches for it; or a company proxy is opening your traffic |
 
-Never "solve" these with `verify=False` or `-k` in production. Then you have encryption, but to whomever.
+Never "solve" these with `verify=False` or `-k` in production. Then the connection is encrypted, but you do not know who is at the other end.
 
 ```bash
 openssl s_client -connect example.org:443 -servername example.org </dev/null | openssl x509 -noout -subject -issuer -dates

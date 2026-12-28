@@ -78,7 +78,7 @@ The other way round, too: **design proteins** with diffusion models that never e
 
 - **Phylogenetics**: family trees from differences. (With viruses, in real time.)
 - **Single cells**: which genes are active in each of a million cells? Tables 1,000,000 × 20,000, PCA and UMAP.
-- **Genome-wide studies**: a million tests at the same time. With p < 0.05, you get 50,000 false hits, hence 5·10⁻⁸ as a threshold.
+- **Genome-wide studies**: a million tests at the same time. With p < 0.05, you get 50,000 false hits, so the threshold is 5·10⁻⁸.
 - **Medicines**: search billions of molecules on the computer before anything goes to the laboratory.
 - **CRISPR**: *editing* DNA. Search for places with similar text is a string-matching problem with consequences.
 - **Neuroscience**: maps of all connections (*connectome*): the fruit fly brain, 140,000 neurons, was completed in 2024.

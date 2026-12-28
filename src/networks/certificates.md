@@ -156,7 +156,7 @@ A private key has been stolen. What now? In theory, the CA revokes the certifica
 - **OCSP**: the client asks the CA about each certificate. Slow, and tells the CA who visits what. If the CA does not answer, most clients let it pass (*soft fail*), so an attacker only has to block the question. It is on its way out: Let's Encrypt switched its OCSP service off in 2025.
 - Browsers today distribute compressed lists themselves.
 
-The honest summary: revocation works poorly. That is why the industry is shortening the *lifetime* instead. The maximum for public certificates is being cut in steps, down to 47 days in 2029. Whoever still renews by hand will have to stop.
+The honest summary: revocation works poorly. That is why the industry is shortening the *lifetime* instead. The maximum for public certificates is being cut in steps, down to 47 days in 2029. Anyone who still renews by hand will have to stop.
 
 ## Renewal
 

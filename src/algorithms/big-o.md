@@ -2,7 +2,7 @@
 
 An **algorithm** is a precise recipe that solves a problem in a finite number of steps. Many recipes solve the same problem, and the difference between a good and a bad one can be the difference between a millisecond and the age of the universe. We need a way to compare them that does not depend on the machine.
 
-If algorithms have always been your weak spot, you're in the right place. The chapters called "step by step" work through everything by hand first, and [problem patterns and a practice path](practice.md) says in what order to read this part and what to practise.
+If algorithms have always been your weak spot, you're in the right place. The chapters called "step by step" work through everything by hand first. And [problem patterns and a practice path](practice.md) says in what order to read this part and what to practise.
 
 ## Counting steps as the input grows
 

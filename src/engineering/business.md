@@ -56,7 +56,7 @@ refused: typing error: does not balance
 100.00 divided by three: [3334, 3333, 3333] | naive: [33.33, 33.33, 33.33]
 ```
 
-Corrections are *counter-bookings*, never edits. It's an append-only log with derived state, and thus event sourcing, 500 years before the word. Whoever builds a wallet, credits or billing should do it like this rather than with one column `balance`.
+Corrections are *counter-bookings*, never edits. It's an append-only log with derived state, so it was event sourcing, 500 years before the word. If you build a wallet, credits or billing, do it like this rather than with one column `balance`.
 
 ## Low-code
 

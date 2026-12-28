@@ -20,7 +20,7 @@ power on
 
 **3. Boot loader.** UEFI understands a simple file system. It opens a special partition (the **EFI system partition**, formatted as FAT) and starts a program from it, such as GRUB or systemd-boot. This lets you choose a system, and then loads the kernel into memory, together with a small temporary file system, the **initramfs**.
 
-(On an old BIOS, the loader had to fit into the first 512 bytes of the disk. Hence the multi-stage loaders with odd names.)
+(On an old BIOS, the loader had to fit into the first 512 bytes of the disk. That is why loaders have several stages with odd names.)
 
 **4. Kernel.** It unpacks itself, sets up page tables and interrupt handlers, wakes the other cores, and starts its drivers. Here is a chicken-and-egg problem: the driver for the disk may itself be on the disk. That is what the initramfs is for. It contains the few drivers and tools needed to reach the real **root file system**.
 

@@ -134,7 +134,7 @@ The lesson: **the difficult part is money**. Bandwidth and storage determine the
 
 | Pattern | Where |
 |---|---|
-| Compute beforehand or upon request | 1, 3, 8 |
+| Compute beforehand or on request | 1, 3, 8 |
 | Object store for content, database for metadata | 3 |
 | One owner per key gives order | 2, 4, 7 |
 | Hold with a time limit | 4, 5 |

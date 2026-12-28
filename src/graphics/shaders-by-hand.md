@@ -154,7 +154,7 @@ the card finds all pixels within the triangle, and blends the corner values
 picture
 ```
 
-The *blending* in the middle is important: if one corner is red and another blue, the pixels in between get the shades in between without asking. Likewise with texture coordinates: each corner says which place in the picture belongs to it, and each pixel gets its own.
+The *blending* in the middle is important: if one corner is red and another blue, the pixels in between get the shades in between without asking. It is the same with texture coordinates: each corner says which place in the picture belongs to it, and each pixel gets its own.
 
 And how does light come in? "How directly does my surface face the lamp?" is one multiplication per axis, a **dot product**: `max(dot(normal, to_light), 0.0)`. That's already half of all 3D shading ([light](lighting.md)).
 
@@ -163,7 +163,7 @@ The third kind, the **compute shader**, has nothing to do with pixels. It calcul
 ## Why shader code looks so strange
 
 - **Everything between 0 and 1**, or −1 and 1. Then things can be multiplied and mixed without converting.
-- **Hardly any `if`.** Pixels are processed in groups that carry out the same instruction. If they go different ways, both ways cost time. Hence `step`, `mix`, `clamp`.
+- **Hardly any `if`.** Pixels are processed in groups that carry out the same instruction. If they go different ways, both ways cost time. So shaders use `step`, `mix` and `clamp` instead.
 - **No `print`.** To see a value, *make it a colour*: `colour = vec4(vec3(d), 1.0)`. This is how professionals debug too.
 - **Short names**: `p` point, `uv` place, `d` distance, `n` normal, `t` time or way along the ray.
 

@@ -103,8 +103,8 @@ Separation concerns more than tables: the *cache key* must contain the tenant, a
 - **Support staff** want to see what the customer sees (**impersonation**): with a reason, limited in time, logged, visible to the customer. Never through their password.
 - **Break glass**: emergency access with an alarm.
 - **Service accounts**: whom do they belong to when the person leaves?
-- **Shared links**: whoever has the link has the right. With expiry and withdrawal.
-- **Separation of duties**: whoever enters a payment may not approve it. A protection against fraud, and against mistakes.
+- **Shared links**: anyone who has the link has the right. With expiry and withdrawal.
+- **Separation of duties**: the person who enters a payment may not approve it. A protection against fraud, and against mistakes.
 - **Audit log**: who did what, when, on whose behalf. Append only.
 
 ## Testing
@@ -136,7 +136,7 @@ Two users and two tenants in every test database. For each endpoint automaticall
 <details><summary>Answers</summary>
 
 1. At the very beginning, before any reason for yes is looked for: *deny beats allow*.
-2. If numbers are only unique per tenant, customers see each other's invoices. And even with unique ones: whoever hits the cache has skipped the check. Key with the tenant, check before reading.
+2. If numbers are only unique per tenant, customers see each other's invoices. And even with unique ones: an answer from the cache has skipped the check. Key with the tenant, check before reading.
 3. ReBAC: (person, boss, person), (project, owner, person), and a rule that joins them.
 
 </details>

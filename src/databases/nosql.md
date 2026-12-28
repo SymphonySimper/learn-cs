@@ -10,7 +10,7 @@ The database gets simpler, and the application more complicated. Everything you 
 
 ## The families
 
-**Key–value.** A huge hash table. `get(key)`, `put(key, value)`, very fast, easy to distribute, no searching in the value. Redis/Valkey (in memory, with lists, sets, sorted sets), DynamoDB, etcd (small and strongly consistent, for configuration). For: sessions, caches, counters, rate limits.
+**Key–value.** This is a huge hash table with `get(key)` and `put(key, value)`. It is very fast and easy to distribute, but you cannot search inside the values. Examples are Redis/Valkey (in memory, with lists, sets and sorted sets), DynamoDB, and etcd (small and strongly consistent, for configuration). Use it for sessions, caches, counters and rate limits.
 
 **Documents.** The value is JSON, and the database can look inside. MongoDB, Firestore, CouchDB. Things that are read together are stored together.
 
@@ -21,7 +21,7 @@ The database gets simpler, and the application more complicated. Everything you 
 
 Embed or refer? Embed what belongs to it and stays bounded (lines of an order). Refer to what is shared or grows without limit (all comments of a user).
 
-**Wide column.** Cassandra, ScyllaDB, HBase, Bigtable. A key has two parts: the **partition key** decides on which machine, and the **clustering key** the order within. Ideal for "the last 50 messages of chat X". Built on LSM-trees, for enormous writing rates.
+**Wide column.** Examples are Cassandra, ScyllaDB, HBase and Bigtable. A key has two parts. The **partition key** decides which machine holds the row, and the **clustering key** decides the order of the rows there. This is ideal for "the last 50 messages of chat X". These databases are built on LSM-trees, so they can take in a very large number of writes.
 
 **Graph.** Neo4j. Nodes and edges, for questions over many steps: "friends of friends who know somebody at company X". For two or three steps, SQL with recursion is enough.
 

@@ -50,7 +50,7 @@ Before running, the module is **validated** in a single pass: the types on the s
 
 An error *within* the module can still destroy the module's own data. But it doesn't get out.
 
-(The bounds check costs almost nothing: 32-bit addresses in a reserved area of 8 GB. Whatever lies outside hits pages that do not exist, and the MMU reports it.)
+(The bounds check costs almost nothing: 32-bit addresses in a reserved area of 8 GB. Whatever is outside hits pages that do not exist, and the MMU reports it.)
 
 ## From Rust
 
@@ -93,7 +93,7 @@ Wasm is a small, fast, safe sandbox that starts in microseconds. That is attract
 - **Plugins**: a program runs extensions of strangers without danger (Envoy, Zed, Figma, databases).
 - **Serverless at the edge**: Cloudflare, Fastly. Instead of starting a container (100 ms and more), an instance in under 1 ms.
 - **WASI**: standardised interface to files, network, clock. *Capability-based*: a module may open only the folder it was handed.
-- **Component model**: modules in different languages exchange real types (strings, lists, records) by means of an interface description (WIT).
+- **Component model**: modules in different languages exchange real types (strings, lists, records) through an interface description (WIT).
 
 Runtimes: Wasmtime, Wasmer, WasmEdge.
 
@@ -105,7 +105,7 @@ Runtimes: Wasmtime, Wasmer, WasmEdge.
 | Linear memory | The one byte array |
 | Import, export | From outside; to the outside |
 | WAT | Text form |
-| Trap | Abort upon an error |
+| Trap | Abort on an error |
 | Glue code | JavaScript that translates between the two |
 | Emscripten, wasm-bindgen | Tools for C/C++; for Rust |
 | WASI | System interface |

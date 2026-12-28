@@ -122,11 +122,11 @@ So a JIT can beat an ahead-of-time compiler at times: it knows the actual types,
 | Deploying | per platform | once |
 | Where forbidden | | iOS apps, hardened systems |
 
-Short-lived programs (command-line tools, serverless functions) suffer from warm-up. Hence GraalVM Native Image compiles Java in advance.
+Short-lived programs (command-line tools, serverless functions) suffer from warm-up. That is why GraalVM Native Image compiles Java in advance.
 
 ## Security
 
-A JIT makes data executable, which attackers love. Hence W^X (memory is writable *or* executable), random placement, and more and more often a separate process or a sandbox. A considerable part of all browser exploits goes through mistakes in JIT optimisations: a check that was removed because it was "unnecessary".
+A JIT makes data executable, which attackers love. The defences are W^X (memory is writable *or* executable), random placement, and more and more often a separate process or a sandbox. A considerable part of all browser exploits goes through mistakes in JIT optimisations: a check that was removed because it was "unnecessary".
 
 ## Jargon you can now read
 

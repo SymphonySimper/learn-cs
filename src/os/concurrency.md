@@ -64,11 +64,11 @@ Relatives:
 - **Livelock**: everyone is active and nobody makes progress, like two people dodging the same way in a corridor. The cure is randomness: wait for a random time.
 - **Starvation**: one never gets its turn.
 
-A deadlock can also happen with one lock (locking it twice in the same thread), with a full thread pool whose tasks wait for other tasks in the same pool, or between two services that call each other.
+A deadlock can also happen with one lock, if the same thread locks it twice. It can happen in a full thread pool, if its tasks wait for other tasks in the same pool. And it can happen between two services that call each other.
 
 ## Without locks
 
-If a thread is paused while holding a lock, everybody waits. **Lock-free** structures avoid this by means of atomics. The basic pattern: read the current state, compute the new one, and install it with compare-and-swap. If somebody was faster, try again.
+If a thread is paused while holding a lock, everybody waits. **Lock-free** structures avoid this with atomics. The basic pattern: read the current state, compute the new one, and install it with compare-and-swap. If somebody was faster, try again.
 
 ```c
 #include <stdatomic.h>

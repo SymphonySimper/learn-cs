@@ -80,7 +80,7 @@ One sum is worth knowing by heart:
 
 \\[ \sum\_{i=1}^{n} i = \frac{n(n+1)}{2} \\]
 
-To see why, write the numbers 1 to \\( n \\) in a row, and below them the same numbers backwards. Each of the \\( n \\) columns adds to \\( n + 1 \\). You counted everything twice, so halve it. This sum is the cost of every doubly nested loop where the inner loop starts at the outer index, and so it is the reason that comparing all pairs in a list is slow.
+To see why, write the numbers 1 to \\( n \\) in a row, and below them the same numbers backwards. Each of the \\( n \\) columns adds to \\( n + 1 \\). You counted everything twice, so halve it. This sum is the cost of a loop inside a loop, where the inner one starts at the outer index. That is why comparing all pairs in a list is slow.
 
 ## Other notation you will meet
 

@@ -8,7 +8,7 @@ Going from a to b to c, do you turn left or right? The cross product answers:
 
 \\[ (b_x - a_x)(c_y - a_y) - (b_y - a_y)(c_x - a_x) \\]
 
-Positive: left (anticlockwise). Negative: right. Zero: on a line. The value is also twice the area of the triangle. Most of 2D geometry is built from this.
+If the result is positive, the turn goes left (anticlockwise). If it is negative, the turn goes right. If it is zero, the three points are on one line. The value is also twice the area of the triangle. Most of 2D geometry is built from this.
 
 **Do two segments cross?** a and b must be on different sides of the line cd, and c and d on different sides of ab.
 
@@ -113,7 +113,7 @@ On the earth, straight-line formulas are wrong. Use the **haversine** formula fo
 | BVH, octree, k-d tree | Hierarchies over objects or space |
 | Morton, Z-order, Hilbert | Space-filling curves |
 | Tessellation | Division into simple shapes, usually triangles |
-| Robustness | Being correct in spite of rounding |
+| Robustness | Being correct despite rounding |
 
 ## Exercises
 

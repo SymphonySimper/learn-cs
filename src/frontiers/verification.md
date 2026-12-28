@@ -158,7 +158,7 @@ fn binary_search(a: &[u64], x: u64) -> (r: Option<usize>)
 
 <details><summary>Answers</summary>
 
-2. One that never lets anybody in. You also need *liveness*: whoever wants to gets in some time.
+2. One that never lets anybody in. You also need *liveness*: everyone who wants to get in does so at some point.
 3. If x is in the array, then its place is in [lo, hi).
 
 </details>

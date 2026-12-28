@@ -56,7 +56,7 @@ console.log(diff(view({ count: 2, items: ["a", "b"] }), view({ count: 2, items: 
 
 Look at the second result. One entry was inserted at the front, and *all* rows are changed, since position is compared with position. If there are input fields inside, the text ends up in the wrong row. That is why lists need a **`key`**: a stable identity from the data. Never the index!
 
-Trade-off: easy to understand, but it computes a lot that did not change. Hence `memo` and `useMemo`, or the React compiler, which inserts these by itself.
+Trade-off: easy to understand, but it computes a lot that did not change. That is why there are `memo` and `useMemo`, which skip work, and the React compiler, which adds them for you.
 
 ## Solution 2: signals (Solid, Vue, Svelte 5, Angular)
 
@@ -131,7 +131,7 @@ And: **compute what can be computed.** `fullName` in its own state besides `firs
 
 An effect connects to the world *outside*: subscribe, set the title, start a timer. It has a cleanup. It is **not** for deriving state from state. "If `a` changes, set `b`" as an effect is nearly always a mistake. Compute `b`, or change both in the event handler.
 
-React's rules of hooks (not in conditions, always in the same order) come from its implementation: the state lies in a list and is found by *number*.
+React's rules of hooks (not in conditions, always in the same order) come from its implementation: the state is in a list and is found by *number*.
 
 ## Which one?
 

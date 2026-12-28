@@ -17,7 +17,7 @@ A CPU core can do several operations in a quarter of a nanosecond. Fetching a nu
 It works because of **locality**:
 
 - **Temporal**: what you used, you will probably use again soon.
-- **Spatial**: what lies next to it, you will probably use as well.
+- **Spatial**: what is next to it, you will probably use as well.
 
 ## Cache lines
 

@@ -4,7 +4,7 @@ Some of the ideas in modern cryptography sound impossible. Prove that you know s
 
 ## Commitments
 
-Play "rock, paper, scissors" over the phone. Whoever speaks second wins. The solution: both first send `hash(choice + random)`, and then reveal both. The hash **binds** (you cannot change your mind) and **hides** (nobody sees it beforehand).
+Play "rock, paper, scissors" over the phone. The one who speaks second wins. The solution: both first send `hash(choice + random)`, and then reveal both. The hash **binds** (you cannot change your mind) and **hides** (nobody sees it beforehand).
 
 ```python
 import hashlib, secrets

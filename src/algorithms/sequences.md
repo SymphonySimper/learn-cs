@@ -18,7 +18,7 @@ An **abstract data type** (ADT) says *what* the operations are ("a stack has pus
 
 The table makes lists look good for inserting. In practice, finding the place takes O(n) with a cache miss per step, while shifting an array moves 64 bytes per instruction or so. **Arrays win for nearly everything.** Bjarne Stroustrup, who made C++, likes to demonstrate this.
 
-Linked lists are right when the items are already elsewhere in memory and belong to several lists at once (kernels do this), when you must not move items, for free lists, for LRU caches, and in lock-free structures.
+Linked lists are right in a few cases. The items may already be elsewhere in memory and belong to several lists at once (kernels do this). Or the items must not move. You also find them in free lists, LRU caches and lock-free structures.
 
 ## Dynamic array
 

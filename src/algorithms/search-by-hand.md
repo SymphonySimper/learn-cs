@@ -165,7 +165,7 @@ The same program solves "largest island", "fill with colour", "how many groups o
 1. **`seen` forgotten**: it runs for ever, or until the stack overflows.
 2. **Marked too late** (when taking out instead of when putting in): the same room stands in the queue many times.
 3. **DFS for the shortest way.** It finds *a* way.
-4. **Started only once**, although the graph has several separate parts. Hence the loop over all nodes, as with the islands.
+4. **Started only once**, although the graph has several separate parts. That is why we loop over all nodes, as with the islands.
 
 ## What it costs
 

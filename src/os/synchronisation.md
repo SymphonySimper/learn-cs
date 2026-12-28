@@ -49,7 +49,7 @@ Advice that prevents most trouble:
 - Release the lock on every path, also on errors. Languages help with this: `defer` in Go, `with` in Python, scope guards in C++ and Rust.
 - Protect the whole invariant. If a transfer takes from A and gives to B, both changes belong into one critical section, or somebody will see the money vanish.
 
-How does it work? Inside is an atomic flag. If the lock is free, a single compare-and-swap takes it, in about 20 ns, without the kernel. If it is taken, the thread asks the kernel to put it to sleep (on Linux, by a **futex**, "fast userspace mutex"), and whoever unlocks wakes it.
+How does it work? Inside is an atomic flag. If the lock is free, a single compare-and-swap takes it, in about 20 ns, without the kernel. If it is taken, the thread asks the kernel to put it to sleep (on Linux, by a **futex**, "fast userspace mutex"), and the thread that unlocks wakes it.
 
 A **spinlock** does not sleep but tries again in a loop. It pays only if the wait is shorter than a context switch and the holder is surely running. That is true inside the kernel, and seldom in applications. Many mutexes spin briefly and then sleep.
 
@@ -120,7 +120,7 @@ This is the **bounded buffer**, or producer–consumer queue, the most useful st
 
 **Barrier**: everybody waits until everybody has arrived. Common in simulations: compute step n, wait, exchange, compute step n + 1.
 
-**Once**: run an initialisation exactly once, whoever comes first.
+**Once**: run an initialisation exactly once, no matter which thread comes first.
 
 **Atomics**: for single numbers and flags. See the chapter on multicore.
 

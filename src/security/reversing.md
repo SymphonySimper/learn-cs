@@ -113,7 +113,7 @@ What people overlook:
 
 ## What it's good for
 
-Analysing malware, finding holes, keeping old hardware alive (drivers without documentation), opening your own old files, checking whether an app does what it says, and understanding what the compiler made of your code (→ godbolt.org). Whoever has read a decompiled program of their own never again trusts "nobody will see that in the binary".
+Analysing malware, finding holes, keeping old hardware alive (drivers without documentation), opening your own old files, checking whether an app does what it says, and understanding what the compiler made of your code (→ godbolt.org). Anyone who has read a decompiled program of their own never again trusts "nobody will see that in the binary".
 
 ## Jargon you can now read
 

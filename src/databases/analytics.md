@@ -86,7 +86,7 @@ It is a graph of dependent jobs, run each night by an **orchestrator** (Airflow,
 
 ## Storage and computing separated
 
-In the past, the data lay on the computers that computed. Today it lies in an **object store** (S3), cheap and unlimited, and computers are rented when needed: Snowflake, BigQuery. If nobody asks, you pay only for storage.
+In the past, the data lay on the computers that computed. Today it is in an **object store** (S3), cheap and unlimited, and computers are rented when needed: Snowflake, BigQuery. If nobody asks, you pay only for storage.
 
 - **Parquet**: an open column format as a file. With zone maps and compression.
 - **Data lake**: many such files in an object store. Danger: "data swamp".

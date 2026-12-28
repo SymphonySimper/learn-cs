@@ -99,7 +99,7 @@ The simple world of interleavings is called **sequential consistency**. What the
 
 ## Acquire and release
 
-You rarely want total order, which is expensive. Usually you want one thing: *publish some data, then raise a flag, and whoever sees the flag must see the data.*
+You rarely want total order, which is expensive. Usually you want one thing: *publish some data, then raise a flag, and every thread that sees the flag must see the data.*
 
 ```c
 #include <pthread.h>

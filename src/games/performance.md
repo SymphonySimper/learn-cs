@@ -135,7 +135,7 @@ Test on the *weakest* device you support. On a phone, additionally: heat. After 
 
 1. Nothing, except less power consumption.
 2. 30 → 35 saves 4.8 ms, 200 → 235 saves 0.7 ms. Calculate in milliseconds.
-3. When changing the level. Lifetime by group: frame, level, whole game.
+3. When changing the level. So group memory by how long it is needed: for one frame, for the level, or for the whole game.
 
 </details>
 

@@ -88,7 +88,7 @@ A virtual network card takes the packets, the program encrypts them, and the oth
 
 What it is good for: into the company network from outside, connecting two sites, protection in an untrusted Wi-Fi. What it is not: anonymity. You shift the trust from your operator to the VPN provider, who now sees what the operator saw.
 
-**Tor** goes through three relays, with a layer of encryption for each (**onion routing**). The first knows who you are, the last where you want to go, and none knows both. Whoever can watch both ends can still compare timing.
+**Tor** goes through three relays, with a layer of encryption for each (**onion routing**). The first knows who you are, the last where you want to go, and none knows both. Anyone who can watch both ends can still compare timing.
 
 An **SSH tunnel** is the small solution for everyday use:
 

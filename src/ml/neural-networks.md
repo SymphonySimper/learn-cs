@@ -98,7 +98,7 @@ PyTorch, JAX and the others do exactly this, only with whole matrices rather tha
 
 ## In matrices
 
-A layer: \\( a = g(Wx + b) \\). A whole batch: \\( A = g(XW + b) \\). Training is thus above all **matrix multiplication**, which is precisely what GPUs can do.
+A layer: \\( a = g(Wx + b) \\). A whole batch: \\( A = g(XW + b) \\). So training is above all **matrix multiplication**, which is precisely what GPUs can do.
 
 ## In PyTorch
 

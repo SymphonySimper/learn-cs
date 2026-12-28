@@ -124,7 +124,7 @@ For this you need the state of the previous frame. Collect events and process th
 What separates "works" from "feels good" is often a matter of a few milliseconds of generosity:
 
 - **Coyote time**: jumping is still allowed 100 ms after leaving the edge.
-- **Jump buffer**: pressed 100 ms *before* landing? Jump upon landing.
+- **Jump buffer**: pressed 100 ms *before* landing? Jump on landing.
 - **Variable height**: let go early, jump lower.
 - **Response at once**: animation, sound, even if the effect comes later.
 

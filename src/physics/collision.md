@@ -80,7 +80,7 @@ In 3D, the cross products of all pairs of edges have to be tested as well, for t
 
 SAT needs normals. What about capsules, cylinders, or a cloud of points? **GJK** (Gilbert, Johnson, Keerthi) needs only one function for each shape: **support(d)**, "which point is furthest in direction d?".
 
-The idea: subtract the shapes from one another, \\( A \ominus B = \\{a - b\\} \\) (**Minkowski difference**). They touch exactly if this set contains the *origin*. You never compute the whole set. You search for the origin with a triangle (3D: tetrahedron), always replacing the corner that is furthest away. After a few steps: found, or it's certain that it lies outside. **EPA** then determines the depth.
+The idea: subtract the shapes from one another, \\( A \ominus B = \\{a - b\\} \\) (**Minkowski difference**). They touch exactly if this set contains the *origin*. You never compute the whole set. You search for the origin with a triangle (3D: tetrahedron), always replacing the corner that is furthest away. After a few steps: found, or it's certain that it is outside. **EPA** then determines the depth.
 
 ## Contact points
 

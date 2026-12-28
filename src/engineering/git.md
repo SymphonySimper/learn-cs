@@ -1,6 +1,6 @@
 # Git from the inside
 
-Most people learn Git as a list of magic spells, and when something goes wrong, they delete the folder and clone again. But Git is a small, elegant data structure with an awkward user interface. Whoever knows the data structure needs hardly any spells.
+Most people learn Git as a list of magic spells, and when something goes wrong, they delete the folder and clone again. But Git is a small, elegant data structure with an awkward user interface. Once you know the data structure, you need hardly any spells.
 
 ## Four kinds of object
 

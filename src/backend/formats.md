@@ -40,7 +40,7 @@ admin
 - **No binary data.** Base64 makes them a third larger.
 - **`null` ≠ missing.** With `PATCH`: "delete the phone number" or "unchanged"? Define it.
 - **Duplicate keys** aren't forbidden, and each parser takes another one. If the checking service reads the first and the executing one the last, that's a security hole.
-- No comments, no trailing comma. Hence JSON5 and JSONC for configuration.
+- No comments, no trailing comma. That is why JSON5 and JSONC exist for configuration.
 - **NDJSON / JSON Lines**: one object per line. For logs and streams, since you needn't read everything to the end.
 
 **JSON Schema** describes what's allowed. Check at the *boundary* of your system, and work with proper types inside ("parse, don't validate").

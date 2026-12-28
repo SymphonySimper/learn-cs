@@ -1,6 +1,6 @@
 # DevOps in practice
 
-Once there were two departments. **Development** was rewarded for change, and **operations** for nothing changing. They threw software over a wall at one another, and both were right. **DevOps** is the insight that this is *one* job: whoever builds it also runs it, and what's done by hand is automated.
+Once there were two departments. **Development** was rewarded for change, and **operations** for nothing changing. They threw software over a wall at one another, and both were right. **DevOps** is the insight that this is *one* job: the people who build it also run it, and what's done by hand is automated.
 
 It isn't a tool, and strictly speaking not a job title either, although there are adverts for it. The related words: **SRE** (Google's version, with error budgets and software methods), **platform engineering** (a team builds the paved road for the others).
 
@@ -15,7 +15,7 @@ Research over many years (DORA, book *Accelerate*) found four that go with good 
 | **Change failure rate** | few percent |
 | **Time to restore** | under an hour |
 
-The surprise: speed and stability do *not* contradict each other. Whoever delivers often delivers small, and small things are easy to understand and take back.
+The surprise: speed and stability do *not* contradict each other. Teams that deliver often deliver small changes, and small things are easy to understand and take back.
 
 ## One change, from beginning to end
 
@@ -26,7 +26,7 @@ The surprise: speed and stability do *not* contradict each other. Whoever delive
 5. **Production, 1%** (canary). Compare the error rate and latency with the old version, automatically.
 6. 10%, 50%, 100%. Or back, in seconds.
 7. The feature is still off (**feature flag**). It's switched on for staff, then for everybody. The flag is deleted after two weeks.
-8. **Watch** for a while. Whoever wrote it, looks.
+8. **Watch** for a while. The person who wrote it does this.
 
 ## Ways of delivering
 
@@ -145,7 +145,7 @@ Somebody is **on call**. The pager rings at 3 a.m.:
 
 A **runbook** per alarm: what does it mean, what do I look at, what do I do? If the steps are always the same, make a program out of it.
 
-Healthy: at most one or two incidents per shift, and every alarm needs an action. **Alarm fatigue** is dangerous: whoever is woken 40 times for nothing sleeps through the 41st.
+Healthy: at most one or two incidents per shift, and every alarm needs an action. **Alarm fatigue** is dangerous: anyone who is woken 40 times for nothing sleeps through the 41st.
 
 ## Toil
 
@@ -186,7 +186,7 @@ A small team needs: Git, CI with tests, one command to deploy, one to go back, b
 <details><summary>Answers</summary>
 
 2. You look several times and deploy every day. At 5%, every seventh good version would be stopped (1 − 0.95³ = 14%).
-4. If the database has been changed irreversibly, or data in a new format have already been written that the old version can't read. Hence expand/contract.
+4. If the database has been changed irreversibly, or data in a new format have already been written that the old version can't read. That is why you use expand/contract.
 
 </details>
 

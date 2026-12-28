@@ -100,7 +100,7 @@ The price: the clock grows with the number of nodes.
 
 Spanner's **TrueTime** does not say "it is 12:00:00.000", but "it is *between* 11:59:59.997 and 12:00:00.003". GPS receivers and atomic clocks in each data centre keep the interval at a few milliseconds.
 
-When committing, a transaction takes the upper end as its timestamp and **waits until this moment has certainly passed**. Thus the order of timestamps is the true order, worldwide. Uncertainty is converted into waiting time. AWS now offers clocks accurate to microseconds, so that others can do this too.
+When committing, a transaction takes the upper end as its timestamp and **waits until this moment has certainly passed**. So the order of timestamps is the true order, worldwide. Uncertainty is converted into waiting time. AWS now offers clocks accurate to microseconds, so that others can do this too.
 
 ## Unique, sortable IDs
 
@@ -115,7 +115,7 @@ UUIDv7:     | 48 bits milliseconds | 74 bits random (+ version) |       = 128 bi
 
 ## A snapshot of the whole
 
-How do you photograph the state of a running system without stopping it? You can't take a picture everywhere at the same moment. **Chandy–Lamport**: a node saves its state and sends a *marker* on all lines. Whoever gets a marker for the first time does the same, and records what still arrives on the other lines before their markers. The result is a **consistent cut**: perhaps never a true moment, but a possible one, without effects that lack their cause. Apache Flink takes its backups like this.
+How do you photograph the state of a running system without stopping it? You can't take a picture everywhere at the same moment. **Chandy–Lamport**: a node saves its state and sends a *marker* on all lines. Each node that gets a marker for the first time does the same, and records what still arrives on the other lines before their markers. The result is a **consistent cut**: perhaps never a true moment, but a possible one, without effects that lack their cause. Apache Flink takes its backups like this.
 
 ## Jargon you can now read
 

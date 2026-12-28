@@ -36,7 +36,7 @@ HTTP is **stateless**: each request stands alone, and the server need not rememb
 | PATCH | change a part | no | not necessarily |
 | OPTIONS | what is allowed? | yes | yes |
 
-**Safe**: changes nothing. **Idempotent**: twice has the same effect as once. This is not pedantry. Browsers, proxies and libraries repeat GETs on their own, and crawlers follow every link. Whoever deletes something with a GET link will one day find everything deleted.
+**Safe**: changes nothing. **Idempotent**: twice has the same effect as once. This is not pedantry. Browsers, proxies and libraries repeat GETs on their own, and crawlers follow every link. If you delete things with a GET link, you will one day find everything deleted.
 
 If the answer to a POST gets lost, you do not know whether the order was placed. The solution: the client sends an **idempotency key**, and the server recognises repeats.
 

@@ -1,6 +1,6 @@
 # Performance engineering
 
-Making programs fast is less a matter of tricks than of method. Whoever guesses is nearly always wrong, even after twenty years.
+Making programs fast is less a matter of tricks than of method. People who guess are nearly always wrong, even after twenty years.
 
 ## First: how fast could it be?
 

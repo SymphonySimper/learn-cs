@@ -50,7 +50,7 @@ And real stop buttons are wired so that current flows when they're *not* pressed
 
 **Protocols**: **Modbus** (1979, simple, no protection whatsoever), **PROFINET**, **EtherCAT** (the frame passes through all devices, each reads and writes in flight), **OPC UA** (modern, typed, encrypted; the bridge to IT).
 
-**OT and IT**: operational technology lives 20–30 years, can't be updated at night, and availability comes before everything else. Protocols without passwords were fine as long as nothing was connected. **Stuxnet** (2010) destroyed centrifuges while the screens showed normal values. Hence separated networks and one-way gateways ([company networks](../networks/enterprise.md)).
+**OT and IT**: operational technology lives 20–30 years, can't be updated at night, and availability comes before everything else. Protocols without passwords were fine as long as nothing was connected. **Stuxnet** (2010) destroyed centrifuges while the screens showed normal values. That is why networks are separated, with and one-way gateways ([company networks](../networks/enterprise.md)).
 
 **Predictive maintenance**: measure vibration, FFT ([signals](../media/signals.md)), recognise a bearing by its frequency weeks before it breaks.
 
@@ -58,7 +58,7 @@ And real stop buttons are wired so that current flows when they're *not* pressed
 
 A modern car has 50–100 control units and over 100 million lines of code.
 
-- **CAN bus**: all on two wires, no addresses, but message numbers. The *lower number wins*, and without a collision destroying anything: a 0 overrides a 1 on the wire, and whoever sends 1 and reads 0 falls silent. Brakes have low numbers, the radio high ones.
+- **CAN bus**: all on two wires, no addresses, but message numbers. The *lower number wins*, and without a collision destroying anything: a 0 overrides a 1 on the wire, and a sender that writes 1 but reads 0 stops sending. Brakes have low numbers, the radio high ones.
 - CAN has **no sender authentication**. In 2015, researchers drove a Jeep into a ditch over the internet, through the radio.
 - **Automotive Ethernet** for cameras, **LIN** for windows, **UDS/OBD-II** for diagnosis.
 - **AUTOSAR**: common architecture. The trend: few large computers instead of 100 small ones, and updates over the air ("software-defined vehicle").

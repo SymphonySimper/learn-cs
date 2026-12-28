@@ -82,7 +82,7 @@ together old:  17.0% new:   9.2%
 
 The new page is better on mobile *and* on desktop, yet worse overall. No arithmetic error: the new one was shown mostly on phones, where little is bought anyway. That's **Simpson's paradox**. A changed *mix* looks like a changed *behaviour*.
 
-Hence the method for "why did the number move?":
+This gives the method for "why did the number move?":
 
 1. **Is it real?** Did the measuring change, are data missing, is it a public holiday? (Very often, that's it.)
 2. **Is it unusual?** Compare with the same weekday in the last eight weeks, not with yesterday.

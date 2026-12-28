@@ -1,6 +1,6 @@
 # Limits, risks and good use
 
-Language models can write a proof and fail at counting in the same minute. Whoever knows where the edges lie uses them well. (This field changes quickly. Take the *kinds* of limits as lasting, not every individual example.)
+Language models can write a proof and fail at counting in the same minute. If you know where the limits are, you can use them well. (This field changes quickly. Take the *kinds* of limits as lasting, not every individual example.)
 
 ## Why they make things up
 
@@ -56,7 +56,7 @@ Honest advice, especially for someone who is learning from this book:
 - **Privacy**: what do you type in, and where does it go? Read the terms.
 - **Copyright**: training and output, unsettled in many countries.
 - **Work**: tasks shift. Which, and how quickly? Honest answer: nobody knows.
-- **Misuse** for cyberattacks or worse. Hence tests before publication.
+- **Misuse** for cyberattacks or worse. That is why models are tested before they are published.
 - **Energy**: a query costs little, billions of them a lot; data centres are straining electricity grids.
 - **Concentration**: few companies, few countries.
 - **Loss of control** with ever more capable, ever more independent systems. Researchers judge the probability extremely differently. That it's taken seriously by many of them is reason enough to do so.

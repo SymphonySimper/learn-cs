@@ -19,13 +19,19 @@ Not to prove that it's right. But:
 
 Many fast ones, few slow ones. And always: **test behaviour, not the inside.** If a refactoring without any change in behaviour breaks 40 tests, they're testing the wrong thing.
 
-A good test: prepare, do, check. *One* reason to fail. Independent of order, clock, network. A name that says what's broken.
+A good test has three steps: prepare, do, check. It has only *one* reason to fail. It gives the same result in any order, at any time of day, and without a network. And its name says what is broken when it fails.
 
 **Mocks** replace something with a fake. Useful for what's slow, expensive or random (payments, time). Too many, and you're only testing your ideas about the others. Better: real things (a database in a container), or simple in-memory versions.
 
 ## Edge cases
 
-Empty, one, two, very many. 0, −1, maximum. Exactly at the limit, one beside it. Duplicate, unsorted, `null`, Unicode, spaces. Midnight, 29 February, clock change. Twice at the same time. Break off in the middle.
+Go through this list for each function:
+
+- **How many?** None, one, two, very many.
+- **Which numbers?** 0, −1, the largest possible, exactly at a limit, and one beside it.
+- **What contents?** Duplicates, unsorted data, `null`, Unicode, spaces.
+- **When?** Midnight, 29 February, the night the clocks change.
+- **What if it's interrupted?** Two calls at the same time, or a stop in the middle.
 
 ## Property-based testing
 
@@ -117,7 +123,7 @@ await expect(page.getByText("Welcome, Ada")).toBeVisible();
 ```
 
 - **Search as a person does**: by role and label, not by `.btn-3 > div`. This survives a redesign, and it fails if the page isn't accessible either.
-- **Never `sleep(2000)`.** Too short on a slow day, wasted on all others. Wait for the *condition*. Good tools repeat the check by themselves until it holds or time is up (**auto-waiting**). Most unreliable (**flaky**) tests come from this.
+- **Never `sleep(2000)`.** On a slow day the wait is too short, and on all other days it is wasted time. Wait for the *condition* instead. Good tools repeat the check by themselves until it holds or time is up (**auto-waiting**). Most unreliable (**flaky**) tests come from this.
 - **Replace the network** at the edge of the browser: fixed answers, also errors and slow ones.
 - **Visual comparison**: a screenshot against the approved one, pixel by pixel. Finds what no other test sees. Needs the same machine and fonts, or it raises false alarms every day.
 

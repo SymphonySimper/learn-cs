@@ -62,7 +62,7 @@ Since every step pulls only what it needs, `LIMIT 1` ends the entire work early.
 | Hash join | the smaller table into a hash table, then go through the larger | large, equality, no useful index |
 | Merge join | both sorted, then side by side | already sorted, or range conditions |
 
-If the hash table does not fit into memory, both sides are partitioned to disk by hash. Likewise for sorting: sort pieces and merge them (**external merge sort**).
+If the hash table does not fit into memory, both sides are partitioned to disk by hash. Sorting works the same way: sort pieces and merge them (**external merge sort**).
 
 ## The optimiser
 
@@ -70,7 +70,7 @@ Two kinds of decision.
 
 **By rules**, nearly always right: apply filters as early as possible (**predicate pushdown**), read only the needed columns, compute constants in advance, turn subqueries into joins.
 
-**By cost**: ten tables can be joined in millions of orders. For each candidate it *estimates* the number of rows and thus the cost, and it searches with dynamic programming (System R, 1979, the method still used today).
+**By cost**: ten tables can be joined in millions of orders. For each candidate it *estimates* the number of rows and from that the cost, and it searches with dynamic programming (System R, 1979, the method still used today).
 
 The estimate comes from **statistics**: number of rows, distinct values, most frequent values, histograms. `city = 'Paris'` with 100 cities: probably 1%.
 
@@ -102,7 +102,7 @@ Rows are flat, objects have references. An **ORM** (object-relational mapper: Hi
 
 - **Identity map**: the same row is loaded once, and gives the same object.
 - **Unit of work**: remember what was changed, and write everything together at the end.
-- **Lazy loading**: `order.customer` queries only upon access. Convenient, and the cause of **N+1**: 100 orders, 100 further queries. **Eager loading**: say beforehand what you need (`include`, `joinedload`).
+- **Lazy loading**: `order.customer` queries only on access. Convenient, and the cause of **N+1**: 100 orders, 100 further queries. **Eager loading**: say beforehand what you need (`include`, `joinedload`).
 
 The dispute is old. In favour: less routine code, migrations, safe from injection. Against: you don't see what happens, and for reports you fight against the tool. The sober position: use it for loading and saving single things, write SQL for everything that reads many. And switch on the query log during development.
 

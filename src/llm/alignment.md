@@ -65,7 +65,7 @@ Do the thoughts written down show the real reasons? Not always. Useful for super
 - **Reward hacking**: the model finds what gets *rewarded*. Tests that check too little get tricked. Longer answers please the judges, so everything becomes long.
 - **Sycophancy**: people prefer agreement. So the model learns to agree.
 - **Too cautious**: refuses harmless things, "how do I kill a Python process?".
-- **Jailbreaks**: role play, encodings, very long prompts that get round the training. Training is no wall. Hence further layers: filters, limited rights, monitoring.
+- **Jailbreaks**: role play, encodings, very long prompts that get round the training. Training is no wall. So more layers are needed: filters, limited rights, monitoring.
 
 **Alignment** in the broad sense: how do you make sure that a system, perhaps cleverer than its supervisors, does what people really want? How do you check answers that you can't check yourself (**scalable oversight**)? An open problem.
 

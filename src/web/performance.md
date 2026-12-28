@@ -1,6 +1,6 @@
 # Front-end performance
 
-Every 100 ms counts, measurably, in money. And your computer is not your users' computer: the typical phone is five to ten times slower, on a mobile network with 100 ms and more. Whoever tests only on their own laptop optimises for themselves.
+Every 100 ms counts, measurably, in money. And your computer is not your users' computer: the typical phone is five to ten times slower, on a mobile network with 100 ms and more. If you test only on your own laptop, you optimise for yourself.
 
 ## What is measured
 
@@ -44,7 +44,7 @@ It is about the main thread. A click consists of: waiting until it is free + you
 
 ## 60 pictures per second
 
-16.7 ms per frame, of which about 10 are for you. Animate only `transform` and `opacity`. No layout thrashing. `will-change` only sparingly, because every layer costs memory.
+You have 16.7 ms per frame, and the browser needs some of that, so about 10 ms are left for you. Animate only `transform` and `opacity`, because they need no new layout. Avoid layout thrashing. Use `will-change` rarely, because every layer costs memory.
 
 ## Measuring
 
@@ -87,7 +87,7 @@ A page that stays open all day must not grow. The usual leaks: listeners on `win
 
 - Under 100 ms: immediate. Under 1 s: the thought is not interrupted. Over 10 s: gone.
 - **Skeletons** seem faster than a spinner. A spinner that flashes for 50 ms seems slower than none.
-- **Optimistic updates**: show the result right away and take it back upon an error.
+- **Optimistic updates**: show the result right away and take it back on an error.
 - **Preload** when hovering: 200 ms gained as a gift.
 
 ## Budget

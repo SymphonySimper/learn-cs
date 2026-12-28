@@ -46,7 +46,7 @@ Problems:
 - **Islands** (Astro): the page is static HTML. Only single areas (the shopping cart) are alive.
 - **Streaming SSR**: send the frame immediately, slow parts later, through the same connection.
 - **Server components** (React): components that run *only* on the server. Their code never reaches the browser, and they may ask the database directly. The boundary (`"use client"`) needs getting used to.
-- **Resumability** (Qwik): put the state into the HTML, load code only upon the first click.
+- **Resumability** (Qwik): put the state into the HTML, load code only on the first click.
 - **htmx, Hotwire, LiveView**: the server sends pieces of HTML, or a connection remains open and it sends differences.
 
 ## Mixtures

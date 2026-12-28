@@ -54,6 +54,17 @@ Memory fades unless you pull on it. A routine that works:
 
 Reading gives you recognition. Building gives you ability. Aim for one project per part, and prefer finishing small ones over starting big ones. Good first projects by part: a memory allocator, a shell, a hash table, a small interpreter, an HTTP server, a key-value store, a replicated log, a software renderer, a physics engine, a tiny language model.
 
+## Let an agent test you
+
+The [book's repository](https://github.com/SymphonySimper/learn-cs) contains a **tutor** skill for coding agents such as Claude Code. Open the agent in the repository's folder and write:
+
+```text
+/tutor test pointers              it asks one question at a time, and says what was right or wrong
+/tutor explain "p + 1 means one item further"      paste any sentence, link or word that confuses you
+```
+
+Answer from memory, without looking at the chapter. An agent can be wrong too. If its answer and the book disagree, run the code or look at a source.
+
 ## Use forums as a test
 
 Once a week, open a technical discussion that would have lost you before. Write down each word you do not know and look it up. Notice how the list shrinks.

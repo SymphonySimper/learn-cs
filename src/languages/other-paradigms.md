@@ -99,7 +99,7 @@ total: 50
 total: 60
 ```
 
-This is how the reactivity of Svelte, Vue and Solid works: whoever *reads* a signal while running is noted as depending on it. Build systems, incremental compilers and stream processors are the same idea on a larger scale.
+This is how the reactivity of Svelte, Vue and Solid works: any code that *reads* a signal while running is noted as depending on it. Build systems, incremental compilers and stream processors are the same idea on a larger scale.
 
 **Visual** dataflow languages (Max/MSP for sound, shader graphs in game engines, LabVIEW) draw the graph.
 

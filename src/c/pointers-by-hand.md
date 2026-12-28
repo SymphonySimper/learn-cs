@@ -52,7 +52,7 @@ p = &y;               p [1004] ───────────────→ 
 *p = 9;               p [1004] ───────────────→ y [ 9 ]
 ```
 
-This is the most important picture of the chapter. **`p = …` turns the arrow. `*p = …` changes what's at the end of it.** Whoever has this has understood pointers.
+This is the most important picture of the chapter. **`p = …` turns the arrow. `*p = …` changes what's at the end of it.** Once this is clear, you have understood pointers.
 
 The star is confusing because it's used for two things. In `int *p` it's part of the *type*: "p is an address of an int". In `*p = 8` it's an *action*: "go there".
 

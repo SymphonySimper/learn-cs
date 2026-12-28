@@ -70,7 +70,7 @@ week 3: PSI 0.16 watch
 week 4: PSI 1.03 ALARM
 ```
 
-**Retraining**: on a schedule, or upon drift. Automated, but with a gate: the new one must be better on fixed tests.
+**Retraining**: on a schedule, or on drift. Automated, but with a gate: the new one must be better on fixed tests.
 
 Beware of **feedback loops**: the model determines which data come into being. If you only grant loans to those whom the model considers good, you'll never learn whether the others would have paid.
 

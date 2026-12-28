@@ -43,13 +43,13 @@ fun Screen(model: CounterModel) {
 }
 ```
 
-Moving state upwards, so that the component below only shows it, is called **state hoisting**. Data flow down and events flow up. `Counter` can thus be tested and previewed without the rest.
+Moving state upwards, so that the component below only shows it, is called **state hoisting**. Data flow down and events flow up. So `Counter` can be tested and previewed without the rest.
 
 The traps: a recomposition can happen at any time, and often. So no network calls and no slow work in it. And if every small change redraws everything, something is reading state too far up.
 
 ## Lists
 
-A list of 10,000 rows can't be 10,000 views. Only the ~12 visible ones exist, and whoever leaves at the top is reused at the bottom (**recycling**, *virtual scrolling*):
+A list of 10,000 rows can't be 10,000 views. Only the ~12 visible ones exist, and a row that leaves at the top is reused at the bottom (**recycling**, *virtual scrolling*):
 
 ```python
 class List:
@@ -71,7 +71,7 @@ print(f"scrolled past {rows.n} rows: {rows.made} views created, filled {rows.bou
 scrolled past 10000 rows: 11 views created, filled 10000 times
 ```
 
-Recycled means *still filled with the old contents*. The classic error: row 3 starts loading a picture, is recycled for row 15, and then the picture arrives. The wrong face appears beside the name. Remedy: cancel upon recycling, or check on arrival whether the row still wants it. Give rows stable **keys**.
+Recycled means *still filled with the old contents*. The classic error: row 3 starts loading a picture, is recycled for row 15, and then the picture arrives. The wrong face appears beside the name. Remedy: cancel on recycling, or check on arrival whether the row still wants it. Give rows stable **keys**.
 
 At 120 Hz you have 8 ms per picture. Decoding images, reading files and parsing JSON don't belong on the **main thread**. If it's blocked for about 5 seconds, Android shows "App isn't responding" (**ANR**), and iOS kills it.
 

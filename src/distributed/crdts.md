@@ -82,7 +82,7 @@ The cost was long the metadata: 16 bytes and more per character. By storing runs
 
 ## Local-first
 
-Cloud applications: your data lies at the provider. If the network is gone, or the company, so is your work. **Local-first** (Ink & Switch, 2019) turns this around: the *local* copy is the real one, and the server is just one more participant that happens to be always on.
+Cloud applications: your data is at the provider. If the network is gone, or the company, so is your work. **Local-first** (Ink & Switch, 2019) turns this around: the *local* copy is the real one, and the server is just one more participant that happens to be always on.
 
 - Immediately responsive: no waiting for the network.
 - Works offline.

@@ -43,7 +43,7 @@ per frame:
 - **Texture + sampler**: image and how to read it (filter, repeat).
 - **Uniform**: small data, equal for the entire draw call.
 - **Pipeline state object**: all settings baked together, checked and compiled once. Creating it is slow (ms!), switching is cheap. Compiling in the middle of the game is the cause of "shader stutter".
-- **Bind group / descriptor set**: a table of what lies where.
+- **Bind group / descriptor set**: a table of what is where.
 
 ## The APIs
 
@@ -72,11 +72,11 @@ The GPU works on several things at the same time. If pass 2 reads a texture that
 - **Batching**: things of the same material together.
 - **Indirect drawing**: the GPU decides itself, in a compute shader, what to draw (**GPU-driven**).
 
-**2. Don't draw what isn't seen.** *Frustum culling*: outside of the view? Compare bounding spheres with six planes. *Occlusion culling*: hidden behind a wall?
+**2. Don't draw what isn't seen.** *Frustum culling* skips objects outside the camera's view, by comparing a sphere around each object with the six planes of the view. *Occlusion culling* skips objects that are hidden behind something, such as a wall.
 
 **3. LOD**: simpler models further away. Triangles smaller than a pixel are especially expensive, because the hardware always works in 2×2 blocks. Unreal's **Nanite** chooses the level automatically for groups of 128 triangles, and draws the tiny ones with its own software rasteriser in a compute shader.
 
-**4. Where is the bottleneck?** Reduce the resolution: faster? Then pixels are the limit (**fill rate**, fragment shader). No change? Vertices, or the CPU.
+**4. Where is the bottleneck?** Reduce the resolution and measure again. If it gets faster, the pixels are the limit (**fill rate**, fragment shader). If nothing changes, the limit is the vertices or the CPU.
 
 ```rust
 /// Is a bounding sphere visible? Planes are (normal, distance), the normal pointing inwards.
@@ -138,7 +138,7 @@ Usual suspects: matrix order, y upside down, wrong winding order, near plane, fo
 
 <details><summary>Answers</summary>
 
-2. A transparent thing in front would write its depth, and what lies behind is then discarded. So: first all opaque ones, then the transparent ones from back to front, without writing depth.
+2. A transparent thing in front would write its depth, and what is behind is then discarded. So: first all opaque ones, then the transparent ones from back to front, without writing depth.
 3. Pixels: the fragment shader or memory bandwidth.
 
 </details>

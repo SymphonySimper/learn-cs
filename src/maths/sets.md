@@ -103,7 +103,7 @@ diagonal flipped:  1 0 1 0 ...
 
 Take the diagonal and flip each bit. The new sequence differs from row n in position n, so it is not in the list. The list was not complete, and no list can be.
 
-This matters for computing. Programs are finite texts, so there are only countably many. Yes/no questions about natural numbers are infinite bit sequences, so there are uncountably many. Hence most questions have no program that answers them. The theory part turns this trick into a proof about one specific, very practical question.
+This matters for computing. Programs are finite texts, so there are only countably many. Yes/no questions about natural numbers are infinite bit sequences, so there are uncountably many. So most questions have no program that answers them. The theory part turns this trick into a proof about one specific, very practical question.
 
 ## Jargon you can now read
 

@@ -151,7 +151,7 @@ Rust has UB too, but only inside blocks marked `unsafe`. That narrows the places
 <details><summary>Answers</summary>
 
 1. No. It wraps to `UINT_MAX`.
-2. An uninitialised variable or an overflowing buffer: the `printf` changed what lies on the stack. Or a race: it changed the timing.
+2. An uninitialised variable or an overflowing buffer: the `printf` changed what is on the stack. Or a race: it changed the timing.
 3. The sum can wrap to a small number. `if (header_size > buffer_size || len > buffer_size - header_size) return -1;`
 4. Memory is only reclaimed when no pointer leads to it any more, so a dangling pointer cannot exist.
 

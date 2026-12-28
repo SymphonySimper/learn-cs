@@ -45,7 +45,7 @@ Rivest, Shamir and Adleman, 1977. Two keys: a public one to lock, a private one 
 3. Public: \\( (n, e) \\). Private: \\( d \\).
 4. Encrypt: \\( c = m^e \bmod n \\). Decrypt: \\( m = c^d \bmod n \\).
 
-By Euler's theorem, \\( m^{ed} \equiv m \\). And whoever knows only \\( n \\) would have to factor it to find \\( d \\).
+By Euler's theorem, \\( m^{ed} \equiv m \\). And anyone who knows only \\( n \\) would have to factor it to find \\( d \\).
 
 ```python
 p, q, e = 61, 53, 17

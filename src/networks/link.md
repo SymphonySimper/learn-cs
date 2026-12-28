@@ -71,7 +71,7 @@ The land is divided into **cells**, each with a base station. While you move, yo
 
 What's behind the names:
 
-- Each mast divides time and frequency into a grid of small blocks, and hands them out anew to the phones every millisecond (**OFDMA**). Whoever has good reception gets denser symbols: more bits per block.
+- Each mast divides time and frequency into a grid of small blocks, and hands them out anew to the phones every millisecond (**OFDMA**). A phone with good reception gets denser symbols: more bits per block.
 - **Frequencies**: low (700 MHz) goes far and through walls, but has little room. Medium (3.5 GHz) is the usual 5G. High (26 GHz, **mmWave**) is extremely fast, and a hand in front of it is enough to block it.
 - **Massive MIMO**: 64 antennas and more direct a beam at each phone, so that several can use the same frequency at once.
 - **SIM / eSIM**: a small computer with a secret key. It proves to the network who you are. The key never leaves it.

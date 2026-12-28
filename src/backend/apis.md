@@ -42,7 +42,7 @@ Fixed `code`s for programs, text for people, a trace ID for support. All errors 
 
 ## Idempotency
 
-The answer to a `POST` gets lost on the way. Did the payment happen or not? The client must be able to repeat it without paying twice. So it invents a random `Idempotency-Key` per *intention* and sends it along. The server stores key and answer in the *same transaction* as the payment, and upon a repeat gives the stored answer.
+The answer to a `POST` gets lost on the way. Did the payment happen or not? The client must be able to repeat it without paying twice. So it invents a random `Idempotency-Key` per *intention* and sends it along. The server stores key and answer in the *same transaction* as the payment, and on a repeat gives the stored answer.
 
 What happens with two at the same time, with a key used for something else, or with a crash halfway: that has [a chapter of its own](idempotency.md), with a program.
 
@@ -140,7 +140,7 @@ If you offer them: sign (HMAC over the body *and* a timestamp), repeat with back
 | HATEOAS | Links in answers as a guide |
 | Cursor pagination | "After this entry" |
 | Breaking change | A change that breaks clients |
-| Hyrum's law | Everything visible is relied upon |
+| Hyrum's law | Everything visible is relied on |
 | Contract first, OpenAPI | Description first; format for it |
 | Over-/underfetching | Too much; too little per request |
 | Token / leaky bucket, sliding window | Ways of limiting |

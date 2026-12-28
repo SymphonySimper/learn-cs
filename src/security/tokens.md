@@ -31,7 +31,7 @@ Three parts with dots: header, content, signature. The standard **claims**:
 
 The most frequent mistake is forgetting `aud`. Then a token which Ada gave to some *game* also opens your *bank*, since the same issuer signed both.
 
-**HS256 or RS256/ES256?** HMAC: whoever can check can also *forge*, since it's the same key. As soon as several services check, use a key pair: only the login service signs, and the others fetch the public keys from a **JWKS** address. Each key has a number (`kid`), so you can exchange it: publish new → sign with new → wait until old tokens have expired → remove old.
+**HS256 or RS256/ES256?** HMAC: anyone who can check a token can also *forge* one, since it's the same key. As soon as several services check, use a key pair: only the login service signs, and the others fetch the public keys from a **JWKS** address. Each key has a number (`kid`), so you can exchange it: publish new → sign with new → wait until old tokens have expired → remove old.
 
 And a JWT is *readable*. No secrets inside. Never paste a production token into a website that decodes it.
 
@@ -100,7 +100,7 @@ The best for web applications: *no* token in the browser at all. Your own server
 
 "Log out everywhere", dismissal, stolen device. With JWTs:
 
-1. Short lifetime, and block the refresh. Damage limited to minutes. Enough for most.
+1. Give tokens a short lifetime, and block the refresh. A stolen token then works for only a few minutes. This is enough for most applications.
 2. Blocklist of `jti`s until they expire. Then you have a lookup again, but a small one.
 3. A **version number** for each user: raise it, and all older tokens are invalid.
 
@@ -159,7 +159,7 @@ Withdraw *first*, then clean up. Deleting it from the Git history is no solution
 | Term | Meaning |
 |---|---|
 | Authn, authz | Who are you; may you |
-| Bearer token | Whoever has it may use it, as with cash |
+| Bearer token | Anyone who has it may use it, as with cash |
 | Claim | One statement in a token |
 | Access / refresh token | Short, for requests; long, for renewing |
 | Rotation, token family | A new one at each use; all from one login |

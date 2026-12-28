@@ -26,7 +26,7 @@ What happens at `kubectl apply` for a deployment with 3 replicas?
 5. **Kubelet** there sees a pod for itself → fetches the image, starts it, reports "running".
 6. **Endpoint controller** sees ready pods → enters their addresses for the service.
 
-Steps 2 to 6 are five loops which know nothing of one another. If one fails, it goes on where it was after a restart, because the state lies in etcd.
+Steps 2 to 6 are five loops which know nothing of one another. If one fails, it goes on where it was after a restart, because the state is in etcd.
 
 ```python
 import itertools
@@ -159,13 +159,13 @@ Last cause, often the first suspected: DNS in the cluster.
 
 ## Updating without interruption
 
-**Rolling update**: start new ones, wait for readiness, stop old ones. Three things must be right: the readiness probe is honest; the program finishes its current requests on `SIGTERM` (and waits a few seconds *before* it stops accepting, because the removal from the service takes time to spread); the database copes with both versions at once (**expand/contract**).
+**Rolling update**: start new ones, wait for readiness, stop old ones. Three things must be right: the readiness probe is honest; the program finishes its current requests on `SIGTERM`; the database copes with both versions at once (**expand/contract**).
 
 **PodDisruptionBudget**: "never fewer than 2 when nodes are being maintained". **Autoscaling**: HPA (more pods), VPA (larger ones), Cluster Autoscaler or Karpenter (more nodes).
 
 ## Security
 
-Not as `root`, read-only file system, no additional capabilities. RBAC for people *and* programs. **Secrets** are only base64 by default, *not* encrypted: switch on encryption in etcd, or use an external store. Whoever may start pods can usually read every secret in the namespace.
+Not as `root`, read-only file system, no additional capabilities. RBAC for people *and* programs. **Secrets** are only base64 by default, *not* encrypted: switch on encryption in etcd, or use an external store. Anyone who may start pods can usually read every secret in the namespace.
 
 ## Jargon you can now read
 

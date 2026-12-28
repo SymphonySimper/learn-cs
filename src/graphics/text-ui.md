@@ -20,7 +20,7 @@ Moral: take a library (`cosmic-text`, `parley`, Pango, DirectWrite, CoreText).
 
 ## Glyphs on the screen
 
-Rasterise each glyph once in each size, and collect them in a large texture, the **glyph atlas**. Then text is merely many small textured rectangles in *one* draw call.
+Rasterise each glyph once in each size, and collect them in a large texture, the **glyph atlas**. Then text is just many small textured rectangles in *one* draw call.
 
 - **Hinting**: pull stems onto the pixel grid. Important on coarse screens, unnecessary at 200 dpi.
 - **Subpixel rendering** (ClearType): use the three coloured strips of a pixel individually. Triple horizontal resolution, coloured edges. Dying out.

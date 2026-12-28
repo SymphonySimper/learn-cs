@@ -98,7 +98,7 @@ On the finished picture: bloom, depth of field, motion blur, tone mapping, colou
  1 ms  post-processing, interface
 ```
 
-Each number is negotiated: a **budget**. Whoever wants more must take it from someone else. Open a frame of a game in RenderDoc, or read "frame breakdowns". You will recognise everything.
+Each number is negotiated: a **budget**. Anyone who wants more must take it from someone else. Open a frame of a game in RenderDoc, or read "frame breakdowns". You will recognise everything.
 
 ## Jargon you can now read
 

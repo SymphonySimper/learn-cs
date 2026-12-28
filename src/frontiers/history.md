@@ -55,9 +55,9 @@ Much in computing seems strange until you know where it comes from. Why 80 colum
 
 **Overestimated in the short run, underestimated in the long run** (Amara's law). Two AI winters, the dot-com bubble, and nevertheless.
 
-**The bottleneck moves.** Vacuum tubes → memory → clock → energy → data movement. Whoever knows today's bottleneck understands today's architecture.
+**The bottleneck moves.** Vacuum tubes → memory → clock → energy → data movement. Anyone who knows today's bottleneck understands today's architecture.
 
-**Many contributed whose names are missing**: often women, often outside the USA. Whoever tells of lone geniuses is usually leaving something out.
+**Many contributed whose names are missing**: often women, often outside the USA. Anyone who tells of lone geniuses is usually leaving something out.
 
 ## What stays
 

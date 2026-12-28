@@ -16,7 +16,7 @@ Most trouble with "state management" comes from throwing different things into o
 
 If you take out the first two, little is left for a global store. The test for the URL: if I send the link to somebody, should they see the same thing?
 
-**Server state is a cache**, with all its problems ([caching](../backend/caching.md)): when is it stale, who fetches it again, what if three components want the same thing at the same time? These libraries answer that: show old immediately, fetch new in the background (**stale-while-revalidate**), one request for all, repeat upon errors.
+**Server state is a cache**, with all its problems ([caching](../backend/caching.md)): when is it stale, who fetches it again, what if three components want the same thing at the same time? These libraries answer that: show old immediately, fetch new in the background (**stale-while-revalidate**), one request for all, repeat on errors.
 
 ## Stores
 
@@ -85,7 +85,7 @@ The technical part, which is yours:
 - Speed: **Core Web Vitals** ([performance](performance.md)).
 - `hreflang` for languages; **Open Graph** tags for previews.
 
-The rest is having something worth finding. Whoever promises "number one in two weeks" is selling something else.
+The rest is having something worth finding. Anyone who promises "number one in two weeks" is selling something else.
 
 ## Dividing it up
 

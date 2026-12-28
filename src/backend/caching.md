@@ -21,7 +21,7 @@ Mean time = hit rate × fast + (1 − hit rate) × slow. With 1 ms and 100 ms:
 | 99% | 2 ms | 1% |
 | 99.9% | 1.1 ms | 0.1% |
 
-From 90% to 99% is ten times less load. And the reverse: if the rate falls from 99% to 90%, the database gets **ten times** as much, suddenly. A cache is thus not only an acceleration, but often something without which the system can no longer live. Know which it is.
+From 90% to 99% is ten times less load. And the reverse: if the rate falls from 99% to 90%, the database gets **ten times** as much, suddenly. So a cache does not only make things faster. Often the system cannot survive without it. Know which it is.
 
 Access is mostly unevenly distributed (**Zipf**): a few things are asked for constantly. So a small cache is often enough.
 

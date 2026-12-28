@@ -4,7 +4,7 @@
 
 ## Two directions
 
-**Vertical**: a larger machine. No change to the program. Goes surprisingly far today: 100+ cores, terabytes of memory.
+**Vertical**: use a larger machine. The program does not have to change. Today this goes surprisingly far: you can get more than 100 cores and terabytes of memory.
 
 **Horizontal**: more machines. No upper limit, better fault tolerance, and all the difficulties of the previous part.
 
