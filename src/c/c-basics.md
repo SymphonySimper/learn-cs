@@ -1,5 +1,7 @@
 # C in one long sitting
 
+If C is new to you, or never quite sat, begin with [C, step by step](by-hand.md).
+
 C was made around 1972 to write Unix. It is small, and it maps closely to the machine you now know. Operating systems, databases, language runtimes and most of the world's infrastructure are written in it. All other languages speak to each other through its conventions. Learn it even if you never use it professionally: after C, nothing in other languages is magic.
 
 Since you can already program, we go quickly.

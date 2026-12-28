@@ -17,7 +17,7 @@ A book that teaches all of computer science from zero, for one reader: a working
 
 ## Step-by-step chapters
 
-Where a topic is hard for a beginner, a slow chapter comes directly before the dense one: `sorting-by-hand.md` before `sorting.md`, and likewise for BFS/DFS, dynamic programming, trees, how a language works, GPUs and shaders. The dense chapter links to it in its first lines.
+Where a topic is hard for a beginner, a slow chapter comes directly before the dense one: `sorting-by-hand.md` before `sorting.md`, and likewise for C, pointers, Rust, ownership, BFS/DFS, dynamic programming, trees, how a language works, GPUs and shaders. The dense chapter links to it in its first lines.
 
 - Work one tiny example by hand, showing every state, before any code. Then the code prints the same steps.
 - Assume nothing beyond the chapters before it. Explain one idea at a time, and name the usual mistakes.

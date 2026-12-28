@@ -17,11 +17,13 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **4:2:0**: see *Chroma subsampling*
 - **51% attack**: Majority of the computing power ([Blockchains](../frontiers/blockchains.md))
 - **802.1X, RADIUS**: Login before the port opens; the server that decides ([Company networks: intranet, directories and zero trust](../networks/enterprise.md))
+- **`()`**: see *Expression*
 - **`>>=`**: see *Bind*
 - **…**: see *Linear*
 
 ## A
 
+- **`'a`**: see *Lifetime*
 - **A/B test**: A randomised experiment on users ([Statistics](../maths/statistics.md))
 - **A/B test, guardrail metric**: Comparison with users; what must not get worse ([Evaluating honestly](../ml/evaluation.md))
 - **a11y, WCAG**: Accessibility; the guidelines (A, AA, AAA) ([HTML and accessibility](../web/html.md))
@@ -152,6 +154,7 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **Assembler, disassembler**: Text to machine code, and back ([Machine code and assembly](../machine/assembly.md))
 - **assembly**: see *Alignment*
 - **Asset pipeline**: From raw file to game file ([Entities, components and data-oriented design](../games/architecture.md))
+- **associated function**: see *Method*
 - **Associated type**: A type that belongs to an implementation ([Traits, generics and errors](../rust/traits.md))
 - **Associative**: The grouping does not matter, so work can be split up ([Numbers, algebra and notation](../maths/algebra.md))
 - **Associativity**: How many places a line may go ([The memory hierarchy and caches](../machine/caches.md))
@@ -311,7 +314,9 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **Bootstrapping**: Writing a compiler in its own language ([Interpreters and virtual machines](../languages/interpreters.md))
 - **bootstrapping**: see *FHE*
 - **Borrow**: Using without owning ([Ownership, borrowing and lifetimes](../rust/ownership.md))
+- **Borrow, reference**: Lend; the arrow ([Ownership and borrowing, step by step](../rust/ownership-by-hand.md))
 - **Borrow checker**: The part of the compiler that checks the rules ([Ownership, borrowing and lifetimes](../rust/ownership.md))
+- **Borrow checker**: The part of the compiler that checks this ([Ownership and borrowing, step by step](../rust/ownership-by-hand.md))
 - **Bottleneck**: What limits the whole ([Scaling and load balancing](../backend/scaling.md))
 - **bottom-up**: see *Tabulation*
 - **Bounce**: One reflection ([Ray tracing and path tracing](../graphics/ray-tracing.md))
@@ -491,6 +496,7 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **clock**: see *LRU*
 - **Clock domain**: The parts that share one clock ([Circuits that compute and remember](../machine/circuits.md))
 - **Clock skew, drift**: Difference between clocks; its growth ([Time and ordering](../distributed/time.md))
+- **`Clone`**: see *`Copy`*
 - **Clos**: see *Leaf–spine*
 - **CLOSE_WAIT**: see *TIME_WAIT*
 - **Closed form**: A formula that gives the answer without a loop ([Numbers, algebra and notation](../maths/algebra.md))
@@ -498,6 +504,7 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **Closed-form solution**: Found by algebra instead of by iterating ([Calculus: derivatives](../maths/derivatives.md))
 - **Closure**: A function together with the outer variables it uses ([Lambda calculus](../theory/lambda-calculus.md))
 - **Closure**: Function with its surroundings ([JavaScript, the good and the odd](../web/javascript.md))
+- **Closure**: Function without a name, which may use its surroundings ([Rust, step by step](../rust/by-hand.md))
 - **Closure**: The smallest larger set that has some property ([Sets, relations and functions](../maths/sets.md))
 - **CLS**: see *FOUC*
 - **CLS**: see *LCP*
@@ -548,6 +555,7 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **Comparison sort**: One that only asks "which is smaller?" ([Sorting and searching](../algorithms/sorting.md))
 - **compensation**: see *Saga*
 - **Competitive ratio**: An online algorithm against one that knows the future ([Greedy algorithms](../algorithms/greedy.md))
+- **Compile**: Turn the text into a program that runs ([C, step by step](../c/by-hand.md))
 - **compiler**: see *Interpreter*
 - **Complexity class**: Problems that need the same kind of resources ([Complexity: P, NP and beyond](../theory/complexity.md))
 - **composable**: see *Hook*
@@ -623,6 +631,7 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **Coordinated omission**: Measuring error in load tests ([Scaling and load balancing](../backend/scaling.md))
 - **coordinator**: see *2PC*
 - **Coprime**: No common factor except 1 ([Number theory and modular arithmetic](../maths/number-theory.md))
+- **`Copy`, `Clone`**: Copied by itself; copied on request ([Ownership and borrowing, step by step](../rust/ownership-by-hand.md))
 - **Copy-on-write**: Sharing until somebody writes ([Processes and system calls](../os/processes.md))
 - **Copy-on-write file system**: Never overwrites; cheap snapshots ([File systems](../os/file-systems.md))
 - **Copyleft, permissive**: Must stay open; hardly any conditions ([Business software, data protection and licences](../engineering/business.md))
@@ -724,6 +733,8 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **Damage region**: Part that must be drawn anew ([Text, fonts and drawing user interfaces](../graphics/text-ui.md))
 - **Damping**: Loss of velocity ([Motion, forces and integration](../physics/motion.md))
 - **Dangling pointer**: A pointer to memory that is no longer valid ([Pointers, arrays and memory](../c/pointers.md))
+- **Dangling pointer**: Points to something that no longer exists ([Pointers, box by box](../c/pointers-by-hand.md))
+- **Dangling reference**: Arrow to something that's gone: impossible in safe Rust ([Ownership and borrowing, step by step](../rust/ownership-by-hand.md))
 - **DAO**: see *DeFi*
 - **Dark pattern**: Design against the user's interest ([Game design for programmers](../games/design.md))
 - **Data augmentation**: Altered copies ([Computer vision and convolution](../ml/vision.md))
@@ -764,6 +775,7 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **Declarative**: Describe the result ([Front-end frameworks from the inside](../web/frameworks.md))
 - **Declarative**: Say what, not how ([The relational model](../databases/relational.md))
 - **Declarative, reconciliation**: What instead of how; bringing into line ([Cloud and infrastructure as code](../engineering/cloud.md))
+- **Declare, initialise**: Create the box; put in the first value ([C, step by step](../c/by-hand.md))
 - **decode**: see *Prefill*
 - **Decoherence**: Loss through the environment ([Quantum computing](../frontiers/quantum.md))
 - **decompiler**: see *Disassembler*
@@ -800,6 +812,7 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **Deque**: A queue open at both ends ([Arrays, lists, stacks and queues](../algorithms/sequences.md))
 - **DER**: see *PEM*
 - **Dereference**: Follow a pointer ([Pointers, arrays and memory](../c/pointers.md))
+- **Dereference**: Go to the address (`*p`) ([Pointers, box by box](../c/pointers-by-hand.md))
 - **Derivative**: Rate of change, the slope ([Calculus: derivatives](../maths/derivatives.md))
 - **Derive**: Code generated for standard abilities ([Rust for people who know C](../rust/basics.md))
 - **descent**: see *Baseline*
@@ -878,6 +891,7 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **domain logic**: see *Business logic*
 - **DORA metrics**: The four numbers ([DevOps in practice](../engineering/devops.md))
 - **dotfiles**: Configuration files whose names start with a dot ([Shells, terminals and signals](../os/shells.md))
+- **double free**: see *Use after free*
 - **Downsampling**: Making old data coarser ([NoSQL and when to use it](../databases/nosql.md))
 - **DP**: Dynamic programming ([Dynamic programming, step by step](../algorithms/dp-by-hand.md))
 - **DPA**: see *GDPR*
@@ -893,6 +907,7 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **drill-down**: see *Cube*
 - **Driver, executor**: Plans; works ([Hadoop, Spark and what a job really does](../distributed/spark.md))
 - **Drop**: Cleaning up at the end of the scope ([Ownership, borrowing and lifetimes](../rust/ownership.md))
+- **drop**: see *Owner*
 - **Dropout**: Randomly switching off ([Training deep networks](../ml/training.md))
 - **dry run**: see *Trace*
 - **Dry / wet**: Without / with effect ([Audio programming](../media/audio.md))
@@ -983,6 +998,7 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **entitlement**: see *Provisioning profile*
 - **Entropy**: Average surprise; the least number of bits needed ([Information theory](../maths/information.md))
 - **Entropy coding**: Few bits for likely things (Huffman, ANS) ([Compression](../media/compression.md))
+- **Enum, variant**: One of several; one of the possibilities ([Rust, step by step](../rust/by-hand.md))
 - **envelope**: see *Oscillator*
 - **environment**: see *Agent*
 - **environment map**: see *IBL*
@@ -1027,10 +1043,12 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **exascale**: see *FLOPS*
 - **Exception safety**: What still holds after an error ([Paradigms: ways to think in code](../languages/paradigms.md))
 - **Exchange argument**: Proof by swapping your choice into a best solution ([Greedy algorithms](../algorithms/greedy.md))
+- **exclusive**: see *Shared*
 - **exec**: see *fork*
 - **Executor, runtime**: Runs futures: Tokio, smol ([Concurrency and async Rust](../rust/async.md))
 - **executor**: see *Driver*
 - **Exfiltration**: Taking data out ([System security and malware](../security/systems.md))
+- **exhaustive**: see *Pattern matching*
 - **Exhaustive match**: All cases are covered ([Functional programming](../languages/functional.md))
 - **Exhaustiveness**: All cases handled ([TypeScript](../web/typescript.md))
 - **Exit code 137, 139**: Killed (often out of memory); segfault ([Processes and system calls](../os/processes.md))
@@ -1042,6 +1060,7 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **Exponential backoff**: Double the waiting time after each failure ([Signals, Ethernet and Wi-Fi](../networks/link.md))
 - **Exponential growth**: Multiplying by a fixed factor each step (not merely "fast") ([Functions, exponents and logarithms](../maths/functions.md))
 - **export**: see *Import*
+- **Expression, `()`**: Something with a value; the empty value ([Rust, step by step](../rust/by-hand.md))
 - **expression index**: see *Partial*
 - **Extent**: A continuous run of blocks ([File systems](../os/file-systems.md))
 - **External consistency**: Strict serializable, Google's word ([Consistency models and CAP](../distributed/consistency.md))
@@ -1328,6 +1347,7 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **Head-of-line blocking**: The same thing in queues and networks ([Scheduling](../os/scheduling.md))
 - **Header, body, payload**: Data about the message; its contents ([HTTP](../networks/http.md))
 - **Header, payload**: The envelope and the contents ([How networks work: layers and packets](../networks/overview.md))
+- **Header, prototype**: File of announcements; one announcement ([C, step by step](../c/by-hand.md))
 - **Header guard**: Protection against double inclusion ([C in one long sitting](../c/c-basics.md))
 - **Headless**: Without a picture ([The game loop and input](../games/loop.md))
 - **Headless**: Without its own interface ([Business software, data protection and licences](../engineering/business.md))
@@ -1335,6 +1355,7 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **Headroom**: Reserve ([Scaling and load balancing](../backend/scaling.md))
 - **Health check, draining**: Is it alive? Letting it finish before shutdown ([Proxies, NAT, VPNs and firewalls](../networks/middleboxes.md))
 - **Heap**: The usual implementation ([Heaps and priority queues](../algorithms/heaps.md))
+- **heap**: see *Stack*
 - **Heap spraying, grooming**: Arranging the heap so that the right thing lands in the right place ([Memory exploits and defences](../security/memory-exploits.md))
 - **heapify**: see *Sift up*
 - **heat map**: see *Box plot*
@@ -1449,6 +1470,7 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **img2img**: see *Text-to-image*
 - **Immediate**: A constant inside the instruction ([A CPU from scratch](../machine/cpu.md))
 - **Immediate / retained mode**: Draws anew each time / keeps a tree ([Mobile, desktop and command-line apps](../engineering/apps.md))
+- **Immutable, `mut`**: Can't be changed; may be changed ([Rust, step by step](../rust/by-hand.md))
 - **immutable**: see *Mutable*
 - **Impedance mismatch**: Objects in the program and tables in the database do not fit ([The relational model](../databases/relational.md))
 - **Imperative / declarative**: How / what ([Paradigms: ways to think in code](../languages/paradigms.md))
@@ -1469,6 +1491,7 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **inbox**: see *Outbox*
 - **Incast**: Many answer one at the same time ([Data centre networks and SDN](../networks/datacentre.md))
 - **Incremental**: Only what's changed ([Builds, packages and CI](../engineering/builds.md))
+- **Index, out of bounds**: Position from 0; beyond the end ([C, step by step](../c/by-hand.md))
 - **index buffer**: see *Vertex*
 - **Index scan / index-only scan**: Jump with / without visiting the table ([Indexes](../databases/indexes.md))
 - **indirect**: see *Instancing*
@@ -1482,6 +1505,7 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **ingress**: see *Egress*
 - **ingress**: see *Reverse proxy*
 - **init, PID 1**: The first process ([How a computer boots](../machine/boot.md))
+- **initialise**: see *Declare*
 - **initramfs**: A temporary file system in memory, used while booting ([How a computer boots](../machine/boot.md))
 - **Inline cache**: Remembering a lookup's result at its place in the code ([Interpreters and virtual machines](../languages/interpreters.md))
 - **Inlining**: Replacing a call by the body of the function ([Compiling, linking and loading](../c/linking.md))
@@ -1716,6 +1740,7 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **Lifecycle**: States of an app ([Mobile, desktop and command-line apps](../engineering/apps.md))
 - **Lifecycle, process death**: Stages of an app; killed in the background ([Building mobile apps](../engineering/mobile.md))
 - **Lifetime**: The region in which a reference is valid ([Ownership, borrowing and lifetimes](../rust/ownership.md))
+- **Lifetime, `'a`**: How long a borrow is valid; a name for it ([Ownership and borrowing, step by step](../rust/ownership-by-hand.md))
 - **LIFO, FIFO**: Last in first out; first in first out ([Arrays, lists, stacks and queues](../algorithms/sequences.md))
 - **Lifting state up**: Moving state to the common ancestor ([Front-end frameworks from the inside](../web/frameworks.md))
 - **ligature**: see *Shaping*
@@ -1795,6 +1820,7 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **MAC, tag**: Proof of origin with a shared key ([Symmetric cryptography and hashing](../security/symmetric.md))
 - **MAC address**: Address of a network interface, valid locally ([Signals, Ethernet and Wi-Fi](../networks/link.md))
 - **Mach-O**: see *ELF*
+- **Macro**: Expanded while compiling, with `!` ([Rust, step by step](../rust/by-hand.md))
 - **Magic number**: A fixed pattern at the start of a file that tells its type ([Bits, bytes and integers](../machine/bits.md))
 - **Magnitude**: The length of a vector, or the size of a complex number ([Trigonometry and complex numbers](../maths/trigonometry.md))
 - **Main thread**: Here runs nearly everything ([How a browser works](../web/browser.md))
@@ -1842,6 +1868,7 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **Memoisation / tabulation**: Store on demand, top-down / fill a table, bottom-up ([Dynamic programming](../algorithms/dynamic-programming.md))
 - **Memory barrier, fence**: An instruction that forbids reordering across it ([Many cores: coherence and memory ordering](../machine/multicore.md))
 - **Memory-bound, compute-bound**: Limited by moving data, or by arithmetic ([SIMD, GPUs and accelerators](../machine/gpu.md))
+- **Memory leak**: Never given back ([Pointers, box by box](../c/pointers-by-hand.md))
 - **Memory model**: What orders of memory accesses may be seen ([Many cores: coherence and memory ordering](../machine/multicore.md))
 - **Mempool**: Waiting transactions ([Blockchains](../frontiers/blockchains.md))
 - **Memtable, SSTable**: Sorted in memory; sorted file, unchangeable ([Storage engines: pages, B-trees and LSM-trees](../databases/storage-engines.md))
@@ -1861,6 +1888,7 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **metallic–roughness**: see *PBR*
 - **Metastability**: A bit stuck between 0 and 1 for a moment ([Circuits that compute and remember](../machine/circuits.md))
 - **Metastable failure**: It stays broken after the trigger has gone ([Congestion control and performance](../networks/congestion.md))
+- **Method, associated function**: With `self`; without (`Book::new`) ([Rust, step by step](../rust/by-hand.md))
 - **MFA, 2FA**: Several factors ([Authentication and authorisation](../security/auth.md))
 - **MHA, GQA, MQA**: Ways of sharing keys and values ([The transformer in detail](../llm/transformer.md))
 - **Micro-frontend**: Separately delivered part of a page ([Large front ends: state, search engines, micro-frontends and extensions](../web/large.md))
@@ -1931,6 +1959,7 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **Motion-to-photon**: Delay from movement to light ([Virtual and augmented reality](../graphics/xr.md))
 - **motion vector**: see *TAA*
 - **Mount**: Attach a file system at a place in the tree ([File systems](../os/file-systems.md))
+- **Move**: Change of owner; the old name is invalid ([Ownership and borrowing, step by step](../rust/ownership-by-hand.md))
 - **Move**: Handing over ownership ([Ownership, borrowing and lifetimes](../rust/ownership.md))
 - **MPA**: see *SPA*
 - **MPC**: Computing jointly without showing the inputs ([Zero-knowledge, homomorphic encryption and secure computation](../security/advanced-crypto.md))
@@ -1962,6 +1991,7 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **multiplexer**: see *Mux*
 - **Multiplexing**: Several streams on one connection ([HTTP](../networks/http.md))
 - **Multiplexing**: Watching many descriptors with one thread ([Blocking, polling and asynchronous I/O](../os/io.md))
+- **`mut`**: see *Immutable*
 - **Mutable, immutable**: Can change, cannot ([Paradigms: ways to think in code](../languages/paradigms.md))
 - **Mutex, lock**: Ensures that ([Threads and synchronisation](../os/synchronisation.md))
 - **Mux, multiplexer**: A circuit that selects one of several inputs ([From transistors to logic gates](../machine/gates.md))
@@ -2047,6 +2077,8 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **NP-hard, NP-complete**: As hard as anything in NP; and itself in NP ([Hard problems and how to live with them](../algorithms/hard-problems.md))
 - **NPU**: see *TinyML*
 - **NTP, PTP**: Protocols for setting clocks ([Time and ordering](../distributed/time.md))
+- **NUL**: see *Terminator*
+- **NULL**: Address of nothing ([Pointers, box by box](../c/pointers-by-hand.md))
 - **Null hypothesis**: "Nothing is going on" ([Statistics](../maths/statistics.md))
 - **Null-terminated**: Ended by a zero byte ([Pointers, arrays and memory](../c/pointers.md))
 - **NUMA**: Memory that is nearer to some cores ([Many cores: coherence and memory ordering](../machine/multicore.md))
@@ -2110,6 +2142,7 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **Optimal substructure**: Best solutions contain best solutions of parts ([Greedy algorithms](../algorithms/greedy.md))
 - **Optimality gap**: How far from the best you may still be ([Hard problems and how to live with them](../algorithms/hard-problems.md))
 - **Optimistic UI**: Show as if it had already worked ([Large front ends: state, search engines, micro-frontends and extensions](../web/large.md))
+- **`Option`, `Result`**: Perhaps nothing; perhaps an error ([Rust, step by step](../rust/by-hand.md))
 - **Oracle**: An imagined black box that answers a question at once ([Complexity: P, NP and beyond](../theory/complexity.md))
 - **Oracle**: Black box to be questioned ([Quantum computing](../frontiers/quantum.md))
 - **Orchestrator, DAG**: Starts steps in order; their graph ([Data pipelines, lakehouses and governance](../distributed/pipelines.md))
@@ -2130,10 +2163,12 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **OT**: Operational technology ([Industry, cars and aircraft](../engineering/industrial.md))
 - **OT**: Operational transformation ([CRDTs and local-first software](../distributed/crdts.md))
 - **OTA**: Update over the air ([Edge computing and the internet of things](../engineering/edge.md))
+- **out of bounds**: see *Index*
 - **out-of-bounds write**: see *Buffer overflow*
 - **Out-of-order (OoO)**: Running instructions when ready, not in program order ([Pipelines, prediction and out-of-order execution](../machine/pipelines.md))
 - **Out-of-tree**: Not part of the official source code ([Kernel design](../os/kernels.md))
 - **Out parameter**: A pointer through which a function returns something ([C in one long sitting](../c/c-basics.md))
+- **Out parameter**: Pointer through which a function returns something ([Pointers, box by box](../c/pointers-by-hand.md))
 - **Outbox**: Changes still to be sent ([Building mobile apps](../engineering/mobile.md))
 - **Outbox, inbox**: Table of messages to send; of those processed ([Distributed transactions and sagas](../distributed/transactions.md))
 - **OV**: see *DV*
@@ -2152,6 +2187,7 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **Oversubscription**: More demand possible than capacity ([Data centre networks and SDN](../networks/datacentre.md))
 - **Overtone, harmonic**: Multiples of the fundamental ([Audio programming](../media/audio.md))
 - **OWASP Top 10**: List of the most important classes ([Web security](../security/web.md))
+- **Owner, drop**: Responsible for freeing; the freeing ([Ownership and borrowing, step by step](../rust/ownership-by-hand.md))
 - **Ownership**: Being responsible for freeing something ([Pointers, arrays and memory](../c/pointers.md))
 
 ## P
@@ -2177,6 +2213,7 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **pager**: see *On call*
 - **pager**: see *On-call*
 - **Panic**: A controlled crash, for bugs ([Rust for people who know C](../rust/basics.md))
+- **panic**: see *`unwrap`*
 - **Parameter, weight**: What is learned ([What learning means](../ml/foundations.md))
 - **Parametric / non-parametric**: Fixed size / grows with the data ([Trees, neighbours, SVMs and Bayes](../ml/classical.md))
 - **parametric polymorphism**: see *Generics*
@@ -2198,11 +2235,13 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **Partition pruning**: Leaving out whole parts ([Column stores and data warehouses](../databases/analytics.md))
 - **Partition pruning, predicate pushdown**: Skipping directories; filtering while reading ([Hadoop, Spark and what a job really does](../distributed/spark.md))
 - **Pass**: One walk over the program that changes or analyses it ([Compilers: intermediate representation and optimisation](../languages/optimisation.md))
+- **Pass by value**: The function gets a copy ([C, step by step](../c/by-hand.md))
 - **Passkey, WebAuthn, FIDO2**: Login with a key pair, bound to the domain ([Authentication and authorisation](../security/auth.md))
 - **Passthrough**: Filmed reality ([Virtual and augmented reality](../graphics/xr.md))
 - **Path tracing**: One random path per sample ([Ray tracing and path tracing](../graphics/ray-tracing.md))
 - **Pathological, adversarial input**: The worst case, perhaps on purpose ([Measuring algorithms: Big O](../algorithms/big-o.md))
 - **Pattern matching**: Taking values apart by their form ([Rust for people who know C](../rust/basics.md))
+- **Pattern matching, exhaustive**: Telling apart and taking out; all cases covered ([Rust, step by step](../rust/by-hand.md))
 - **payload**: see *Header*
 - **payload**: see *Vulnerability*
 - **PBD, XPBD**: Working with positions ([Solving contacts and constraints](../physics/constraints.md))
@@ -2269,6 +2308,7 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **Pod, ReplicaSet, Deployment**: Smallest unit; n of them; with updates ([Kubernetes from the inside](../engineering/kubernetes.md))
 - **Pod, node**: Containers running together; a machine ([Containers and virtual machines](../os/containers.md))
 - **Point-free**: Written without naming the arguments ([Functional programming](../languages/functional.md))
+- **Pointer**: Box with an address in it ([Pointers, box by box](../c/pointers-by-hand.md))
 - **Pointer chasing**: Following links from node to node ([The memory hierarchy and caches](../machine/caches.md))
 - **Poison message**: Fails for ever; belongs in the dead-letter queue ([Idempotent APIs, retries and webhooks](../backend/idempotency.md))
 - **Poisoned lock**: A lock whose holder crashed (Rust) ([Threads and synchronisation](../os/synchronisation.md))
@@ -2362,6 +2402,7 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **Props, state, context**: From outside; own; for everybody below ([Front-end frameworks from the inside](../web/frameworks.md))
 - **Proration, dunning**: Share of a month; reminding of payment ([Business software, data protection and licences](../engineering/business.md))
 - **Protocol**: Rules for messages: format, order, reactions ([How networks work: layers and packets](../networks/overview.md))
+- **prototype**: see *Header*
 - **prototype**: see *Wireframe*
 - **Prototype chain**: Search path for properties ([JavaScript, the good and the odd](../web/javascript.md))
 - **Prover, verifier, witness**: Proves; checks; the secret ([Zero-knowledge, homomorphic encryption and secure computation](../security/advanced-crypto.md))
@@ -2479,6 +2520,7 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **Reduction**: "If I could solve A, I could solve B" ([Turing machines and computability](../theory/computability.md))
 - **Reduction**: Solving a problem by translating it into another ([Flows, matching and linear programming](../algorithms/flows.md))
 - **Ref, HEAD**: Name for a hash; where you are ([Git from the inside](../engineering/git.md))
+- **reference**: see *Borrow*
 - **Referential integrity**: No references into the void ([The relational model](../databases/relational.md))
 - **Referentially transparent**: A call can be replaced by its value ([Functional programming](../languages/functional.md))
 - **Refinement**: The code implements the model ([Formal verification](../frontiers/verification.md))
@@ -2535,6 +2577,7 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **Resource hints**: `preload`, `preconnect`, `prefetch` ([Front-end performance](../web/performance.md))
 - **rest**: see *Spread*
 - **Restitution**: Bounciness ([Solving contacts and constraints](../physics/constraints.md))
+- **`Result`**: see *`Option`*
 - **Retained / immediate mode**: Tree in memory / anew each frame ([Text, fonts and drawing user interfaces](../graphics/text-ui.md))
 - **Retained message, last will**: Last value for newcomers; message in case of death ([Edge computing and the internet of things](../engineering/edge.md))
 - **Retargeting**: Transferring to another skeleton ([Animation](../graphics/animation.md))
@@ -2645,6 +2688,7 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **SAN, wildcard**: List of names in a certificate; `*.example.com` ([TLS and certificates](../networks/tls.md))
 - **Sandbox, sandbox escape**: Restricted environment; breaking out ([System security and malware](../security/systems.md))
 - **Sanitise / escape**: Remove dangerous parts / make them harmless as text ([Web security](../security/web.md))
+- **Sanitizer**: Checks that run along with the program ([C, step by step](../c/by-hand.md))
 - **Sargable**: A condition for which an index can be used ([Indexes](../databases/indexes.md))
 - **SASE**: see *SD-WAN*
 - **SAT**: Theorem of the separating axis ([Collision detection](../physics/collision.md))
@@ -2674,6 +2718,7 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **schema**: see *IDL*
 - **Schema registry**: Central store of versions ([Data formats: JSON, YAML, Protobuf and the rest](../backend/formats.md))
 - **SCIM**: see *IdP*
+- **Scope**: Where in the program a name is valid ([C, step by step](../c/by-hand.md))
 - **scope**: see *Claim*
 - **Scope creep**: It grows and grows ([Working with others](../engineering/teams.md))
 - **Scraping**: Collecting content automatically ([Web security](../security/web.md))
@@ -2696,6 +2741,7 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **Seeder, swarm**: Who has everything; all who take part ([Email, SSH, file transfer and other everyday protocols](../networks/protocols.md))
 - **Seek**: Moving the disk head. Loosely: any random access ([Storage devices](../machine/storage.md))
 - **seen**: see *Visited*
+- **Segfault**: Access to an address that isn't yours ([Pointers, box by box](../c/pointers-by-hand.md))
 - **Segfault, SIGSEGV**: An invalid access ([Virtual memory](../machine/virtual-memory.md))
 - **Segment, dimension, measure**: Subgroup; what one cuts by; what one adds up ([Looking at data](../maths/data-analysis.md))
 - **segment**: see *Packet*
@@ -2747,6 +2793,7 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **Shaping, kerning, ligature**: Characters → glyphs; spacing of pairs; merged ones ([Text, fonts and drawing user interfaces](../graphics/text-ui.md))
 - **Shard, partition, region, tablet**: A piece of the data ([Partitioning and consistent hashing](../distributed/partitioning.md))
 - **Shard key**: By which it is divided ([Partitioning and consistent hashing](../distributed/partitioning.md))
+- **Shared, exclusive**: `&`, many readers; `&mut`, one writer ([Ownership and borrowing, step by step](../rust/ownership-by-hand.md))
 - **Shebang**: `#!` and the interpreter ([Shells, terminals and signals](../os/shells.md))
 - **Shellcode**: Small machine code brought in by the attacker ([Memory exploits and defences](../security/memory-exploits.md))
 - **Shuffle, spill**: Redistributing over the network; overflowing to disk ([Hadoop, Spark and what a job really does](../distributed/spark.md))
@@ -2889,6 +2936,7 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **SSTable**: see *Memtable*
 - **Stability, consistency, convergence**: The first two give the third (Lax) ([Numerical simulation](../physics/numerical.md))
 - **Stable sort**: Equal items keep their order ([Sorting and searching](../algorithms/sorting.md))
+- **Stack, heap**: Boxes of the running functions; memory you ask for ([Pointers, box by box](../c/pointers-by-hand.md))
 - **Stack-based / register-based VM**: Where intermediate results are kept ([Interpreters and virtual machines](../languages/interpreters.md))
 - **Stack frame**: A function call's part of the stack ([Machine code and assembly](../machine/assembly.md))
 - **stack trace**: see *Backtrace*
@@ -3049,6 +3097,7 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **term**: see *Corpus*
 - **Terminal, nonterminal**: A final symbol; one that gets replaced ([Grammars and context-free languages](../theory/grammars.md))
 - **Terminal emulator**: The program that draws the window ([Shells, terminals and signals](../os/shells.md))
+- **Terminator, NUL**: The 0 at the end of a text ([C, step by step](../c/by-hand.md))
 - **Tessellation**: Division into simple shapes, usually triangles ([Geometry and spatial indexes](../algorithms/geometry.md))
 - **Tessellation, flattening**: Dividing into straight pieces ([Drawing lines, circles and curves](../graphics/raster-2d.md))
 - **texel**: see *UV*
@@ -3217,11 +3266,13 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **union–find**: see *DSU*
 - **unit**: see *Neuron*
 - **universal link**: see *Deep link*
+- **`unwrap`, panic**: Content or crash; the crash ([Rust, step by step](../rust/by-hand.md))
 - **Upscaling, frame generation**: Enlarging; inventing ([Shadows and real-time tricks](../graphics/realtime.md))
 - **Upsert**: Insert, or change if it exists ([SQL from the basics to window functions](../databases/sql.md))
 - **Upsolving**: Solving after the contest what you didn't manage in it ([Problem patterns and a practice path](../algorithms/practice.md))
 - **Upstream, origin**: The branch being followed; usual name of the server ([Git from the inside](../engineering/git.md))
 - **upstream**: see *Fork*
+- **Use after free, double free**: Used, or given back, after it was given back ([Pointers, box by box](../c/pointers-by-hand.md))
 - **USE method**: Per resource: utilisation, saturation, errors ([Performance engineering](../engineering/performance.md))
 - **user space (userland)**: see *Kernel*
 - **Utilisation**: How busy something is, from 0 to 1 ([Probability](../maths/probability.md))
@@ -3243,6 +3294,7 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **Value iteration**: Calculating values until they no longer change ([Planning and acting under uncertainty](../ai/planning.md))
 - **Vanishing / exploding gradient**: Shrinks / grows with depth ([Training deep networks](../ml/training.md))
 - **Variance, standard deviation**: Measures of spread ([Probability](../maths/probability.md))
+- **variant**: see *Enum*
 - **variant**: see *SNP*
 - **Varint, zigzag**: Small numbers short; the same for negative ones ([Data formats: JSON, YAML, Protobuf and the rest](../backend/formats.md))
 - **Varying, interpolant**: Passed on and interpolated ([Writing shaders](../graphics/shaders.md))

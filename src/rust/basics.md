@@ -1,5 +1,7 @@
 # Rust for people who know C
 
+For a slower start, begin with [Rust, step by step](by-hand.md).
+
 You have seen what C lets you do, and what it lets you do wrong. Rust is a language for the same jobs (no garbage collector, full control over memory) in which the compiler proves that your program has no use after free, no double free, no data races and no null pointers. From here on, it is the main language of this book.
 
 This part is a compact course. For a slower one, read *The Rust Programming Language*, which is free and excellent.

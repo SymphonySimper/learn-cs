@@ -1,5 +1,7 @@
 # Ownership, borrowing and lifetimes
 
+If the borrow checker and you are not friends yet, begin with [step by step](ownership-by-hand.md).
+
 This is the idea that sets Rust apart. In the C part we said: for each allocation, be clear about who must free it. In Rust, the compiler knows, and checks.
 
 ## Three rules of ownership

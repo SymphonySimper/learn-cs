@@ -1,5 +1,7 @@
 # Pointers, arrays and memory
 
+If pointers confuse you, begin with [box by box](pointers-by-hand.md).
+
 A pointer is a number: the address of a byte in memory. That is all. The type of the pointer tells the compiler how many bytes to read from there and how to interpret them.
 
 ## The two operators

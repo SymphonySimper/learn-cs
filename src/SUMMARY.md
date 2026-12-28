@@ -45,7 +45,9 @@
 
 # C and the machine
 
+- [C, step by step](c/by-hand.md) <!-- c/by-hand.md -->
 - [C in one long sitting](c/c-basics.md) <!-- c/c-basics.md -->
+- [Pointers, box by box](c/pointers-by-hand.md) <!-- c/pointers-by-hand.md -->
 - [Pointers, arrays and memory](c/pointers.md) <!-- c/pointers.md -->
 - [The stack, the heap and allocators](c/allocators.md) <!-- c/allocators.md -->
 - [Undefined behaviour and memory bugs](c/undefined-behaviour.md) <!-- c/undefined-behaviour.md -->
@@ -116,7 +118,9 @@
 
 # Rust
 
+- [Rust, step by step](rust/by-hand.md) <!-- rust/by-hand.md -->
 - [Rust for people who know C](rust/basics.md) <!-- rust/basics.md -->
+- [Ownership and borrowing, step by step](rust/ownership-by-hand.md) <!-- rust/ownership-by-hand.md -->
 - [Ownership, borrowing and lifetimes](rust/ownership.md) <!-- rust/ownership.md -->
 - [Traits, generics and errors](rust/traits.md) <!-- rust/traits.md -->
 - [Concurrency and async Rust](rust/async.md) <!-- rust/async.md -->
