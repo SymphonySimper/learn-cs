@@ -96,6 +96,18 @@ Read from the inside out. `loops=48210` means that this step was carried out tha
 
 Parsing and planning cost time, and for small queries more than executing. A **prepared statement** saves it on repeats. Sometimes a plan that suits the typical value does not suit a special one (one customer with half of all orders). If a query is "sometimes slow", think of that.
 
+## ORMs and query builders
+
+Rows are flat, objects have references. An **ORM** (object-relational mapper: Hibernate, ActiveRecord, SQLAlchemy, Prisma) translates between them. What's inside:
+
+- **Identity map**: the same row is loaded once, and gives the same object.
+- **Unit of work**: remember what was changed, and write everything together at the end.
+- **Lazy loading**: `order.customer` queries only upon access. Convenient, and the cause of **N+1**: 100 orders, 100 further queries. **Eager loading**: say beforehand what you need (`include`, `joinedload`).
+
+The dispute is old. In favour: less routine code, migrations, safe from injection. Against: you don't see what happens, and for reports you fight against the tool. The sober position: use it for loading and saving single things, write SQL for everything that reads many. And switch on the query log during development.
+
+Between them: **query builders** (Knex, jOOQ, Diesel) put SQL together with types, and **generators** (sqlc, SQLx) go the other way: *you* write SQL, and the tool checks it against the database and produces typed functions. For many teams that's the best of both.
+
 ## Connections
 
 Each connection to PostgreSQL is a process of its own with several MB. Opening one costs several round trips. So use a **connection pool**. And smaller than you think: with 8 cores, 20 active connections are often faster than 200, since these only wait for each other. PgBouncer sits between when there are many application servers.
@@ -113,6 +125,8 @@ Each connection to PostgreSQL is a process of its own with several MB. Opening o
 | Vectorised execution | Blocks of values instead of rows |
 | Plan cache | Storage for finished plans |
 | Hint | An instruction to the optimiser (PostgreSQL deliberately has none) |
+| ORM | Translates between rows and objects |
+| Lazy / eager loading | Upon access; in advance |
 
 ## Exercises
 

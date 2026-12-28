@@ -99,6 +99,40 @@ Its weakness is that text has no types. Each program parses again what the last 
 
 Worth knowing well: `grep` (or `rg`), `find` (or `fd`), `sort`, `uniq`, `cut`, `awk`, `sed`, `xargs`, `jq`, `less`, `curl`.
 
+### Regular expressions in practice
+
+The theory is in [automata](../theory/automata.md). For daily use, this is enough:
+
+| | | |
+|---|---|---|
+| `.` `\d` `\w` `\s` | any; digit; word character; space | `[a-f0-9]` one of these, `[^,]` anything but |
+| `*` `+` `?` `{2,4}` | 0+; 1+; 0 or 1; 2 to 4 | greedy; with `?` after it as few as possible |
+| `^` `$` `\b` | beginning; end; edge of a word | |
+| `(…)` `(?:…)` `\1` | remember; only group; the same again | |
+| `(?=…)` `(?!…)` | followed by; not followed by | look, but don't consume (**lookahead**) |
+
+The most common mistake is greed: `<.*>` in `<b>hi</b>` catches everything from the first to the *last* bracket. Better than `<.*?>` is to say what you mean: `<[^>]*>`.
+
+Not every tool knows everything: `grep` needs `-E` for `+` and `|`, and `-P` for `\d` and lookahead. And don't parse HTML, e-mail addresses or JSON with it.
+
+A real question: which addresses cause the most server errors, and how slow are they?
+
+```bash
+# 10.0.0.7 GET /api/cart 500 0.212
+grep -E ' 5[0-9]{2} ' access.log |
+  sed -E 's#/[0-9]+#/:id#g' |                               # /item/42 → /item/:id
+  awk '{n[$3]++; t[$3]+=$5} END {for (p in n) printf "%5d %.3f %s\n", n[p], t[p]/n[p], p}' |
+  sort -rn | head
+```
+
+**`awk`** runs a rule per line: `$3` is the third field, and arrays may have text as keys. That's group-by in one line. **`sed`** replaces. For JSON logs, `jq`:
+
+```bash
+jq -r 'select(.status >= 500) | [.path, .ms] | @tsv' app.log | sort | uniq -c
+```
+
+As soon as it no longer fits on one screen, write a small program.
+
 ## Jargon you can now read
 
 | Term | Meaning |
@@ -112,6 +146,9 @@ Worth knowing well: `grep` (or `rg`), `find` (or `fd`), `sort`, `uniq`, `cut`, `
 | Subshell | A copied shell, as in `( … )`, that cannot affect the original |
 | dotfiles | Configuration files whose names start with a dot |
 | POSIX sh | The common core of shell languages |
+| Greedy, lazy | As much as possible; as little as possible |
+| Capture group, lookahead | Remembered part; looking without consuming |
+| awk, sed, jq | Fields and sums; replacing; JSON |
 
 ## Exercises
 

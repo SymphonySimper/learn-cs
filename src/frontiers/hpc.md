@@ -100,6 +100,17 @@ Matrix multiplication does O(n³) calculations on O(n²) data: ideal. That's why
 - **N-body**: every one with every one, O(n²) → **Barnes–Hut** and FMM: treat distant groups as one point. O(n log n), O(n).
 - **Monte Carlo**: random paths, simple to parallelise, error falls with \\( 1/\sqrt n \\).
 
+## Other kinds of hardware
+
+Moving data costs more energy than calculating. Several attempts begin there:
+
+- **Computing in memory**: the weights of a network are conductances in a grid. Apply voltages, and the currents add up by themselves: a matrix product in one step, by Ohm's and Kirchhoff's laws. Analogue, so inexact, and the converters eat much of the saving.
+- **Neuromorphic** (Intel Loihi, SpiNNaker): neurons send short pulses only if something happens (**spikes**). Very economical for sparse signals. So far there's no training method as good as the usual one.
+- **Photonic**: light instead of current. Already standard for *transmitting* between chips and racks. For calculating, still research.
+- **Wafer scale** (Cerebras): one chip as large as a plate, so that data never leave it.
+
+Be careful with announcements: "1000 times more efficient" often refers to the calculation alone, without converters, memory and software.
+
 ## Practice
 
 - **Use libraries**: BLAS, LAPACK, FFTW, PETSc. Hundreds of person-years are in them. NumPy uses them too.
@@ -121,6 +132,8 @@ Matrix multiplication does O(n³) calculations on O(n²) data: ideal. That's why
 | Collective | Operation of all together |
 | Stencil | Cell from its neighbours |
 | Speed-up, efficiency | T₁/Tₙ; divided by n |
+| Neuromorphic, spike | Modelled on nerves; short pulse |
+| In-memory computing | Calculating where the data lie |
 
 ## Exercises
 

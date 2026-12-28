@@ -65,6 +65,8 @@ How does the CA know that you own the domain? **Let's Encrypt** has done this au
 
 The weak spot: *each* CA can issue for *each* domain. In 2011 the Dutch CA DigiNotar was broken into, and false certificates for Google were used against users in Iran. The answer is **Certificate Transparency**: all certificates must be entered in public logs that cannot be changed (Merkle trees, from the algorithms part). The owner of a domain can see what has been issued for it. So can everybody else: host names in certificates are public.
 
+What is inside a certificate, how to create one, run your own CA and find errors: [certificates in practice](certificates.md).
+
 ## What remains visible
 
 IP addresses, amount and timing of data, and the site's name in the ClientHello (**SNI**), unless **Encrypted Client Hello** is in use. Not visible: path, headers, contents.

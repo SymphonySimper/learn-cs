@@ -102,6 +102,33 @@ attempt 3: fails with 499 bytes, reduced to 256 times 'a'
 
 **Flaky tests** sometimes fail. They train everyone to ignore red. Repair or delete at once.
 
+## Testing interfaces
+
+The screen is the hardest part to test, since everything happens *later*: a click, a request, a redraw.
+
+- **Component test**: mount one component, click, look at what's there. In milliseconds.
+- **Browser automation** (Playwright, Cypress, Selenium): remote-controls a real browser, often **headless**, that is without a window.
+
+```text
+await page.goto("/login");
+await page.getByLabel("Email").fill("ada@example.com");
+await page.getByRole("button", { name: "Sign in" }).click();
+await expect(page.getByText("Welcome, Ada")).toBeVisible();
+```
+
+- **Search as a person does**: by role and label, not by `.btn-3 > div`. This survives a redesign, and it fails if the page isn't accessible either.
+- **Never `sleep(2000)`.** Too short on a slow day, wasted on all others. Wait for the *condition*. Good tools repeat the check by themselves until it holds or time is up (**auto-waiting**). Most unreliable (**flaky**) tests come from this.
+- **Replace the network** at the edge of the browser: fixed answers, also errors and slow ones.
+- **Visual comparison**: a screenshot against the approved one, pixel by pixel. Finds what no other test sees. Needs the same machine and fonts, or it raises false alarms every day.
+
+Automate the five paths that earn money (sign up, buy, pay …), and test the rest further down.
+
+## Contract tests
+
+Service A calls B. A's tests use a fake B, and B's tests are green. In production it breaks, because B has renamed a field. An end-to-end test with all 30 services would find it, but nobody can keep that running.
+
+A **contract test** divides it: A writes down what it expects ("for `GET /user/7` I need `name` as text"), and B checks *in its own CI* whether it fulfils this. Each side runs alone. Tool: Pact. Often a check that the API description (OpenAPI, Protobuf) has only changed compatibly is enough.
+
 ## Debugging
 
 A bug is a place where your picture of the program and the program differ. So the work is *finding the wrong assumption*, and not "trying something out".
@@ -144,6 +171,10 @@ Types, linters, warnings as errors, sanitizers in CI. Cheaper than any test, sin
 | Coverage | Share of lines executed |
 | MRE / repro | Smallest example that shows the bug |
 | Root cause | Actual cause |
+| Headless browser | Browser without a window |
+| Flaky | Sometimes red without a reason |
+| Contract test | Consumer’s expectations, checked by the provider |
+| Visual regression | Comparing screenshots |
 
 ## Exercises
 

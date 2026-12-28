@@ -77,6 +77,12 @@ Set against ACID, half as a joke: *basically available, soft state, eventually c
 
 Both sides have moved towards each other. PostgreSQL has JSON with indexes. MongoDB has transactions and joins. And **distributed SQL** (Spanner, CockroachDB, YugabyteDB, TiDB) offers both: SQL with real transactions over many machines, at the price of higher latency per write.
 
+## Two more specialists
+
+**Time-series databases** (InfluxDB, TimescaleDB, Prometheus, VictoriaMetrics): measured values with a time. Three things are special: only appended, almost always read by period, and old data may become coarser. So they store in blocks by time (deleting = throwing away a block), and compress enormously: the time differs from the last one by the same step, so store the *difference of the difference*, usually 0. Values: XOR with the previous one. From 16 bytes per point, about 1.4 are left (Facebook's *Gorilla*). **Downsampling**: seconds for a week, minutes for a year. The trap is **cardinality**: every combination of labels is a series of its own. A label `user_id` with a million values brings the system down.
+
+**Memcached**: only key → bytes, only in memory, several threads. Redis can do more (structures, persistence, scripts). For a mere cache, both are fine.
+
 ## How to choose
 
 1. Begin with PostgreSQL. One machine today manages terabytes and tens of thousands of transactions per second. That is enough for almost every company.
@@ -98,6 +104,9 @@ Each additional database is one more thing that needs backups, updates, monitori
 | TTL | Deleted automatically after a time |
 | Polyglot persistence | Several kinds of databases side by side |
 | NewSQL, distributed SQL | SQL and transactions over many machines |
+| Time-series database | For measured values over time |
+| Cardinality | Number of different series or values |
+| Downsampling | Making old data coarser |
 
 ## Exercises
 

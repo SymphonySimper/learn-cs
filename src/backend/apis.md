@@ -71,6 +71,24 @@ print(db.execute("SELECT COUNT(*) FROM payments").fetchone()[0], "payments")
 
 Two at the same time? The primary key on `key` makes one of them fail, and that one tries again.
 
+More on this, including retries and what happens in a crash between two systems, in [idempotency](idempotency.md).
+
+## Uploading files
+
+The simple way: a form with `multipart/form-data`, through your server. For profile pictures that's fine. For a 2 GB video it occupies your server for an hour, and a dropped connection begins at zero. So let the file go *around* you:
+
+```text
+1. client → server   "I want to upload a video, 2 GB, video/mp4"
+2. server → client   a presigned URL: may write exactly this object, for 15 minutes
+3. client → storage  PUT, in parts of 10 MB; only failed parts again
+4. storage → queue   "object is there"
+5. worker            check, scan, convert; then set status to "ready"
+```
+
+A **presigned URL** contains a signature by your server. The storage checks it without asking you. Downloads work the same way.
+
+What's forgotten: size limit *in the signature*. Don't believe the file name or stated type, look at the first bytes. A checksum. Serve foreign files from another domain, so that an uploaded HTML page can't act in your name. And uploads that nobody finishes: a rule that deletes them after a day.
+
 ## Changing without breaking
 
 **Compatible**: new endpoints, new *optional* fields in requests, new fields in answers.
@@ -152,6 +170,8 @@ If you offer them: sign (HMAC over the body *and* a timestamp), repeat with back
 | Over-/underfetching | Too much; too little per request |
 | Token / leaky bucket, sliding window | Ways of limiting |
 | SDK | Ready-made client library |
+| Presigned URL | Signed, short-lived permission for one object |
+| Multipart upload | In parts that can be repeated |
 
 ## Exercises
 

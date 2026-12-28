@@ -100,6 +100,7 @@ def jobs(path, text):
     fences = list(FENCE.finditer(text))
     for i, m in enumerate(fences):
         lang, *attrs = [p.strip() for p in m[1].split(",")]
+        lang = {"javascript": "js", "py": "python", "rs": "rust"}.get(lang, lang)
         if lang not in ("c", "rust", "python", "js") or "ignore" in attrs:
             continue
         expected = None
@@ -122,6 +123,8 @@ def links(path, text):
     prose = re.sub(r"`[^`\n]*`", "", prose)
     if len(re.findall(r"^```", text, re.M)) % 2:
         yield f"{path.relative_to(ROOT)}: a code fence is not closed"
+    for body in re.findall(r"^```(?:output|text,sample)\n\?\n```", "" if FILL else text, re.M):
+        yield f"{path.relative_to(ROOT)}: an output block still holds only `?`"
     if prose.count("\\\\(") != prose.count("\\\\)") or \
        prose.count("\\\\[") != prose.count("\\\\]"):
         yield f"{path.relative_to(ROOT)}: maths delimiters are unbalanced"

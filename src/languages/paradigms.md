@@ -94,6 +94,34 @@ The lesson is general. A paradigm is defined at least as much by what it *takes 
 
 Each loss is a gain, because you can rely on something.
 
+## When something goes wrong: errors in four styles
+
+| Style | Who | You see it in the signature? | If you forget it |
+|---|---|---|---|
+| Return code | C | no | goes on silently, with rubbish |
+| Pair (value, error) | Go | yes | the linter complains, perhaps |
+| Exception | Java, Python, C++, JS | usually not | rises until somebody catches it |
+| Result type | Rust, Haskell, Swift (similar) | yes | doesn't compile, or a warning |
+
+**How an exception works.** On `throw`, the runtime goes up the call stack, frame by frame, and looks in a table for whether this place has a `catch`. On the way it runs `finally` blocks and destructors (**stack unwinding**). The tables lie outside the normal code, so *without* an error, it costs nothing (**zero-cost exceptions**). With one, it costs microseconds. So never use them for everyday things.
+
+**What makes them difficult**: every call is an invisible exit.
+
+```text
+lock();  update_a();  update_b();  unlock();     // what if update_b throws?
+```
+
+Locked for ever, and half changed. Against the first: tie cleaning up to the scope (`with`, `defer`, RAII). Against the second there are grades of **exception safety**: *basic* (nothing broken, nothing leaked), *strong* (all or nothing: work on a copy, then swap).
+
+**Checked exceptions** (Java) force you to declare them. Good idea, but in practice many wrote empty `catch` blocks to be rid of them. Result types are the same idea with better syntax: `?` passes on, visibly.
+
+More important than the style is the distinction:
+
+- **Expected** (file missing, input wrong, network gone): part of the task. Handle it, or pass it on with context: "while loading the settings: file not found".
+- **Bug** (index out of range, assumption violated): *don't* handle. Stop at once (`panic`, assert), since the state is no longer to be trusted. Catch it only at one outer boundary: one request dies, not the server.
+
+Never catch everything and go on silently. And log an error *once*, at the place where it's dealt with.
+
 ## Dimensions along which languages differ
 
 | Question | Options |
@@ -121,6 +149,9 @@ The next chapters go through the important ones. If you know the options, you ca
 | DSL | Domain-specific language, such as SQL |
 | Homoiconic | Code has the form of the language's own data, as in Lisp |
 | Syntactic sugar | Nicer notation for something that already exists |
+| Stack unwinding | Going back up the stack, cleaning up |
+| Checked exception | Must be declared or caught |
+| Exception safety | What still holds after an error |
 
 ## Exercises
 

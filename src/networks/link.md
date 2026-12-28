@@ -69,6 +69,15 @@ Security: WEP is broken, and WPA2 with a weak password can be guessed offline. W
 
 The land is divided into **cells**, each with a base station. While you move, you are handed over from one to the next without your connection breaking. The network, not your phone, decides who sends when. Between radio and internet sits a "core" that knows where you are and what you may do. 4G and 5G carry only packets. Voice is one more application.
 
+What's behind the names:
+
+- Each mast divides time and frequency into a grid of small blocks, and hands them out anew to the phones every millisecond (**OFDMA**). Whoever has good reception gets denser symbols: more bits per block.
+- **Frequencies**: low (700 MHz) goes far and through walls, but has little room. Medium (3.5 GHz) is the usual 5G. High (26 GHz, **mmWave**) is extremely fast, and a hand in front of it is enough to block it.
+- **Massive MIMO**: 64 antennas and more direct a beam at each phone, so that several can use the same frequency at once.
+- **SIM / eSIM**: a small computer with a secret key. It proves to the network who you are. The key never leaves it.
+- **Radio sleep**: without traffic, the radio goes to sleep after seconds. Waking up costs 50 ms to a second. That's why the *first* request on the phone is so slow, and why many small ones drain the battery.
+- **Roaming, NAT**: your address is usually shared with thousands (CGNAT) and changes while you travel. QUIC survives this, TCP doesn't.
+
 **Satellite** internet used to mean 36,000 km up and 600 ms of RTT. Low orbits at 550 km bring that to 30–50 ms.
 
 ## A checksum of your own
@@ -113,6 +122,8 @@ A CRC finds accidents, not attacks. Anyone can compute a fitting CRC for changed
 | Exponential backoff | Double the waiting time after each failure |
 | CSMA/CA | Listen before talking, avoid collisions (Wi-Fi) |
 | SSID, WPA | Name of a Wi-Fi network; its encryption |
+| Cell, handover, core | Area of a mast; passing on; administration behind it |
+| OFDMA, MIMO, mmWave | Dividing into blocks; many antennas; very high frequencies |
 
 ## Exercises
 

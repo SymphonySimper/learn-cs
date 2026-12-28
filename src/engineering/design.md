@@ -105,6 +105,25 @@ The book of the "Gang of Four" (1994) collected 23. Many have disappeared into l
 
 **Architecture** is what's hard to change later. For such decisions, take time and write them down (**ADR**: context, decision, consequences, half a page). Everything else: decide quickly.
 
+## Drawing it: UML and simpler
+
+In the 1990s, **UML** was meant to describe whole programs in diagrams before anyone wrote them. That failed: the drawings were out of date on the second day. But some of it is worth keeping, as a *sketch*:
+
+- **Sequence diagram**: who calls whom, in what order. The best picture for protocols and services.
+- **State diagram**: which states, which transitions. For orders, connections, payments.
+- **Class diagram**: fields and relationships. An arrow with a hollow head = "is a", a filled diamond = "consists of".
+- **C4 model**: four zoom levels: system in its surroundings → applications → components → code. Usually the first two are enough.
+
+```text
+Browser          Shop            Payment
+   │── order ─────→│                │
+   │               │── charge ─────→│
+   │               │←── ok ─────────│
+   │←── thanks ────│                │
+```
+
+Draw as text (Mermaid, PlantUML), next to the code, so that changes show up in the diff.
+
 ## Names and comments
 
 A name is the smallest interface. If you can't find a good one, the thing probably isn't one thing. **Comments** say *why* and what can't be seen: units, bounds, reasons, traps. If a comment repeats the code, delete it.
@@ -131,6 +150,7 @@ A name is the smallest interface. If you can't find a good one, the thing probab
 | Bikeshedding | Long arguments over trifles |
 | Chesterton's fence | Don't remove what you don't understand |
 | Footgun | Invites you to make a mistake |
+| UML, C4 | Diagram language; four zoom levels |
 
 ## Exercises
 

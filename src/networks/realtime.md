@@ -55,7 +55,7 @@ service Shop {
 }
 ```
 
-The field *numbers* go over the wire, not the names. This makes the messages small, and allows change: unknown fields are ignored and missing ones get a default value. The rule: **never reuse a number.**
+The field *numbers* go over the wire, not the names. This makes the messages small, and allows change: unknown fields are ignored and missing ones get a default value. The rule: **never reuse a number.** (Comparison with JSON, Avro and others: [data formats](../backend/formats.md).)
 
 The encoding is worth a look. Small numbers take few bytes (**varint**: 7 bits per byte, and the top bit says "more follows"):
 

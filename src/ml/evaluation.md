@@ -88,6 +88,16 @@ Also evaluate *by group*: a model with 95% overall may have 70% for dark skin or
 
 A better number in testing doesn't mean that users are happier. The final word goes to an **A/B test**: half of the users get the new one. Decide beforehand: which measure, how many people, how long. And do not stop as soon as it looks good.
 
+### What goes wrong in A/B tests
+
+- **What do you draw lots for?** Users, not page views. Otherwise the same person sees both.
+- **Sample ratio mismatch**: planned 50:50, got 50.8:49.2 with a million people. That isn't chance, but a bug (the new page crashes before counting, say). Throw the result away, look for the bug.
+- **Guardrails**: measures that must *not* get worse: loading time, cancellations, complaints.
+- **Novelty**: new things get clicked because they're new. Run for at least two whole weeks.
+- **Mutual influence**: drivers in group A take rides from group B. Then divide by city or by period instead.
+
+**And if you can't draw lots?** "Users of feature X stay longer" doesn't show that X *causes* it: perhaps loyal ones find it. Something behind both is a **confounder**. A help is **difference-in-differences**: compare the *change* in Bavaria, where it was introduced, with the change in Hesse, where it wasn't. It assumes that both would otherwise have developed in parallel, so look at the time before.
+
 ## Fairness
 
 If two groups have different base rates, then several reasonable ideas of fairness (equal hit rates, equally calibrated) *cannot* all hold at the same time. This is a theorem, not a question of effort. So somebody must *decide*, and it should not be the programmer alone.
@@ -109,6 +119,10 @@ If two groups have different base rates, then several reasonable ideas of fairne
 | Baseline, ablation | Simple comparison; leaving out one component |
 | Holdout | Retained data |
 | A/B test, guardrail metric | Comparison with users; what must not get worse |
+| SRM | Groups are not divided as planned: a bug |
+| Guardrail metric | Must not get worse |
+| Confounder | Hidden common cause |
+| Difference-in-differences | Comparing changes, not levels |
 
 ## Exercises
 

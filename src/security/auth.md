@@ -134,6 +134,8 @@ Rules: deny by default. Check on the server, at each access. Keep the rules in o
 
 **Confused deputy**: a program with many rights is made to use them for somebody with few. Example: your server fetches a URL given by the user, and the user gives an internal address. (**SSRF**, in the web chapter.)
 
+Two chapters go deeper: [tokens](tokens.md) (JWT, refreshing, revoking) and [access control at work](access.md) (companies, directories, policies).
+
 ## Jargon you can now read
 
 | Term | Meaning |

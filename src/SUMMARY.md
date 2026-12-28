@@ -20,6 +20,7 @@
 - [Calculus: integrals, series and differential equations](maths/integrals.md) <!-- maths/integrals.md -->
 - [Probability](maths/probability.md) <!-- maths/probability.md -->
 - [Statistics](maths/statistics.md) <!-- maths/statistics.md -->
+- [Looking at data](maths/data-analysis.md) <!-- maths/data-analysis.md -->
 - [Information theory](maths/information.md) <!-- maths/information.md -->
 - [Optimisation](maths/optimisation.md) <!-- maths/optimisation.md -->
 
@@ -90,6 +91,7 @@
 - [Turing machines and computability](theory/computability.md) <!-- theory/computability.md -->
 - [Complexity: P, NP and beyond](theory/complexity.md) <!-- theory/complexity.md -->
 - [Lambda calculus](theory/lambda-calculus.md) <!-- theory/lambda-calculus.md -->
+- [Category theory for programmers](theory/categories.md) <!-- theory/categories.md -->
 
 # Programming languages and compilers
 
@@ -122,8 +124,11 @@
 - [DNS](networks/dns.md) <!-- networks/dns.md -->
 - [HTTP](networks/http.md) <!-- networks/http.md -->
 - [TLS and certificates](networks/tls.md) <!-- networks/tls.md -->
+- [Certificates by hand](networks/certificates.md) <!-- networks/certificates.md -->
 - [Socket programming and servers](networks/sockets.md) <!-- networks/sockets.md -->
 - [Proxies, NAT, VPNs and firewalls](networks/middleboxes.md) <!-- networks/middleboxes.md -->
+- [Company networks: intranet, directories and zero trust](networks/enterprise.md) <!-- networks/enterprise.md -->
+- [Email, SSH, file transfer and other everyday protocols](networks/protocols.md) <!-- networks/protocols.md -->
 - [Real-time protocols and RPC](networks/realtime.md) <!-- networks/realtime.md -->
 - [Data centre networks and SDN](networks/datacentre.md) <!-- networks/datacentre.md -->
 
@@ -133,9 +138,12 @@
 - [Symmetric cryptography and hashing](security/symmetric.md) <!-- security/symmetric.md -->
 - [Public-key cryptography](security/public-key.md) <!-- security/public-key.md -->
 - [Authentication and authorisation](security/auth.md) <!-- security/auth.md -->
+- [Tokens in practice: JWT, refresh and API keys](security/tokens.md) <!-- security/tokens.md -->
+- [Access control and multi-tenancy](security/access.md) <!-- security/access.md -->
 - [Memory exploits and defences](security/memory-exploits.md) <!-- security/memory-exploits.md -->
 - [Web security](security/web.md) <!-- security/web.md -->
 - [System security and malware](security/systems.md) <!-- security/systems.md -->
+- [Reverse engineering and forensics](security/reversing.md) <!-- security/reversing.md -->
 - [Zero-knowledge, homomorphic encryption and secure computation](security/advanced-crypto.md) <!-- security/advanced-crypto.md -->
 
 # Databases
@@ -165,12 +173,16 @@
 - [Messaging, logs and stream processing](distributed/streams.md) <!-- distributed/streams.md -->
 - [CRDTs and local-first software](distributed/crdts.md) <!-- distributed/crdts.md -->
 - [Batch processing: from MapReduce on](distributed/batch.md) <!-- distributed/batch.md -->
+- [Hadoop, Spark and what a job really does](distributed/spark.md) <!-- distributed/spark.md -->
+- [Data pipelines, lakehouses and governance](distributed/pipelines.md) <!-- distributed/pipelines.md -->
 - [Designing for failure](distributed/resilience.md) <!-- distributed/resilience.md -->
 
 # System design and back end
 
 - [What a back end does](backend/overview.md) <!-- backend/overview.md -->
 - [Designing APIs](backend/apis.md) <!-- backend/apis.md -->
+- [Idempotent APIs, retries and webhooks](backend/idempotency.md) <!-- backend/idempotency.md -->
+- [Data formats: JSON, YAML, Protobuf and the rest](backend/formats.md) <!-- backend/formats.md -->
 - [Caching](backend/caching.md) <!-- backend/caching.md -->
 - [Scaling and load balancing](backend/scaling.md) <!-- backend/scaling.md -->
 - [Background work and event-driven systems](backend/queues.md) <!-- backend/queues.md -->
@@ -190,8 +202,10 @@
 - [TypeScript](web/typescript.md) <!-- web/typescript.md -->
 - [Front-end frameworks from the inside](web/frameworks.md) <!-- web/frameworks.md -->
 - [Rendering strategies: SSR, SPA and the rest](web/rendering.md) <!-- web/rendering.md -->
+- [Large front ends: state, search engines, micro-frontends and extensions](web/large.md) <!-- web/large.md -->
 - [Front-end performance](web/performance.md) <!-- web/performance.md -->
 - [WebAssembly](web/wasm.md) <!-- web/wasm.md -->
+- [Text, languages, dates and time zones](web/i18n.md) <!-- web/i18n.md -->
 
 # Graphics
 
@@ -207,6 +221,7 @@
 - [Geometry, curves and computational geometry](graphics/geometry.md) <!-- graphics/geometry.md -->
 - [Animation](graphics/animation.md) <!-- graphics/animation.md -->
 - [Text, fonts and drawing user interfaces](graphics/text-ui.md) <!-- graphics/text-ui.md -->
+- [Virtual and augmented reality](graphics/xr.md) <!-- graphics/xr.md -->
 
 # Physics and simulation
 
@@ -247,6 +262,8 @@
 - [Training deep networks](ml/training.md) <!-- ml/training.md -->
 - [Computer vision and convolution](ml/vision.md) <!-- ml/vision.md -->
 - [Sequences: from n-grams to attention](ml/sequences.md) <!-- ml/sequences.md -->
+- [Natural language processing](ml/nlp.md) <!-- ml/nlp.md -->
+- [Recommenders and learning on graphs](ml/graphs.md) <!-- ml/graphs.md -->
 - [Reinforcement learning](ml/reinforcement.md) <!-- ml/reinforcement.md -->
 - [Generative models](ml/generative.md) <!-- ml/generative.md -->
 - [ML in production](ml/systems.md) <!-- ml/systems.md -->
@@ -277,11 +294,17 @@
 - [Reading and working in large codebases](engineering/codebases.md) <!-- engineering/codebases.md -->
 - [Builds, packages and CI](engineering/builds.md) <!-- engineering/builds.md -->
 - [Cloud and infrastructure as code](engineering/cloud.md) <!-- engineering/cloud.md -->
+- [Kubernetes from the inside](engineering/kubernetes.md) <!-- engineering/kubernetes.md -->
+- [DevOps in practice](engineering/devops.md) <!-- engineering/devops.md -->
+- [Edge computing and the internet of things](engineering/edge.md) <!-- engineering/edge.md -->
 - [Performance engineering](engineering/performance.md) <!-- engineering/performance.md -->
 - [Mobile, desktop and command-line apps](engineering/apps.md) <!-- engineering/apps.md -->
+- [Building mobile apps](engineering/mobile.md) <!-- engineering/mobile.md -->
 - [Embedded systems](engineering/embedded.md) <!-- engineering/embedded.md -->
+- [Industry, cars and aircraft](engineering/industrial.md) <!-- engineering/industrial.md -->
 - [Interfaces for people](engineering/hci.md) <!-- engineering/hci.md -->
 - [Working with others](engineering/teams.md) <!-- engineering/teams.md -->
+- [Business software, data protection and licences](engineering/business.md) <!-- engineering/business.md -->
 
 # Frontiers
 

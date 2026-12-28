@@ -101,6 +101,7 @@ The most frequent surprises: **traffic outwards** (*egress*), things forgotten, 
 - Tag everything with its owner.
 - Permanent load: reserved (−30–60%) or your own servers. Interruptible: **spot** (−70–90%).
 - Rule of thumb: at constant high load, renting plain servers costs a fraction. You're paying for flexibility and for services.
+- **FinOps**: each bill item gets an owner (labels!), each team sees its costs, alarms at unusual rises. Order of savings: switch off what nobody uses → make it smaller → commit for 1–3 years → rebuild.
 
 ## Security
 

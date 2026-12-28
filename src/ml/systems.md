@@ -101,6 +101,8 @@ Experiments: MLflow, Weights & Biases. Pipelines: Airflow, Dagster. Models: Hugg
 
 **Notebooks** are excellent for exploring and bad for production: cells run in any order, so the state is not repeatable. Move finished parts into modules with tests.
 
+**AutoML**: a search over methods, settings and features, often with a mixture of the best at the end (AutoGluon, auto-sklearn, or the cloud's offers). For tables it gives a strong baseline in an hour. It doesn't take the important work off you: asking the right question, clean data, no leakage.
+
 ## Responsibility
 
 - **Model card**: what for, on which data, where it fails.
@@ -121,6 +123,7 @@ Experiments: MLflow, Weights & Biases. Pipelines: Airflow, Dagster. Models: Hugg
 | Quantisation, distillation | Fewer bits; small learns from large |
 | Data / model parallelism | Dividing the batch / the model |
 | All-reduce | Summing over all machines |
+| AutoML | Automatic search for model and settings |
 
 ## Exercises
 

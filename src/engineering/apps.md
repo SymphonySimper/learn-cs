@@ -34,6 +34,8 @@ First ask whether a good website is enough.
 
 **Push**: runs through Apple's or Google's servers (APNs, FCM), since only *one* connection stays open for all apps. Delivery isn't guaranteed.
 
+The inside of all this is in [building mobile apps](mobile.md).
+
 ## Desktop
 
 - **Native**: Win32/WinUI, AppKit/SwiftUI, GTK/Qt. Fits in, separately for each system.
