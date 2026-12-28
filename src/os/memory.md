@@ -110,7 +110,7 @@ In a container with a memory limit, the same happens within the group: exit code
 <details><summary>Answers</summary>
 
 1. The copy went into the page cache. Unmounting has to write out the dirty pages.
-2. MRU (most recently used), of all things. The optimum has 6 faults: 1, 2, 3, then 4 replaces 3, then 3 replaces 2, then 2 replaces 1 or so. Check it by hand.
+2. MRU (most recently used), of all things. The optimum has 6 faults: 1, 2, 3, then 4 replaces 3, then 3 replaces 2, then 2 replaces 1. Check it by hand.
 3. No. Most of it is page cache.
 4. A hash table for finding, and a doubly linked list for the order. Each access moves the entry to the front, and evictions take from the back.
 

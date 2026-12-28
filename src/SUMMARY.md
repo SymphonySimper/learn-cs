@@ -66,22 +66,22 @@
 
 # Data structures and algorithms
 
-- [Measuring algorithms: Big O]() <!-- algorithms/big-o.md -->
-- [Arrays, lists, stacks and queues]() <!-- algorithms/sequences.md -->
-- [Recursion and divide and conquer]() <!-- algorithms/recursion.md -->
-- [Sorting and searching]() <!-- algorithms/sorting.md -->
-- [Hash tables]() <!-- algorithms/hash-tables.md -->
-- [Trees and balanced trees]() <!-- algorithms/trees.md -->
-- [Heaps and priority queues]() <!-- algorithms/heaps.md -->
-- [Graph algorithms]() <!-- algorithms/graphs.md -->
-- [Greedy algorithms]() <!-- algorithms/greedy.md -->
-- [Dynamic programming]() <!-- algorithms/dynamic-programming.md -->
-- [Strings and text search]() <!-- algorithms/strings.md -->
-- [Range queries, tries and disjoint sets]() <!-- algorithms/advanced-structures.md -->
-- [Probabilistic data structures]() <!-- algorithms/probabilistic.md -->
-- [Geometry and spatial indexes]() <!-- algorithms/geometry.md -->
-- [Flows, matching and linear programming]() <!-- algorithms/flows.md -->
-- [Hard problems and how to live with them]() <!-- algorithms/hard-problems.md -->
+- [Measuring algorithms: Big O](algorithms/big-o.md) <!-- algorithms/big-o.md -->
+- [Arrays, lists, stacks and queues](algorithms/sequences.md) <!-- algorithms/sequences.md -->
+- [Recursion and divide and conquer](algorithms/recursion.md) <!-- algorithms/recursion.md -->
+- [Sorting and searching](algorithms/sorting.md) <!-- algorithms/sorting.md -->
+- [Hash tables](algorithms/hash-tables.md) <!-- algorithms/hash-tables.md -->
+- [Trees and balanced trees](algorithms/trees.md) <!-- algorithms/trees.md -->
+- [Heaps and priority queues](algorithms/heaps.md) <!-- algorithms/heaps.md -->
+- [Graph algorithms](algorithms/graphs.md) <!-- algorithms/graphs.md -->
+- [Greedy algorithms](algorithms/greedy.md) <!-- algorithms/greedy.md -->
+- [Dynamic programming](algorithms/dynamic-programming.md) <!-- algorithms/dynamic-programming.md -->
+- [Strings and text search](algorithms/strings.md) <!-- algorithms/strings.md -->
+- [Range queries, tries and disjoint sets](algorithms/advanced-structures.md) <!-- algorithms/advanced-structures.md -->
+- [Probabilistic data structures](algorithms/probabilistic.md) <!-- algorithms/probabilistic.md -->
+- [Geometry and spatial indexes](algorithms/geometry.md) <!-- algorithms/geometry.md -->
+- [Flows, matching and linear programming](algorithms/flows.md) <!-- algorithms/flows.md -->
+- [Hard problems and how to live with them](algorithms/hard-problems.md) <!-- algorithms/hard-problems.md -->
 
 # Theory of computation
 
