@@ -238,18 +238,18 @@
 
 # Machine learning
 
-- [What learning means]() <!-- ml/foundations.md -->
-- [Linear and logistic regression]() <!-- ml/regression.md -->
-- [Classical models]() <!-- ml/classical.md -->
-- [Evaluation and data]() <!-- ml/evaluation.md -->
-- [Unsupervised learning]() <!-- ml/unsupervised.md -->
-- [Neural networks and backpropagation]() <!-- ml/neural-networks.md -->
-- [Training deep networks]() <!-- ml/training.md -->
-- [Computer vision and convolutions]() <!-- ml/vision.md -->
-- [Sequences and embeddings]() <!-- ml/sequences.md -->
-- [Reinforcement learning]() <!-- ml/reinforcement.md -->
-- [Generative models]() <!-- ml/generative.md -->
-- [Machine learning systems]() <!-- ml/systems.md -->
+- [What learning means](ml/foundations.md) <!-- ml/foundations.md -->
+- [Linear and logistic regression](ml/regression.md) <!-- ml/regression.md -->
+- [Classical models](ml/classical.md) <!-- ml/classical.md -->
+- [Evaluation and data](ml/evaluation.md) <!-- ml/evaluation.md -->
+- [Unsupervised learning](ml/unsupervised.md) <!-- ml/unsupervised.md -->
+- [Neural networks and backpropagation](ml/neural-networks.md) <!-- ml/neural-networks.md -->
+- [Training deep networks](ml/training.md) <!-- ml/training.md -->
+- [Computer vision and convolutions](ml/vision.md) <!-- ml/vision.md -->
+- [Sequences and embeddings](ml/sequences.md) <!-- ml/sequences.md -->
+- [Reinforcement learning](ml/reinforcement.md) <!-- ml/reinforcement.md -->
+- [Generative models](ml/generative.md) <!-- ml/generative.md -->
+- [Machine learning systems](ml/systems.md) <!-- ml/systems.md -->
 
 # Large language models
 
