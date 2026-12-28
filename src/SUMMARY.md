@@ -25,21 +25,21 @@
 
 # The machine
 
-- [Bits, bytes and integers]() <!-- machine/bits.md -->
-- [Floating point]() <!-- machine/floating-point.md -->
-- [Text and Unicode]() <!-- machine/text.md -->
-- [From transistors to logic gates]() <!-- machine/gates.md -->
-- [Circuits that compute and remember]() <!-- machine/circuits.md -->
-- [A CPU from scratch]() <!-- machine/cpu.md -->
-- [Machine code and assembly]() <!-- machine/assembly.md -->
-- [Pipelines, prediction and out-of-order execution]() <!-- machine/pipelines.md -->
-- [The memory hierarchy and caches]() <!-- machine/caches.md -->
-- [Virtual memory]() <!-- machine/virtual-memory.md -->
-- [Many cores: coherence and memory ordering]() <!-- machine/multicore.md -->
-- [SIMD, GPUs and accelerators]() <!-- machine/gpu.md -->
-- [Storage devices]() <!-- machine/storage.md -->
-- [Buses, interrupts and devices]() <!-- machine/devices.md -->
-- [How a computer boots]() <!-- machine/boot.md -->
+- [Bits, bytes and integers](machine/bits.md) <!-- machine/bits.md -->
+- [Floating point](machine/floating-point.md) <!-- machine/floating-point.md -->
+- [Text and Unicode](machine/text.md) <!-- machine/text.md -->
+- [From transistors to logic gates](machine/gates.md) <!-- machine/gates.md -->
+- [Circuits that compute and remember](machine/circuits.md) <!-- machine/circuits.md -->
+- [A CPU from scratch](machine/cpu.md) <!-- machine/cpu.md -->
+- [Machine code and assembly](machine/assembly.md) <!-- machine/assembly.md -->
+- [Pipelines, prediction and out-of-order execution](machine/pipelines.md) <!-- machine/pipelines.md -->
+- [The memory hierarchy and caches](machine/caches.md) <!-- machine/caches.md -->
+- [Virtual memory](machine/virtual-memory.md) <!-- machine/virtual-memory.md -->
+- [Many cores: coherence and memory ordering](machine/multicore.md) <!-- machine/multicore.md -->
+- [SIMD, GPUs and accelerators](machine/gpu.md) <!-- machine/gpu.md -->
+- [Storage devices](machine/storage.md) <!-- machine/storage.md -->
+- [Buses, interrupts and devices](machine/devices.md) <!-- machine/devices.md -->
+- [How a computer boots](machine/boot.md) <!-- machine/boot.md -->
 
 # C and the machine
 

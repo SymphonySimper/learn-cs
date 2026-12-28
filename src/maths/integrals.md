@@ -53,7 +53,7 @@ int main(void) {
 }
 ```
 
-```text
+```text,sample
 n=  10  midpoint 3e-04  simpson 8e-07  random 5e-02
 n= 100  midpoint 3e-06  simpson 8e-11  random 3e-02
 n=1000  midpoint 3e-08  simpson 9e-15  random 5e-03

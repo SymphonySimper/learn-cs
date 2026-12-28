@@ -9,6 +9,8 @@ printed must match it. Add `,no_run` to a fence to only compile it, and
 
 With --fill, an `output` block that holds only `?` is replaced by what the
 program printed. Read the result: it shows what is true, not what was meant.
+A `text,sample` block works the same, but is never compared. It is for output
+that differs between runs or machines.
 """
 
 import concurrent.futures
@@ -39,7 +41,8 @@ def fill():
     for name, outs in pages.items():
         lines = (ROOT / name).read_text().split("\n")
         for line, out in sorted(outs, reverse=True):
-            at = lines.index("```output", line - 1)
+            at = next(i for i in range(line, len(lines))
+                      if lines[i] in ("```output", "```text,sample"))
             lines[at + 1:lines.index("```", at)] = out.split("\n")
             print(f"--- {name}:{line}\n{out}")
         (ROOT / name).write_text("\n".join(lines))
@@ -100,12 +103,15 @@ def jobs(path, text):
         if lang not in ("c", "rust", "python", "js") or "ignore" in attrs:
             continue
         expected = None
-        if i + 1 < len(fences) and fences[i + 1][1].strip() == "output":
-            expected = fences[i + 1][2]
+        if i + 1 < len(fences):
+            kind, body = fences[i + 1][1].strip(), fences[i + 1][2]
+            if kind == "output" or (kind == "text,sample" and body.strip() == "?"):
+                expected = body
         has_main = {"c": r"\bint main\(", "rust": r"^\s*(async )?fn main\("}.get(lang)
         if has_main and not re.search(has_main, m[2], re.M):
             continue
-        if not has_main and expected is None:
+        sample = i + 1 < len(fences) and fences[i + 1][1].strip() == "text,sample"
+        if not has_main and expected is None and not sample:
             continue
         line = text.count("\n", 0, m.start()) + 1
         yield f"{path.relative_to(ROOT)}:{line}", lang, attrs, m[2], expected
@@ -142,7 +148,7 @@ def main():
         name = str(page.relative_to(SRC))
         if name != "SUMMARY.md" and f"({name})" not in summary:
             problems.append(f"src/{name}: not in SUMMARY.md")
-    with concurrent.futures.ThreadPoolExecutor(os.cpu_count()) as pool:
+    with concurrent.futures.ThreadPoolExecutor(1 if FILL else os.cpu_count()) as pool:
         problems += [p for p in pool.map(program, work) if p]
     fill()
     print("\n\n".join(problems))

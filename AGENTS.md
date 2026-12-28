@@ -17,7 +17,7 @@ A book that teaches all of computer science from zero, for one reader: a working
 
 ## Code in the book
 
-`tools/check.py` compiles and runs each complete program. If the next fence is `output`, what is printed must match exactly, so never write expected output by hand: run the program. Programs whose output varies (timings, addresses) must use a `text` fence for the sample. The rules are at the top of the script.
+`tools/check.py` compiles and runs each complete program. If the next fence is `output`, what is printed must match exactly, so never write expected output by hand: put `?` in the block and run `just check --fill`. Programs whose output varies (timings, addresses) must use a `text,sample` fence. The rules are at the top of the script.
 
 ## Commands
 
