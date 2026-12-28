@@ -6,22 +6,22 @@
 
 # Maths from zero
 
-- [Numbers, algebra and notation]() <!-- maths/algebra.md -->
-- [Functions, exponents and logarithms]() <!-- maths/functions.md -->
-- [Logic and proof]() <!-- maths/logic.md -->
-- [Sets, relations and functions]() <!-- maths/sets.md -->
-- [Counting and combinatorics]() <!-- maths/counting.md -->
-- [Number theory and modular arithmetic]() <!-- maths/number-theory.md -->
-- [Graphs and trees as mathematics]() <!-- maths/graphs.md -->
-- [Trigonometry and complex numbers]() <!-- maths/trigonometry.md -->
-- [Vectors and matrices]() <!-- maths/linear-algebra.md -->
-- [Linear algebra in depth]() <!-- maths/linear-algebra-2.md -->
-- [Calculus: derivatives]() <!-- maths/derivatives.md -->
-- [Calculus: integrals, series and differential equations]() <!-- maths/integrals.md -->
-- [Probability]() <!-- maths/probability.md -->
-- [Statistics]() <!-- maths/statistics.md -->
-- [Information theory]() <!-- maths/information.md -->
-- [Optimisation]() <!-- maths/optimisation.md -->
+- [Numbers, algebra and notation](maths/algebra.md) <!-- maths/algebra.md -->
+- [Functions, exponents and logarithms](maths/functions.md) <!-- maths/functions.md -->
+- [Logic and proof](maths/logic.md) <!-- maths/logic.md -->
+- [Sets, relations and functions](maths/sets.md) <!-- maths/sets.md -->
+- [Counting and combinatorics](maths/counting.md) <!-- maths/counting.md -->
+- [Number theory and modular arithmetic](maths/number-theory.md) <!-- maths/number-theory.md -->
+- [Graphs and trees as mathematics](maths/graphs.md) <!-- maths/graphs.md -->
+- [Trigonometry and complex numbers](maths/trigonometry.md) <!-- maths/trigonometry.md -->
+- [Vectors and matrices](maths/linear-algebra.md) <!-- maths/linear-algebra.md -->
+- [Linear algebra in depth](maths/linear-algebra-2.md) <!-- maths/linear-algebra-2.md -->
+- [Calculus: derivatives](maths/derivatives.md) <!-- maths/derivatives.md -->
+- [Calculus: integrals, series and differential equations](maths/integrals.md) <!-- maths/integrals.md -->
+- [Probability](maths/probability.md) <!-- maths/probability.md -->
+- [Statistics](maths/statistics.md) <!-- maths/statistics.md -->
+- [Information theory](maths/information.md) <!-- maths/information.md -->
+- [Optimisation](maths/optimisation.md) <!-- maths/optimisation.md -->
 
 # The machine
 

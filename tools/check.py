@@ -6,6 +6,9 @@ main function (C, Rust) or is directly followed by an `output` block (Python,
 JS). Complete programs are run. If the next fence is `output`, what the program
 printed must match it. Add `,no_run` to a fence to only compile it, and
 `,ignore` to skip it.
+
+With --fill, an `output` block that holds only `?` is replaced by what the
+program printed. Read the result: it shows what is true, not what was meant.
 """
 
 import concurrent.futures
@@ -22,6 +25,24 @@ FENCE = re.compile(r"^```([^\n`]*)\n(.*?)^```[ \t]*$", re.M | re.S)
 LINK = re.compile(r"\[[^\]\n]*\]\(([^)\s]+)\)")
 C_FLAGS = ["-std=gnu17", "-O1", "-Wall", "-Wextra", "-Werror=implicit",
            "-Wno-unused-parameter", "-pthread"]
+
+
+FILL = "--fill" in sys.argv
+filled = []
+
+
+def fill():
+    pages = {}
+    for where, out in filled:
+        name, line = where.rsplit(":", 1)
+        pages.setdefault(name, []).append((int(line), out))
+    for name, outs in pages.items():
+        lines = (ROOT / name).read_text().split("\n")
+        for line, out in sorted(outs, reverse=True):
+            at = lines.index("```output", line - 1)
+            lines[at + 1:lines.index("```", at)] = out.split("\n")
+            print(f"--- {name}:{line}\n{out}")
+        (ROOT / name).write_text("\n".join(lines))
 
 
 def run(cmd, cwd):
@@ -65,7 +86,9 @@ def program(job):
         if expected is not None:
             def clean(s):
                 return "\n".join(l.rstrip() for l in s.strip().splitlines())
-            if clean(ran.stdout) != clean(expected):
+            if FILL and expected.strip() == "?":
+                filled.append((where, ran.stdout.rstrip()))
+            elif clean(ran.stdout) != clean(expected):
                 return f"{where}: output differs\n--- book\n{expected}--- real\n{ran.stdout}"
     return None
 
@@ -109,7 +132,7 @@ def links(path, text):
 
 
 def main():
-    pages = [pathlib.Path(a).resolve() for a in sys.argv[1:]] or sorted(SRC.rglob("*.md"))
+    pages = [pathlib.Path(a).resolve() for a in sys.argv[1:] if a != "--fill"] or sorted(SRC.rglob("*.md"))
     problems, work = [], []
     summary = (SRC / "SUMMARY.md").read_text()
     for page in pages:
@@ -121,6 +144,7 @@ def main():
             problems.append(f"src/{name}: not in SUMMARY.md")
     with concurrent.futures.ThreadPoolExecutor(os.cpu_count()) as pool:
         problems += [p for p in pool.map(program, work) if p]
+    fill()
     print("\n\n".join(problems))
     print(f"{len(pages)} pages, {len(work)} programs, {len(problems)} problems")
     sys.exit(bool(problems))
