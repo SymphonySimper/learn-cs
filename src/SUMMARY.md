@@ -210,13 +210,13 @@
 
 # Physics and simulation
 
-- [Motion and numerical integration]() <!-- physics/motion.md -->
-- [Rigid bodies]() <!-- physics/rigid-bodies.md -->
-- [Collision detection]() <!-- physics/collision.md -->
-- [Constraints and solvers]() <!-- physics/constraints.md -->
-- [Write a 2D physics engine]() <!-- physics/engine.md -->
-- [Cloth, soft bodies and fluids]() <!-- physics/fluids.md -->
-- [Numerical methods]() <!-- physics/numerical.md -->
+- [Motion and numerical integration](physics/motion.md) <!-- physics/motion.md -->
+- [Rigid bodies](physics/rigid-bodies.md) <!-- physics/rigid-bodies.md -->
+- [Collision detection](physics/collision.md) <!-- physics/collision.md -->
+- [Constraints and solvers](physics/constraints.md) <!-- physics/constraints.md -->
+- [Write a 2D physics engine](physics/engine.md) <!-- physics/engine.md -->
+- [Cloth, soft bodies and fluids](physics/fluids.md) <!-- physics/fluids.md -->
+- [Numerical methods](physics/numerical.md) <!-- physics/numerical.md -->
 
 # Game programming
 
