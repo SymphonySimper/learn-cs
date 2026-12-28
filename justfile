@@ -11,6 +11,7 @@ build:
 check *files:
     python3 tools/check.py {{files}}
 
-# Link the chapters that exist in the summary, and grey out the rest
+# Link the chapters that exist in the summary, and rebuild the glossary
 toc:
     python3 tools/toc.py
+    python3 tools/glossary.py

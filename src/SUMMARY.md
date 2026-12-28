@@ -120,181 +120,181 @@
 - [UDP and TCP](networks/tcp.md) <!-- networks/tcp.md -->
 - [Congestion control and performance](networks/congestion.md) <!-- networks/congestion.md -->
 - [DNS](networks/dns.md) <!-- networks/dns.md -->
-- [HTTP from 1.1 to 3](networks/http.md) <!-- networks/http.md -->
-- [TLS](networks/tls.md) <!-- networks/tls.md -->
-- [Sockets: write a server](networks/sockets.md) <!-- networks/sockets.md -->
-- [Firewalls, NAT, VPNs and proxies](networks/middleboxes.md) <!-- networks/middleboxes.md -->
-- [Realtime: WebSocket, WebRTC and streaming](networks/realtime.md) <!-- networks/realtime.md -->
-- [Data centre and cloud networking](networks/datacentre.md) <!-- networks/datacentre.md -->
+- [HTTP](networks/http.md) <!-- networks/http.md -->
+- [TLS and certificates](networks/tls.md) <!-- networks/tls.md -->
+- [Socket programming and servers](networks/sockets.md) <!-- networks/sockets.md -->
+- [Proxies, NAT, VPNs and firewalls](networks/middleboxes.md) <!-- networks/middleboxes.md -->
+- [Real-time protocols and RPC](networks/realtime.md) <!-- networks/realtime.md -->
+- [Data centre networks and SDN](networks/datacentre.md) <!-- networks/datacentre.md -->
 
 # Security and cryptography
 
-- [Thinking about security](security/thinking.md) <!-- security/thinking.md -->
+- [Thinking like an attacker](security/thinking.md) <!-- security/thinking.md -->
 - [Symmetric cryptography and hashing](security/symmetric.md) <!-- security/symmetric.md -->
 - [Public-key cryptography](security/public-key.md) <!-- security/public-key.md -->
 - [Authentication and authorisation](security/auth.md) <!-- security/auth.md -->
-- [Memory safety exploits and defences](security/memory-exploits.md) <!-- security/memory-exploits.md -->
+- [Memory exploits and defences](security/memory-exploits.md) <!-- security/memory-exploits.md -->
 - [Web security](security/web.md) <!-- security/web.md -->
-- [Systems, supply chain and operations security](security/systems.md) <!-- security/systems.md -->
-- [Advanced cryptography](security/advanced-crypto.md) <!-- security/advanced-crypto.md -->
+- [System security and malware](security/systems.md) <!-- security/systems.md -->
+- [Zero-knowledge, homomorphic encryption and secure computation](security/advanced-crypto.md) <!-- security/advanced-crypto.md -->
 
 # Databases
 
-- [The relational model and SQL](databases/relational.md) <!-- databases/relational.md -->
-- [SQL in depth](databases/sql.md) <!-- databases/sql.md -->
-- [Schema design and normalisation](databases/design.md) <!-- databases/design.md -->
-- [Storage engines: B-trees and LSM trees](databases/storage-engines.md) <!-- databases/storage-engines.md -->
+- [The relational model](databases/relational.md) <!-- databases/relational.md -->
+- [SQL from the basics to window functions](databases/sql.md) <!-- databases/sql.md -->
+- [Schema design and normal forms](databases/design.md) <!-- databases/design.md -->
+- [Storage engines: pages, B-trees and LSM-trees](databases/storage-engines.md) <!-- databases/storage-engines.md -->
 - [Indexes](databases/indexes.md) <!-- databases/indexes.md -->
-- [Query planning and execution](databases/queries.md) <!-- databases/queries.md -->
+- [How a query runs](databases/queries.md) <!-- databases/queries.md -->
 - [Transactions and isolation](databases/transactions.md) <!-- databases/transactions.md -->
-- [Logging and recovery](databases/recovery.md) <!-- databases/recovery.md -->
-- [Beyond relational: NoSQL and friends](databases/nosql.md) <!-- databases/nosql.md -->
-- [Analytics: columns, warehouses and lakes](databases/analytics.md) <!-- databases/analytics.md -->
-- [Search engines and vector search](databases/search.md) <!-- databases/search.md -->
-- [Write your own database](databases/build.md) <!-- databases/build.md -->
+- [Recovery and logging](databases/recovery.md) <!-- databases/recovery.md -->
+- [NoSQL and when to use it](databases/nosql.md) <!-- databases/nosql.md -->
+- [Column stores and data warehouses](databases/analytics.md) <!-- databases/analytics.md -->
+- [Search engines and information retrieval](databases/search.md) <!-- databases/search.md -->
+- [Build a database](databases/build.md) <!-- databases/build.md -->
 
 # Distributed systems
 
 - [Why distributed systems are hard](distributed/why.md) <!-- distributed/why.md -->
-- [Time, clocks and ordering](distributed/time.md) <!-- distributed/time.md -->
+- [Time and ordering](distributed/time.md) <!-- distributed/time.md -->
 - [Replication](distributed/replication.md) <!-- distributed/replication.md -->
 - [Consistency models and CAP](distributed/consistency.md) <!-- distributed/consistency.md -->
 - [Consensus: Paxos and Raft](distributed/consensus.md) <!-- distributed/consensus.md -->
-- [Partitioning and sharding](distributed/partitioning.md) <!-- distributed/partitioning.md -->
-- [Distributed transactions](distributed/transactions.md) <!-- distributed/transactions.md -->
+- [Partitioning and consistent hashing](distributed/partitioning.md) <!-- distributed/partitioning.md -->
+- [Distributed transactions and sagas](distributed/transactions.md) <!-- distributed/transactions.md -->
 - [Messaging, logs and stream processing](distributed/streams.md) <!-- distributed/streams.md -->
 - [CRDTs and local-first software](distributed/crdts.md) <!-- distributed/crdts.md -->
-- [Batch processing and big data](distributed/batch.md) <!-- distributed/batch.md -->
-- [Failure, resilience and testing](distributed/resilience.md) <!-- distributed/resilience.md -->
+- [Batch processing: from MapReduce on](distributed/batch.md) <!-- distributed/batch.md -->
+- [Designing for failure](distributed/resilience.md) <!-- distributed/resilience.md -->
 
 # System design and back end
 
-- [What a back end is](backend/overview.md) <!-- backend/overview.md -->
-- [APIs: REST, RPC, GraphQL and events](backend/apis.md) <!-- backend/apis.md -->
+- [What a back end does](backend/overview.md) <!-- backend/overview.md -->
+- [Designing APIs](backend/apis.md) <!-- backend/apis.md -->
 - [Caching](backend/caching.md) <!-- backend/caching.md -->
-- [Load balancing and scaling](backend/scaling.md) <!-- backend/scaling.md -->
-- [Queues and background work](backend/queues.md) <!-- backend/queues.md -->
-- [Architecture: monoliths, services and events](backend/architecture.md) <!-- backend/architecture.md -->
-- [Reliability, observability and operations](backend/observability.md) <!-- backend/observability.md -->
-- [Estimation and the design method](backend/method.md) <!-- backend/method.md -->
-- [Design case studies](backend/case-studies.md) <!-- backend/case-studies.md -->
+- [Scaling and load balancing](backend/scaling.md) <!-- backend/scaling.md -->
+- [Background work and event-driven systems](backend/queues.md) <!-- backend/queues.md -->
+- [Monoliths, services and boundaries](backend/architecture.md) <!-- backend/architecture.md -->
+- [Observability and operations](backend/observability.md) <!-- backend/observability.md -->
+- [System design: a method](backend/method.md) <!-- backend/method.md -->
+- [System design: case studies](backend/case-studies.md) <!-- backend/case-studies.md -->
 
 # Web front end
 
 - [How a browser works](web/browser.md) <!-- web/browser.md -->
 - [HTML and accessibility](web/html.md) <!-- web/html.md -->
-- [CSS](web/css.md) <!-- web/css.md -->
-- [JavaScript in depth](web/javascript.md) <!-- web/javascript.md -->
-- [The event loop, promises and async](web/event-loop.md) <!-- web/event-loop.md -->
-- [The DOM, events and browser APIs](web/dom.md) <!-- web/dom.md -->
+- [CSS: cascade, layout and responsive design](web/css.md) <!-- web/css.md -->
+- [JavaScript, the good and the odd](web/javascript.md) <!-- web/javascript.md -->
+- [Async and the event loop](web/event-loop.md) <!-- web/event-loop.md -->
+- [The DOM and browser APIs](web/dom.md) <!-- web/dom.md -->
 - [TypeScript](web/typescript.md) <!-- web/typescript.md -->
-- [Frameworks: reactivity and the virtual DOM](web/frameworks.md) <!-- web/frameworks.md -->
-- [Rendering strategies: SPA, SSR and islands](web/rendering.md) <!-- web/rendering.md -->
-- [Build tools and web performance](web/performance.md) <!-- web/performance.md -->
+- [Front-end frameworks from the inside](web/frameworks.md) <!-- web/frameworks.md -->
+- [Rendering strategies: SSR, SPA and the rest](web/rendering.md) <!-- web/rendering.md -->
+- [Front-end performance](web/performance.md) <!-- web/performance.md -->
 - [WebAssembly](web/wasm.md) <!-- web/wasm.md -->
 
 # Graphics
 
 - [Pixels, colour and images](graphics/pixels.md) <!-- graphics/pixels.md -->
-- [Drawing in two dimensions](graphics/raster-2d.md) <!-- graphics/raster-2d.md -->
-- [Transforms and cameras](graphics/transforms.md) <!-- graphics/transforms.md -->
-- [Write a software rasteriser](graphics/rasteriser.md) <!-- graphics/rasteriser.md -->
-- [The GPU pipeline and graphics APIs](graphics/gpu-pipeline.md) <!-- graphics/gpu-pipeline.md -->
-- [Shaders](graphics/shaders.md) <!-- graphics/shaders.md -->
-- [Lighting and physically based rendering](graphics/lighting.md) <!-- graphics/lighting.md -->
-- [Shadows, reflections and real-time techniques](graphics/realtime.md) <!-- graphics/realtime.md -->
+- [Drawing lines, circles and curves](graphics/raster-2d.md) <!-- graphics/raster-2d.md -->
+- [Transforms: matrices, cameras and quaternions](graphics/transforms.md) <!-- graphics/transforms.md -->
+- [Build a software rasteriser](graphics/rasteriser.md) <!-- graphics/rasteriser.md -->
+- [The GPU pipeline](graphics/gpu-pipeline.md) <!-- graphics/gpu-pipeline.md -->
+- [Writing shaders](graphics/shaders.md) <!-- graphics/shaders.md -->
+- [Light and materials](graphics/lighting.md) <!-- graphics/lighting.md -->
+- [Shadows and real-time tricks](graphics/realtime.md) <!-- graphics/realtime.md -->
 - [Ray tracing and path tracing](graphics/ray-tracing.md) <!-- graphics/ray-tracing.md -->
-- [Curves, surfaces and meshes](graphics/geometry.md) <!-- graphics/geometry.md -->
+- [Geometry, curves and computational geometry](graphics/geometry.md) <!-- graphics/geometry.md -->
 - [Animation](graphics/animation.md) <!-- graphics/animation.md -->
-- [Text rendering and user interfaces](graphics/text-ui.md) <!-- graphics/text-ui.md -->
+- [Text, fonts and drawing user interfaces](graphics/text-ui.md) <!-- graphics/text-ui.md -->
 
 # Physics and simulation
 
-- [Motion and numerical integration](physics/motion.md) <!-- physics/motion.md -->
-- [Rigid bodies](physics/rigid-bodies.md) <!-- physics/rigid-bodies.md -->
+- [Motion, forces and integration](physics/motion.md) <!-- physics/motion.md -->
+- [Rigid bodies and rotation](physics/rigid-bodies.md) <!-- physics/rigid-bodies.md -->
 - [Collision detection](physics/collision.md) <!-- physics/collision.md -->
-- [Constraints and solvers](physics/constraints.md) <!-- physics/constraints.md -->
-- [Write a 2D physics engine](physics/engine.md) <!-- physics/engine.md -->
-- [Cloth, soft bodies and fluids](physics/fluids.md) <!-- physics/fluids.md -->
-- [Numerical methods](physics/numerical.md) <!-- physics/numerical.md -->
+- [Solving contacts and constraints](physics/constraints.md) <!-- physics/constraints.md -->
+- [Build a physics engine](physics/engine.md) <!-- physics/engine.md -->
+- [Soft bodies, cloth and fluids](physics/fluids.md) <!-- physics/fluids.md -->
+- [Numerical simulation](physics/numerical.md) <!-- physics/numerical.md -->
 
 # Game programming
 
-- [The game loop](games/loop.md) <!-- games/loop.md -->
-- [Game engine architecture](games/architecture.md) <!-- games/architecture.md -->
-- [Game mathematics](games/maths.md) <!-- games/maths.md -->
-- [Game AI](games/ai.md) <!-- games/ai.md -->
+- [The game loop and input](games/loop.md) <!-- games/loop.md -->
+- [Entities, components and data-oriented design](games/architecture.md) <!-- games/architecture.md -->
+- [Game maths](games/maths.md) <!-- games/maths.md -->
+- [Game AI and pathfinding](games/ai.md) <!-- games/ai.md -->
 - [Procedural generation](games/procedural.md) <!-- games/procedural.md -->
-- [Multiplayer networking](games/netcode.md) <!-- games/netcode.md -->
-- [Performance and memory in games](games/performance.md) <!-- games/performance.md -->
-- [Design, feel and production](games/design.md) <!-- games/design.md -->
+- [Netcode for multiplayer games](games/netcode.md) <!-- games/netcode.md -->
+- [Performance for games](games/performance.md) <!-- games/performance.md -->
+- [Game design for programmers](games/design.md) <!-- games/design.md -->
 
 # Signals, audio and media
 
-- [Signals, sampling and Fourier](media/signals.md) <!-- media/signals.md -->
-- [Digital audio and synthesis](media/audio.md) <!-- media/audio.md -->
+- [Signals, sampling and the Fourier transform](media/signals.md) <!-- media/signals.md -->
+- [Audio programming](media/audio.md) <!-- media/audio.md -->
 - [Compression](media/compression.md) <!-- media/compression.md -->
-- [Image and video codecs](media/video.md) <!-- media/video.md -->
+- [Video and streaming](media/video.md) <!-- media/video.md -->
 
 # Machine learning
 
 - [What learning means](ml/foundations.md) <!-- ml/foundations.md -->
 - [Linear and logistic regression](ml/regression.md) <!-- ml/regression.md -->
-- [Classical models](ml/classical.md) <!-- ml/classical.md -->
-- [Evaluation and data](ml/evaluation.md) <!-- ml/evaluation.md -->
+- [Trees, neighbours, SVMs and Bayes](ml/classical.md) <!-- ml/classical.md -->
+- [Evaluating honestly](ml/evaluation.md) <!-- ml/evaluation.md -->
 - [Unsupervised learning](ml/unsupervised.md) <!-- ml/unsupervised.md -->
 - [Neural networks and backpropagation](ml/neural-networks.md) <!-- ml/neural-networks.md -->
 - [Training deep networks](ml/training.md) <!-- ml/training.md -->
-- [Computer vision and convolutions](ml/vision.md) <!-- ml/vision.md -->
-- [Sequences and embeddings](ml/sequences.md) <!-- ml/sequences.md -->
+- [Computer vision and convolution](ml/vision.md) <!-- ml/vision.md -->
+- [Sequences: from n-grams to attention](ml/sequences.md) <!-- ml/sequences.md -->
 - [Reinforcement learning](ml/reinforcement.md) <!-- ml/reinforcement.md -->
 - [Generative models](ml/generative.md) <!-- ml/generative.md -->
-- [Machine learning systems](ml/systems.md) <!-- ml/systems.md -->
+- [ML in production](ml/systems.md) <!-- ml/systems.md -->
 
 # Large language models
 
-- [Tokens and language modelling](llm/tokens.md) <!-- llm/tokens.md -->
-- [Attention and the transformer](llm/transformer.md) <!-- llm/transformer.md -->
-- [Write a tiny GPT](llm/build.md) <!-- llm/build.md -->
-- [Pre-training and scaling](llm/pretraining.md) <!-- llm/pretraining.md -->
-- [Fine-tuning and alignment](llm/alignment.md) <!-- llm/alignment.md -->
-- [Inference and serving](llm/inference.md) <!-- llm/inference.md -->
-- [Prompting, retrieval and agents](llm/agents.md) <!-- llm/agents.md -->
-- [Evaluation, safety and limits](llm/limits.md) <!-- llm/limits.md -->
+- [Tokens and embeddings](llm/tokens.md) <!-- llm/tokens.md -->
+- [The transformer in detail](llm/transformer.md) <!-- llm/transformer.md -->
+- [Build your own GPT](llm/build.md) <!-- llm/build.md -->
+- [Pretraining and scaling](llm/pretraining.md) <!-- llm/pretraining.md -->
+- [From text predictor to assistant](llm/alignment.md) <!-- llm/alignment.md -->
+- [Inference: fast and affordable](llm/inference.md) <!-- llm/inference.md -->
+- [RAG, tools and agents](llm/agents.md) <!-- llm/agents.md -->
+- [Limits, risks and good use](llm/limits.md) <!-- llm/limits.md -->
 
 # Classical AI and robotics
 
-- [Search and games]() <!-- ai/search.md -->
-- [Knowledge, logic and planning]() <!-- ai/planning.md -->
-- [Probabilistic reasoning]() <!-- ai/reasoning.md -->
-- [Robotics and control]() <!-- ai/robotics.md -->
+- [Search and constraint solving](ai/search.md) <!-- ai/search.md -->
+- [Planning and acting under uncertainty](ai/planning.md) <!-- ai/planning.md -->
+- [Knowledge, logic and reasoning](ai/reasoning.md) <!-- ai/reasoning.md -->
+- [Robotics](ai/robotics.md) <!-- ai/robotics.md -->
 
 # Software engineering
 
-- [Version control: how Git works]() <!-- engineering/git.md -->
-- [Design and clean code]() <!-- engineering/design.md -->
-- [Testing]() <!-- engineering/testing.md -->
-- [Working in large codebases]() <!-- engineering/codebases.md -->
-- [Build systems, packages and CI]() <!-- engineering/builds.md -->
-- [Cloud and infrastructure]() <!-- engineering/cloud.md -->
-- [Performance engineering]() <!-- engineering/performance.md -->
-- [Mobile and desktop applications]() <!-- engineering/apps.md -->
-- [Embedded systems]() <!-- engineering/embedded.md -->
-- [Human-computer interaction]() <!-- engineering/hci.md -->
-- [Teams, process and ethics]() <!-- engineering/teams.md -->
+- [Git from the inside](engineering/git.md) <!-- engineering/git.md -->
+- [Software design](engineering/design.md) <!-- engineering/design.md -->
+- [Testing and debugging](engineering/testing.md) <!-- engineering/testing.md -->
+- [Reading and working in large codebases](engineering/codebases.md) <!-- engineering/codebases.md -->
+- [Builds, packages and CI](engineering/builds.md) <!-- engineering/builds.md -->
+- [Cloud and infrastructure as code](engineering/cloud.md) <!-- engineering/cloud.md -->
+- [Performance engineering](engineering/performance.md) <!-- engineering/performance.md -->
+- [Mobile, desktop and command-line apps](engineering/apps.md) <!-- engineering/apps.md -->
+- [Embedded systems](engineering/embedded.md) <!-- engineering/embedded.md -->
+- [Interfaces for people](engineering/hci.md) <!-- engineering/hci.md -->
+- [Working with others](engineering/teams.md) <!-- engineering/teams.md -->
 
 # Frontiers
 
-- [Quantum computing]() <!-- frontiers/quantum.md -->
-- [Formal verification]() <!-- frontiers/verification.md -->
-- [Parallel and high-performance computing]() <!-- frontiers/hpc.md -->
-- [Blockchains and decentralised systems]() <!-- frontiers/blockchains.md -->
-- [Computational biology]() <!-- frontiers/biology.md -->
-- [A short history of computing]() <!-- frontiers/history.md -->
+- [Quantum computing](frontiers/quantum.md) <!-- frontiers/quantum.md -->
+- [Formal verification](frontiers/verification.md) <!-- frontiers/verification.md -->
+- [High-performance computing](frontiers/hpc.md) <!-- frontiers/hpc.md -->
+- [Blockchains](frontiers/blockchains.md) <!-- frontiers/blockchains.md -->
+- [Computational biology](frontiers/biology.md) <!-- frontiers/biology.md -->
+- [A short history of ideas](frontiers/history.md) <!-- frontiers/history.md -->
 
 # Reference
 
-- [Glossary]() <!-- reference/glossary.md -->
-- [How to read technical discussions]() <!-- reference/reading-discussions.md -->
-- [Projects to build]() <!-- reference/projects.md -->
-- [Reading list]() <!-- reference/reading-list.md -->
+- [Glossary](reference/glossary.md) <!-- reference/glossary.md -->
+- [How to read technical discussions](reference/reading-discussions.md) <!-- reference/reading-discussions.md -->
+- [Projects to build](reference/projects.md) <!-- reference/projects.md -->
+- [Reading list](reference/reading-list.md) <!-- reference/reading-list.md -->

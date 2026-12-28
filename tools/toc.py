@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Link the chapters that exist in src/SUMMARY.md, and unlink the ones that do not.
 
+The title of a chapter that exists is taken from its first heading.
+
 Each chapter line keeps its path in a comment, so a planned chapter knows where
 its file goes: `- [Title](path) <!-- path -->`.
 """
@@ -15,7 +17,11 @@ def main():
     summary = SRC / "SUMMARY.md"
 
     def link(m):
-        return f"[{m[1]}]({m[2] if (SRC / m[2]).exists() else ''}) <!-- {m[2]} -->"
+        file = SRC / m[2]
+        if not file.exists():
+            return f"[{m[1]}]() <!-- {m[2]} -->"
+        title = file.read_text().split("\n", 1)[0].removeprefix("# ")
+        return f"[{title}]({m[2]}) <!-- {m[2]} -->"
 
     text = re.sub(r"\[([^\]]+)\]\([^)]*\) <!-- (\S+) -->", link, summary.read_text())
     summary.write_text(text)

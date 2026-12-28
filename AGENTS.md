@@ -13,7 +13,7 @@ A book that teaches all of computer science from zero, for one reader: a working
 - Diagrams are plain text in `text` fences, so they need no tools.
 - Inline maths is `\\( x \\)`, and display maths is `\\[ x \\]`. Inside them, write `\\_` or avoid pairs of underscores and asterisks that Markdown would take as emphasis.
 - Chapters that are planned but not written have an empty link in `src/SUMMARY.md`. mdBook shows them greyed out.
-- A new term also goes in `src/reference/glossary.md`.
+- A new term also goes in the chapter's jargon table. `src/reference/glossary.md` is built from these tables by `just toc`: never edit it by hand.
 
 ## Code in the book
 
@@ -21,7 +21,7 @@ A book that teaches all of computer science from zero, for one reader: a working
 
 ## Commands
 
-`just serve`, `just build` and `just check [files]`. CI runs the check on each push, then deploys `main`.
+`just serve`, `just build` and `just check [files]`. Run `just toc` after adding a chapter or changing a jargon table. CI runs the check on each push, then deploys `main`.
 
 ## Commits
 
