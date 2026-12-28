@@ -93,16 +93,16 @@
 
 # Programming languages and compilers
 
-- [Paradigms: ways to think in code]() <!-- languages/paradigms.md -->
-- [Object orientation]() <!-- languages/objects.md -->
-- [Functional programming]() <!-- languages/functional.md -->
-- [Type systems]() <!-- languages/types.md -->
-- [Lexing and parsing]() <!-- languages/parsing.md -->
-- [Interpreters and virtual machines]() <!-- languages/interpreters.md -->
-- [Garbage collection and memory management]() <!-- languages/garbage-collection.md -->
-- [Compilers: intermediate representation and optimisation]() <!-- languages/optimisation.md -->
-- [Code generation and just-in-time compilation]() <!-- languages/codegen.md -->
-- [Logic, dataflow and other paradigms]() <!-- languages/other-paradigms.md -->
+- [Paradigms: ways to think in code](languages/paradigms.md) <!-- languages/paradigms.md -->
+- [Object orientation](languages/objects.md) <!-- languages/objects.md -->
+- [Functional programming](languages/functional.md) <!-- languages/functional.md -->
+- [Type systems](languages/types.md) <!-- languages/types.md -->
+- [Lexing and parsing](languages/parsing.md) <!-- languages/parsing.md -->
+- [Interpreters and virtual machines](languages/interpreters.md) <!-- languages/interpreters.md -->
+- [Garbage collection and memory management](languages/garbage-collection.md) <!-- languages/garbage-collection.md -->
+- [Compilers: intermediate representation and optimisation](languages/optimisation.md) <!-- languages/optimisation.md -->
+- [Code generation and just-in-time compilation](languages/codegen.md) <!-- languages/codegen.md -->
+- [Logic, dataflow and other paradigms](languages/other-paradigms.md) <!-- languages/other-paradigms.md -->
 
 # Rust
 
