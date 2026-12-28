@@ -181,17 +181,17 @@
 
 # Web front end
 
-- [How a browser works]() <!-- web/browser.md -->
-- [HTML and accessibility]() <!-- web/html.md -->
-- [CSS]() <!-- web/css.md -->
-- [JavaScript in depth]() <!-- web/javascript.md -->
-- [The event loop, promises and async]() <!-- web/event-loop.md -->
-- [The DOM, events and browser APIs]() <!-- web/dom.md -->
-- [TypeScript]() <!-- web/typescript.md -->
-- [Frameworks: reactivity and the virtual DOM]() <!-- web/frameworks.md -->
-- [Rendering strategies: SPA, SSR and islands]() <!-- web/rendering.md -->
-- [Build tools and web performance]() <!-- web/performance.md -->
-- [WebAssembly]() <!-- web/wasm.md -->
+- [How a browser works](web/browser.md) <!-- web/browser.md -->
+- [HTML and accessibility](web/html.md) <!-- web/html.md -->
+- [CSS](web/css.md) <!-- web/css.md -->
+- [JavaScript in depth](web/javascript.md) <!-- web/javascript.md -->
+- [The event loop, promises and async](web/event-loop.md) <!-- web/event-loop.md -->
+- [The DOM, events and browser APIs](web/dom.md) <!-- web/dom.md -->
+- [TypeScript](web/typescript.md) <!-- web/typescript.md -->
+- [Frameworks: reactivity and the virtual DOM](web/frameworks.md) <!-- web/frameworks.md -->
+- [Rendering strategies: SPA, SSR and islands](web/rendering.md) <!-- web/rendering.md -->
+- [Build tools and web performance](web/performance.md) <!-- web/performance.md -->
+- [WebAssembly](web/wasm.md) <!-- web/wasm.md -->
 
 # Graphics
 
