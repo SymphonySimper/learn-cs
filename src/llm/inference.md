@@ -1,5 +1,7 @@
 # Inference: fast and affordable
 
+If rounding weights to 4 bits is new to you, begin with [quantisation, step by step](quantisation-by-hand.md).
+
 A model is trained once and used billions of times. So the question of how to generate tokens quickly and cheaply decides whether it's of any use. Much of the machine part returns here.
 
 ## Two phases
@@ -54,7 +56,7 @@ If the weights go past anyway, use them for many users at the same time. 64 user
 
 ## Making it smaller
 
-- **Quantisation**: 16 → 8 → 4 bits per weight. Hardly noticeable at 8, small losses at 4, clearly visible below. (Names you will see are GPTQ, AWQ and GGUF.)
+- **Quantisation** ([by hand](quantisation-by-hand.md)): 16 → 8 → 4 bits per weight. Hardly noticeable at 8, small losses at 4, clearly visible below. (Names you will see are GPTQ, AWQ and GGUF.)
 - **Distillation**: a small model learns from the answers of a large one.
 - **MoE**: only a part of the weights per token.
 

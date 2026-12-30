@@ -300,6 +300,7 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **Blit, sprite**: Copy a rectangle; a small picture ([Drawing lines, circles and curves](../graphics/raster-2d.md))
 - **bloat**: see *Fill factor*
 - **Blob, tree, commit**: Content; directory; state with a history ([Git from the inside](../engineering/git.md))
+- **Block, group**: Weights that share one scale ([Quantisation, step by step](../llm/quantisation-by-hand.md))
 - **block**: see *Thread*
 - **Blocking call**: One that puts the thread to sleep until finished ([Blocking, polling and asynchronous I/O](../os/io.md))
 - **Blue–green, canary, shadow**: Switching over; small share; copied traffic ([DevOps in practice](../engineering/devops.md))
@@ -401,6 +402,7 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **Cache line**: 64 bytes, the unit of transfer ([The memory hierarchy and caches](../machine/caches.md))
 - **Cache-oblivious**: An algorithm that uses any cache well without knowing its size ([The memory hierarchy and caches](../machine/caches.md))
 - **Calibration**: Stated probabilities are right ([Evaluating honestly](../ml/evaluation.md))
+- **Calibration**: Using a few examples to choose the rounding ([Quantisation, step by step](../llm/quantisation-by-hand.md))
 - **Call stack**: Functions running at present ([Async and the event loop](../web/event-loop.md))
 - **Call stack**: The frames of active calls ([Recursion and divide and conquer](../algorithms/recursion.md))
 - **callback**: see *Webhook*
@@ -813,6 +815,7 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **depth**: see *Height*
 - **Depth buffer**: Nearest depth per pixel ([Build a software rasteriser](../graphics/rasteriser.md))
 - **Depth prepass**: Draw the depth first, to avoid overdraw ([Shadows and real-time tricks](../graphics/realtime.md))
+- **dequantise**: see *Quantise*
 - **Deque**: A queue open at both ends ([Arrays, lists, stacks and queues](../algorithms/sequences.md))
 - **DER**: see *PEM*
 - **Dereference**: Follow a pointer ([Pointers, arrays and memory](../c/pointers.md))
@@ -1084,6 +1087,7 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **Fail-safe, fail-operational**: Fails into safety; must go on working ([Industry, cars and aircraft](../engineering/industrial.md))
 - **Failover, promotion**: Change of leader ([Replication](../distributed/replication.md))
 - **fake**: see *Mock*
+- **Fake quantisation**: Rounding and going straight back, during training ([Quantisation, step by step](../llm/quantisation-by-hand.md))
 - **False positive / negative**: Wrongly yes / wrongly no ([Probabilistic data structures](../algorithms/probabilistic.md))
 - **False sharing**: Unrelated variables in one cache line ([Many cores: coherence and memory ordering](../machine/multicore.md))
 - **falsy**: see *Truthy*
@@ -1315,6 +1319,7 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **grooming**: see *Heap spraying*
 - **Ground truth**: What is really right ([What learning means](../ml/foundations.md))
 - **Grounding**: Supporting by sources ([RAG, tools and agents](../llm/agents.md))
+- **group**: see *Block*
 - **GRPO**: see *RLHF*
 - **Guard, action**: Condition for a transition; what's done at it ([State machines and automata, step by step](../theory/by-hand.md))
 - **Guard page**: An unmapped page that catches overflows ([The stack, the heap and allocators](../c/allocators.md))
@@ -1528,6 +1533,8 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **instruction pointer**: see *PC*
 - **Instruction selection**: Covering IR with machine instructions ([Code generation and just-in-time compilation](../languages/codegen.md))
 - **instruction tuning**: see *SFT*
+- **INT4**: see *INT8*
+- **INT8, INT4**: Whole numbers with 8 or 4 bits ([Quantisation, step by step](../llm/quantisation-by-hand.md))
 - **Integer, rational, real**: Whole numbers, fractions, all points on the line ([Numbers, algebra and notation](../maths/algebra.md))
 - **Integral**: A sum of infinitely many tiny pieces; area under a curve ([Calculus: integrals, series and differential equations](../maths/integrals.md))
 - **Integrator**: Method for steps in time ([Motion, forces and integration](../physics/motion.md))
@@ -2180,6 +2187,7 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **Out parameter**: Pointer through which a function returns something ([Pointers, box by box](../c/pointers-by-hand.md))
 - **Outbox**: Changes still to be sent ([Building mobile apps](../engineering/mobile.md))
 - **Outbox, inbox**: Table of messages to send; of those processed ([Distributed transactions and sagas](../distributed/transactions.md))
+- **Outlier**: One value far larger than the rest ([Quantisation, step by step](../llm/quantisation-by-hand.md))
 - **OV**: see *DV*
 - **Over-smoothing**: All nodes become the same ([Recommenders and learning on graphs](../ml/graphs.md))
 - **Over-/underfetching**: Too much; too little per request ([Designing APIs](../backend/apis.md))
@@ -2425,6 +2433,7 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **PSO**: Baked pipeline settings ([The GPU pipeline](../graphics/gpu-pipeline.md))
 - **PSPACE**: With polynomial memory; home of games ([Complexity: P, NP and beyond](../theory/complexity.md))
 - **PTP**: see *NTP*
+- **PTQ**: Post-training quantisation: rounding a finished model ([Quantisation, step by step](../llm/quantisation-by-hand.md))
 - **PTS, DTS**: Time of showing; of decoding ([Video and streaming](../media/video.md))
 - **PTY**: see *TTY*
 - **Pub/sub**: Publish and subscribe ([Background work and event-driven systems](../backend/queues.md))
@@ -2440,6 +2449,7 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 ## Q
 
 - **Q4**: see *Quantisation*
+- **QAT**: Quantisation-aware training: training with the rounding switched on ([Quantisation, step by step](../llm/quantisation-by-hand.md))
 - **QED or ∎**: End of proof ([Logic and proof](../maths/logic.md))
 - **QoS**: see *MQTT*
 - **QPS**: see *Throughput*
@@ -2448,6 +2458,7 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **Quantisation, GGUF, Q4**: Fewer bits; file format; 4 bits ([Inference: fast and affordable](../llm/inference.md))
 - **Quantisation, distillation**: Fewer bits; small learns from large ([ML in production](../ml/systems.md))
 - **quantisation**: see *DCT*
+- **Quantise, dequantise**: Turn into small whole numbers; multiply back ([Quantisation, step by step](../llm/quantisation-by-hand.md))
 - **quantum**: see *Time slice*
 - **Quaternion**: A four-part number that describes a rotation in 3D ([Trigonometry and complex numbers](../maths/trigonometry.md))
 - **Query, key, value**: Search; label; content ([Sequences: from n-grams to attention](../ml/sequences.md))
@@ -2712,6 +2723,7 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **SCA**: see *SBOM*
 - **SCADA, HMI**: Supervising plants; operating screen ([Industry, cars and aircraft](../engineering/industrial.md))
 - **Scalar, vector, matrix, tensor**: A number, a list, a table, and (in machine learning) an array with any number of dimensions ([Vectors and matrices](../maths/linear-algebra.md))
+- **Scale, zero point**: Step size of the ruler; its shift ([Quantisation, step by step](../llm/quantisation-by-hand.md))
 - **scale to zero**: see *Autoscaling*
 - **Scale up / out**: Larger machine / more machines ([Scaling and load balancing](../backend/scaling.md))
 - **Scaling law**: Loss as a power law of the effort ([Pretraining and scaling](../llm/pretraining.md))
@@ -2984,6 +2996,7 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **Static / dynamic linking**: Copied in / loaded at start ([Compiling, linking and loading](../c/linking.md))
 - **Static stability**: Goes on without having to change anything ([Designing for failure](../distributed/resilience.md))
 - **Statistically significant**: Unlikely to be luck alone. Says nothing about being important ([Statistics](../maths/statistics.md))
+- **STE**: see *Straight-through estimator*
 - **Steal / no-force**: Pages may go before commit / need not go at commit ([Recovery and logging](../databases/recovery.md))
 - **Steering, boids**: Forces for movement; flock ([Game AI and pathfinding](../games/ai.md))
 - **Stemming, lemma**: Cutting off; basic form ([Natural language processing](../ml/nlp.md))
@@ -3001,6 +3014,7 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **Store, action, reducer, selector**: Place; event; pure function; excerpt ([Large front ends: state, search engines, micro-frontends and extensions](../web/large.md))
 - **Stored procedure, trigger**: Code in the database; runs on changes ([SQL from the basics to window functions](../databases/sql.md))
 - **Straggler**: Straggling task that holds up everything ([Batch processing: from MapReduce on](../distributed/batch.md))
+- **Straight-through estimator, STE**: Pretending in the derivative that nothing was rounded ([Quantisation, step by step](../llm/quantisation-by-hand.md))
 - **strain**: see *FEM*
 - **Strangler fig**: Replacing piece by piece ([Monoliths, services and boundaries](../backend/architecture.md))
 - **Stratified**: Same class proportions in each part ([Evaluating honestly](../ml/evaluation.md))
@@ -3462,6 +3476,7 @@ Every term from the "Jargon you can now read" tables, in alphabetical order, wit
 - **Zero-copy**: Reading without unpacking ([Data formats: JSON, YAML, Protobuf and the rest](../backend/formats.md))
 - **Zero-copy parsing**: Results that point into the input ([Ownership, borrowing and lifetimes](../rust/ownership.md))
 - **Zero-cost abstraction**: As fast as if written by hand ([Compilers: intermediate representation and optimisation](../languages/optimisation.md))
+- **zero point**: see *Scale*
 - **Zero-shot**: Without examples of the task ([Computer vision and convolution](../ml/vision.md))
 - **zero-shot**: see *Few-shot*
 - **Zero trust, ZTNA**: Check every request; network access of this kind ([Company networks: intranet, directories and zero trust](../networks/enterprise.md))

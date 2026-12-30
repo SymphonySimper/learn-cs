@@ -78,7 +78,7 @@ Beware of **feedback loops**: the model determines which data come into being. I
 
 Training is matrix multiplication, so what counts is: GPUs or TPUs, memory bandwidth, network between them.
 
-**Number formats**: training in `bf16` instead of `f32`: half the memory, more than twice as fast. For inference `int8` or 4 bits: **quantisation**, small loss.
+**Number formats**: training in `bf16` instead of `f32`: half the memory, more than twice as fast. For inference `int8` or 4 bits: **quantisation**, small loss ([explained slowly later](../llm/quantisation-by-hand.md)).
 
 **When it doesn't fit on one GPU:**
 

@@ -289,6 +289,7 @@
 - [Build your own GPT](llm/build.md) <!-- llm/build.md -->
 - [Pretraining and scaling](llm/pretraining.md) <!-- llm/pretraining.md -->
 - [From text predictor to assistant](llm/alignment.md) <!-- llm/alignment.md -->
+- [Quantisation, step by step](llm/quantisation-by-hand.md) <!-- llm/quantisation-by-hand.md -->
 - [Inference: fast and affordable](llm/inference.md) <!-- llm/inference.md -->
 - [RAG, tools and agents](llm/agents.md) <!-- llm/agents.md -->
 - [Limits, risks and good use](llm/limits.md) <!-- llm/limits.md -->

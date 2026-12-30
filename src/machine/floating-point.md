@@ -26,7 +26,7 @@ sign  exponent                    fraction (mantissa)
 | half (f16) | 16 | about 3 | 65504 |
 | bfloat16 | 16 | about 2 | 3 × 10³⁸ |
 
-The last two are for machine learning, where many rough numbers are better than few exact ones.
+The last two are for machine learning, where many rough numbers are better than few exact ones. Models are often stored with even fewer bits, which is called **quantisation** ([explained much later](../llm/quantisation-by-hand.md)).
 
 ## The numbers are not evenly spaced
 
